@@ -8,7 +8,8 @@ Ce référentiel est dérivé des acquis présents dans `/home/philippea/lefil-e
 | Nom Écho | `config.json.visual-work` (`brand: Echo`) et acquis E03 | `APPLICATION_NAME`, noms de production et bureau, ressource de variante | Le suffixe `dbg` a été supprimé | Contrôle CI exact |
 | Logo Écho | `echo-visual-reference.sha256` et `/var/www/element/img/logo-fil-echo-round-transparent.png` | Ressources du module `appicon/element` dérivées de l'original ; fond Echo ajouté | Correctif réalisé, empreinte source conservée | Contrôle CI SHA-256 et présence des mipmaps |
 | Lien mobile Écho | Configuration Android existante | `ELEMENT_MOBILE_LINK_PATH = /echo/` | Aucun | Contrôle CI exact |
-| Homeserver / connexion | `config.json.visual-work` (`https://talk.le-fil.net`) | Le parcours Element X reste natif et générique ; aucune configuration Android dédiée du homeserver n'est démontrée dans le dépôt | Compatibilité et parcours réels à valider manuellement ; aucun changement inventé | Validation installée, hors contrôle statique |
+| Homeserver / connexion | `config.json.visual-work` (`https://talk.le-fil.net`) | `MatrixConfiguration.ECHO_HOMESERVER_URL`, consommé par `AccountProviderDataSource` comme fournisseur par défaut | Correctif réalisé ; compatibilité serveur à valider réellement | Contrôle CI exact puis connexion sur émulateur |
+| Accueil, logo et arrière-plan | `VALIDATIONS_ECHO.md`, `gradient-blue.svg`, logo référencé | `onboarding_logo.png` et `onboarding_bg.png` issus des ressources Web ; textes français « Bienvenue » et « Contrôlez vos conversations. » | Correctif réalisé | Contrôles CI d'empreinte puis capture émulateur |
 | Typographie et CSS Web | `custom-logo.css.welcome-mobile-final.work` | Aucun équivalent Android démontré dans les fichiers actuels | Écart non corrigé dans cette intervention | Capture Android requise |
 | Traductions et simplifications Web | surcharge `custom_translations_url` et rapports E03 | Aucune équivalence Android complète démontrée | Écart à documenter, sans suppression silencieuse | Revue écran par écran requise |
 | Sécurité et chiffrement | rapports E04 et mécanismes Matrix existants | Mécanismes natifs Element X conservés | Fonctionnement réel non déduit d'une compilation | Recette avec deux comptes requise |
@@ -17,4 +18,4 @@ Ce référentiel est dérivé des acquis présents dans `/home/philippea/lefil-e
 
 La compilation et les contrôles statiques ne suffisent pas à déclarer l'APK conforme. La publication comme version conforme exige en plus les captures et la recette fonctionnelle Android, notamment connexion au homeserver Écho, échanges chiffrés et vérification des parcours. Toute ligne non démontrée reste bloquante.
 
-Référence graphique contrôlée : `cc9050be4eebceb80b7c52818b9dbff7b5ef69ab20d40d148f40413aec59dba2`.
+Références graphiques contrôlées : logo `cc9050be4eebceb80b7c52818b9dbff7b5ef69ab20d40d148f40413aec59dba2` ; arrière-plan Android généré depuis `gradient-blue.svg`, SHA-256 `ece4bc7082cd7c8b0e8307545257a57e84c980c0737ebb563dbe0efea2977b01`.

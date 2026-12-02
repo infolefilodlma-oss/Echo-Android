@@ -9,14 +9,21 @@ fail() { printf 'ÉCHO compliance check failed: %s\n' "$1" >&2; exit 1; }
 grep -Fq 'const val APPLICATION_ID = "net.lefil.echo"' plugins/src/main/kotlin/config/BuildTimeConfig.kt || fail 'application id'
 grep -Fq 'const val APPLICATION_NAME = "Écho"' plugins/src/main/kotlin/config/BuildTimeConfig.kt || fail 'build-time name'
 grep -Fq 'const val ELEMENT_MOBILE_LINK_PATH: String = "/echo/"' plugins/src/main/kotlin/config/BuildTimeConfig.kt || fail 'mobile link path'
+grep -Fq 'const val ECHO_HOMESERVER_URL: String = "https://talk.le-fil.net"' appconfig/src/main/kotlin/io/element/android/appconfig/MatrixConfiguration.kt || fail 'Echo homeserver'
 grep -Fq 'const val PRODUCTION_APPLICATION_NAME: String = "Écho"' appconfig/src/main/kotlin/io/element/android/appconfig/ApplicationConfig.kt || fail 'production name'
 grep -Fq 'const val DESKTOP_APPLICATION_NAME: String = "Écho"' appconfig/src/main/kotlin/io/element/android/appconfig/ApplicationConfig.kt || fail 'desktop name'
 grep -Fq 'resValue("string", "app_name", baseAppName)' app/build.gradle.kts || fail 'debug app name'
 if grep -Fq 'baseAppName dbg' app/build.gradle.kts; then fail 'debug suffix remains'; fi
+grep -Fq 'const val CAN_CREATE_ACCOUNT = true' appconfig/src/main/kotlin/io/element/android/appconfig/OnBoardingConfig.kt || fail 'account creation setting'
+grep -Fq 'screen_onboarding_welcome_title">"Bienvenue"' features/login/impl/src/main/res/values-fr/translations.xml || fail 'French onboarding title'
+grep -Fq 'screen_onboarding_welcome_message">"Contrôlez vos conversations."' features/login/impl/src/main/res/values-fr/translations.xml || fail 'French onboarding message'
 
 logo='appicon/element/src/main/res/drawable-nodpi/ic_launcher_background_echo.png'
 [ -f "$logo" ] || fail 'Echo logo missing'
 [ "$(sha256sum -- "$logo" | awk '{print $1}')" = 'cc9050be4eebceb80b7c52818b9dbff7b5ef69ab20d40d148f40413aec59dba2' ] || fail 'Echo logo checksum'
+[ -f features/login/impl/src/main/res/drawable-nodpi/onboarding_logo.png ] || fail 'onboarding logo missing'
+[ "$(sha256sum -- features/login/impl/src/main/res/drawable-nodpi/onboarding_logo.png | awk '{print $1}')" = 'cc9050be4eebceb80b7c52818b9dbff7b5ef69ab20d40d148f40413aec59dba2' ] || fail 'onboarding logo checksum'
+[ "$(sha256sum -- libraries/designsystem/src/main/res/drawable/onboarding_bg.png | awk '{print $1}')" = 'ece4bc7082cd7c8b0e8307545257a57e84c980c0737ebb563dbe0efea2977b01' ] || fail 'onboarding background checksum'
 
 for variant in debug release nightly; do
   grep -Fq '@drawable/ic_launcher_background_echo' "appicon/element/src/$variant/res/drawable/ic_launcher_background.xml" || fail "launcher background $variant"

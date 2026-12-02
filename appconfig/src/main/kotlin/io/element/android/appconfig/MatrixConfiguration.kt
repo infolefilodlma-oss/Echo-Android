@@ -9,6 +9,7 @@
 package io.element.android.appconfig
 
 object MatrixConfiguration {
+    const val ECHO_HOMESERVER_URL: String = "https://talk.le-fil.net"
     const val MATRIX_TO_PERMALINK_BASE_URL: String = "https://matrix.to/#/"
     val clientPermalinkBaseUrl: String? = null
 }
