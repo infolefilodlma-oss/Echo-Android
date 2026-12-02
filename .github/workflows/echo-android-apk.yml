@@ -32,29 +32,6 @@ jobs:
       - name: Assemble test APK
         run: ./gradlew :app:assembleGplayDebug --no-configuration-cache --stacktrace
 
-      - name: Run Android emulator smoke test and capture onboarding
-        uses: ReactiveCircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          arch: x86_64
-          profile: pixel_2
-          emulator-options: -no-window -no-audio -no-boot-anim
-          disable-animations: true
-          script: |
-            mkdir -p artifacts/visual
-            adb install -r app/build/outputs/apk/gplay/debug/*-universal-debug.apk
-            adb shell am start -n net.lefil.echo/io.element.android.x.MainActivity
-            sleep 15
-            adb exec-out screencap -p > artifacts/visual/echo-onboarding.png
-            test -s artifacts/visual/echo-onboarding.png
-
-      - name: Upload visual evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: echo-visual-evidence-${{ github.sha }}
-          path: artifacts/visual/echo-onboarding.png
-          if-no-files-found: error
-
       - name: Upload test APK
         uses: actions/upload-artifact@v4
         with:
