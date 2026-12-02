@@ -9,7 +9,7 @@ Ce référentiel est dérivé des acquis présents dans `/home/philippea/lefil-e
 | Logo Écho | `echo-visual-reference.sha256` et `/var/www/element/img/logo-fil-echo-round-transparent.png` | Ressources du module `appicon/element` dérivées de l'original ; fond Echo ajouté | Correctif réalisé, empreinte source conservée | Contrôle CI SHA-256 et présence des mipmaps |
 | Lien mobile Écho | Configuration Android existante | `ELEMENT_MOBILE_LINK_PATH = /echo/` | Aucun | Contrôle CI exact |
 | Homeserver / connexion | `config.json.visual-work` (`https://talk.le-fil.net`) | `MatrixConfiguration.ECHO_HOMESERVER_URL`, consommé par `AccountProviderDataSource` comme fournisseur par défaut | Correctif réalisé ; compatibilité serveur à valider réellement | Contrôle CI exact puis connexion sur émulateur |
-| Accueil, logo et arrière-plan | `config.json` active, `VALIDATIONS_ECHO.md`, logo référencé | `onboarding_logo.png` et `onboarding_bg.webp` issus des ressources Web ; textes français « Bienvenue » et « Contrôlez vos conversations. » | Correctif réalisé | Contrôles CI d'empreinte puis capture émulateur |
+| Accueil, logo et arrière-plan | `VALIDATIONS_ECHO.md`, `gradient-blue.svg`, logo référencé | `onboarding_logo.png` et `onboarding_bg.png` issus des ressources Web ; textes français « Bienvenue » et « Contrôlez vos conversations. » | Correctif réalisé | Contrôles CI d'empreinte puis capture émulateur |
 | Typographie et CSS Web | `custom-logo.css.welcome-mobile-final.work` | Aucun équivalent Android démontré dans les fichiers actuels | Écart non corrigé dans cette intervention | Capture Android requise |
 | Traductions et simplifications Web | surcharge `custom_translations_url` et rapports E03 | Aucune équivalence Android complète démontrée | Écart à documenter, sans suppression silencieuse | Revue écran par écran requise |
 | Sécurité et chiffrement | rapports E04 et mécanismes Matrix existants | Mécanismes natifs Element X conservés | Fonctionnement réel non déduit d'une compilation | Recette avec deux comptes requise |
@@ -18,6 +18,4 @@ Ce référentiel est dérivé des acquis présents dans `/home/philippea/lefil-e
 
 La compilation et les contrôles statiques ne suffisent pas à déclarer l'APK conforme. La publication comme version conforme exige en plus les captures et la recette fonctionnelle Android, notamment connexion au homeserver Écho, échanges chiffrés et vérification des parcours. Toute ligne non démontrée reste bloquante.
 
-La recette émulateur est exécutée sur le runner GitHub Ubuntu via `ReactiveCircus/android-emulator-runner`. Elle capture uniquement l'écran réellement rendu par l'application ; l'absence d'une capture ou l'échec du démarrage bloque le job.
-
-Références graphiques contrôlées : logo `cc9050be4eebceb80b7c52818b9dbff7b5ef69ab20d40d148f40413aec59dba2` ; arrière-plan WordPress référencé par la configuration active, SHA-256 `8414dee494e4d5ba5a2e139713ae73af9a0eaa90c5eb8675271932f9e156966e`.
+Références graphiques contrôlées : logo `cc9050be4eebceb80b7c52818b9dbff7b5ef69ab20d40d148f40413aec59dba2` ; arrière-plan Android généré depuis `gradient-blue.svg`, SHA-256 `ece4bc7082cd7c8b0e8307545257a57e84c980c0737ebb563dbe0efea2977b01`.
