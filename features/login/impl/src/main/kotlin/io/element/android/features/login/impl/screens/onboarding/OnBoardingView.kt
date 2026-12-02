@@ -91,7 +91,7 @@ fun OnBoardingView(
     onReportProblem: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showInformation by remember { mutableStateOf(false) }
+    val showInformationState = remember { mutableStateOf(false) }
     val loginView = @Composable {
         LoginModeView(
             loginMode = state.loginModeState.loginMode,
@@ -191,14 +191,14 @@ private fun AddFirstAccountScaffold(
                 buttons()
                 TextButton(
                     text = stringResource(R.string.echo_information),
-                    onClick = { showInformation = true },
+                    onClick = { showInformationState.value = true },
                     leadingIcon = IconSource.Vector(CompoundIcons.Info()),
                 )
             }
         }
     )
-    if (showInformation) {
-        EchoInformationSheet(onDismiss = { showInformation = false })
+    if (showInformationState.value) {
+        EchoInformationSheet(onDismiss = { showInformationState.value = false })
     }
 }
 
