@@ -9,8 +9,8 @@
 package config
 
 object BuildTimeConfig {
-    const val APPLICATION_ID = "io.element.android.x"
-    const val APPLICATION_NAME = "Element X"
+    const val APPLICATION_ID = "net.lefil.echo"
+    const val APPLICATION_NAME = "Écho"
     val METADATA_HOST_REVERSED: String? = null
     val OAUTH_CLIENT_URL_PATH: String? = "apps/android"
     val URL_WEBSITE: String? = null
@@ -35,5 +35,5 @@ object BuildTimeConfig {
     val PUSHER_APP_ID_DEBUG: String? = null
     val PUSHER_APP_ID_NIGHTLY: String? = null
     const val ELEMENT_LINKS_ENABLED: Boolean = true
-    const val ELEMENT_MOBILE_LINK_PATH: String = "/element/"
+    const val ELEMENT_MOBILE_LINK_PATH: String = "/echo/"
 }
