@@ -17,10 +17,21 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Card
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.BiasAlignment
@@ -28,9 +39,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.tokens.generated.CompoundIcons
 import io.element.android.features.login.impl.R
@@ -49,6 +63,7 @@ import io.element.android.libraries.designsystem.theme.components.Button
 import io.element.android.libraries.designsystem.theme.components.Icon
 import io.element.android.libraries.designsystem.theme.components.IconButton
 import io.element.android.libraries.designsystem.theme.components.IconSource
+import io.element.android.libraries.designsystem.theme.components.ModalBottomSheet
 import io.element.android.libraries.designsystem.theme.components.Text
 import io.element.android.libraries.designsystem.theme.components.TextButton
 import io.element.android.libraries.matrix.api.auth.OAuthDetails
@@ -56,6 +71,8 @@ import io.element.android.libraries.permissions.api.localnetwork.LocalNetworkPer
 import io.element.android.libraries.testtags.TestTags
 import io.element.android.libraries.testtags.testTag
 import io.element.android.libraries.ui.strings.CommonStrings
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 
 /**
  * Ref: https://www.figma.com/design/pDlJZGBsri47FNTXMnEdXB/Compound-Android-Templates?node-id=41-6503
@@ -74,6 +91,7 @@ fun OnBoardingView(
     onReportProblem: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var showInformation by remember { mutableStateOf(false) }
     val loginView = @Composable {
         LoginModeView(
             loginMode = state.loginModeState.loginMode,
@@ -134,18 +152,12 @@ private fun AddFirstAccountScaffold(
 ) {
     OnBoardingPage(
         modifier = modifier,
-        renderBackground = state.onBoardingLogoResId == null,
+        renderBackground = true,
         content = {
             Box(
                 modifier = Modifier.fillMaxSize(),
             ) {
-                if (state.onBoardingLogoResId != null) {
-                    OnBoardingLogo(
-                        onBoardingLogoResId = state.onBoardingLogoResId,
-                    )
-                } else {
-                    OnBoardingContent(state = state)
-                }
+                EchoWelcomeContent(onBoardingLogoResId = state.onBoardingLogoResId)
                 if (state.showDeveloperSettings) {
                     IconButton(
                         onClick = onDeveloperSettingsClick,
@@ -175,9 +187,61 @@ private fun AddFirstAccountScaffold(
             loginView()
         },
         footer = {
-            buttons()
+            Column(horizontalAlignment = CenterHorizontally) {
+                buttons()
+                TextButton(
+                    text = stringResource(R.string.echo_information),
+                    onClick = { showInformation = true },
+                    leadingIcon = IconSource.Vector(CompoundIcons.Info()),
+                )
+            }
         }
     )
+    if (showInformation) {
+        EchoInformationSheet(onDismiss = { showInformation = false })
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun EchoInformationSheet(onDismiss: () -> Unit) {
+    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Expanded)
+    val scope = rememberCoroutineScope()
+    val uriHandler = LocalUriHandler.current
+    val entries = listOf(
+        R.string.echo_information_le_fil to "https://le-fil.net/",
+        R.string.echo_information_about to "https://le-fil.net/a-propos-echo.html",
+        R.string.echo_information_privacy to "https://le-fil.net/VieNum/vie-privee.html",
+        R.string.echo_information_legal to "https://le-fil.net/mentions/",
+        R.string.echo_information_matrix to "https://matrix.org/",
+        R.string.echo_information_infomaniak to "https://www.infomaniak.com/",
+    )
+    ModalBottomSheet(
+        sheetState = sheetState,
+        onDismissRequest = onDismiss,
+        scrollable = false,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+        ) {
+            entries.forEach { (label, url) ->
+                TextButton(
+                    text = stringResource(label),
+                    onClick = {
+                        scope.launch {
+                            sheetState.hide()
+                            onDismiss()
+                            uriHandler.openUri(url)
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+    }
 }
 
 /**
@@ -261,8 +325,44 @@ private fun OnBoardingLogo(
     ) {
         Image(
             painter = painterResource(id = onBoardingLogoResId),
-            contentDescription = null
+            contentDescription = null,
+            modifier = Modifier.size(130.dp),
         )
+    }
+}
+
+@Composable
+private fun EchoWelcomeContent(onBoardingLogoResId: Int?) {
+    Card(
+        modifier = Modifier
+            .widthIn(max = 420.dp)
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp),
+        shape = RoundedCornerShape(24.dp),
+    ) {
+        Column(
+            modifier = Modifier.padding(start = 24.dp, top = 24.dp, end = 24.dp, bottom = 32.dp),
+            horizontalAlignment = CenterHorizontally,
+        ) {
+            if (onBoardingLogoResId != null) {
+                Image(
+                    painter = painterResource(onBoardingLogoResId),
+                    contentDescription = null,
+                    modifier = Modifier.size(130.dp),
+                )
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = stringResource(R.string.screen_onboarding_welcome_title),
+                color = androidx.compose.ui.graphics.Color(0xFF1B1D1F),
+                textAlign = TextAlign.Center,
+                style = ElementTheme.typography.fontBodyLgRegular.copy(
+                    fontSize = 20.sp,
+                    lineHeight = 26.sp,
+                    fontWeight = FontWeight.SemiBold,
+                ),
+            )
+        }
     }
 }
 

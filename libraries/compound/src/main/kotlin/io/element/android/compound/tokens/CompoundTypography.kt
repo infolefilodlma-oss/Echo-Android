@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import io.element.android.compound.tokens.generated.TypographyTokens
+import io.element.android.compound.theme.echoPoppinsFontFamily
 
 // 32px (Material) vs 34px, it's the closest one
 internal val compoundHeadingXlRegular = TypographyTokens.fontHeadingXlRegular
@@ -26,7 +27,7 @@ internal val compoundHeadingLgRegular = TypographyTokens.fontHeadingLgRegular
 
 // These are the default M3 values, but we're setting them manually so an update in M3 doesn't break our designs
 internal val defaultHeadlineSmall = TextStyle(
-    fontFamily = FontFamily.Default,
+    fontFamily = echoPoppinsFontFamily,
     fontWeight = FontWeight.Normal,
     lineHeight = 32.sp,
     fontSize = 24.sp,
