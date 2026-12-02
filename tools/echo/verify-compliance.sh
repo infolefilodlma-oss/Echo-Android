@@ -17,6 +17,13 @@ if grep -Fq 'baseAppName dbg' app/build.gradle.kts; then fail 'debug suffix rema
 grep -Fq 'const val CAN_CREATE_ACCOUNT = true' appconfig/src/main/kotlin/io/element/android/appconfig/OnBoardingConfig.kt || fail 'account creation setting'
 grep -Fq 'screen_onboarding_welcome_title">"Bienvenue"' features/login/impl/src/main/res/values-fr/translations.xml || fail 'French onboarding title'
 grep -Fq 'screen_onboarding_welcome_message">"Contrôlez vos conversations."' features/login/impl/src/main/res/values-fr/translations.xml || fail 'French onboarding message'
+grep -Fq 'bgActionPrimaryRest = Color(0xFF38306B)' app/src/main/kotlin/io/element/android/x/EchoThemeColors.kt || fail 'Echo primary action color'
+grep -Fq 'bgAccentRest = Color(0xFF4A0050)' app/src/main/kotlin/io/element/android/x/EchoThemeColors.kt || fail 'Echo accent color'
+grep -Fq 'textActionAccent = Color(0xFF4A0050)' app/src/main/kotlin/io/element/android/x/EchoThemeColors.kt || fail 'Echo accent text color'
+grep -Fq 'textOnSolidPrimary = Color(0xFFFFFFFF)' app/src/main/kotlin/io/element/android/x/EchoThemeColors.kt || fail 'Echo solid text color'
+grep -Fq 'if (isLight)' app/src/main/kotlin/io/element/android/x/EchoThemeColors.kt || fail 'Echo light/dark branching'
+grep -Fq 'compoundLight = colors.light.withEchoBranding()' app/src/main/kotlin/io/element/android/x/MainActivity.kt || fail 'Echo light colors not injected'
+grep -Fq 'compoundDark = colors.dark.withEchoBranding()' app/src/main/kotlin/io/element/android/x/MainActivity.kt || fail 'Echo dark colors not injected'
 
 logo='appicon/element/src/main/res/drawable-nodpi/ic_launcher_background_echo.png'
 [ -f "$logo" ] || fail 'Echo logo missing'
