@@ -23,7 +23,8 @@ logo='appicon/element/src/main/res/drawable-nodpi/ic_launcher_background_echo.pn
 [ "$(sha256sum -- "$logo" | awk '{print $1}')" = 'cc9050be4eebceb80b7c52818b9dbff7b5ef69ab20d40d148f40413aec59dba2' ] || fail 'Echo logo checksum'
 [ -f features/login/impl/src/main/res/drawable-nodpi/onboarding_logo.png ] || fail 'onboarding logo missing'
 [ "$(sha256sum -- features/login/impl/src/main/res/drawable-nodpi/onboarding_logo.png | awk '{print $1}')" = 'cc9050be4eebceb80b7c52818b9dbff7b5ef69ab20d40d148f40413aec59dba2' ] || fail 'onboarding logo checksum'
-[ "$(sha256sum -- libraries/designsystem/src/main/res/drawable/onboarding_bg.png | awk '{print $1}')" = 'ece4bc7082cd7c8b0e8307545257a57e84c980c0737ebb563dbe0efea2977b01' ] || fail 'onboarding background checksum'
+[ "$(sha256sum -- libraries/designsystem/src/main/res/drawable/onboarding_bg.webp | awk '{print $1}')" = '8414dee494e4d5ba5a2e139713ae73af9a0eaa90c5eb8675271932f9e156966e' ] || fail 'onboarding background checksum'
+[ "$(sha256sum -- libraries/designsystem/src/main/res/drawable-night/onboarding_bg.webp | awk '{print $1}')" = '8414dee494e4d5ba5a2e139713ae73af9a0eaa90c5eb8675271932f9e156966e' ] || fail 'night onboarding background checksum'
 
 for variant in debug release nightly; do
   grep -Fq '@drawable/ic_launcher_background_echo' "appicon/element/src/$variant/res/drawable/ic_launcher_background.xml" || fail "launcher background $variant"
