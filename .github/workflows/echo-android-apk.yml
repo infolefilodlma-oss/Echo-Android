@@ -1,9 +1,9 @@
-name: Écho test APK
+name: Echo Android APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ "echo/v26.11.1" ]
+    branches: [ "main" ]
 
 permissions:
   contents: read
