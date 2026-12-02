@@ -91,7 +91,6 @@ fun OnBoardingView(
     onReportProblem: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val showInformationState = remember { mutableStateOf(false) }
     val loginView = @Composable {
         LoginModeView(
             loginMode = state.loginModeState.loginMode,
@@ -136,7 +135,6 @@ fun OnBoardingView(
             loginView = loginView,
             buttons = buttons,
             onBackClick = onBackClick,
-            onDeveloperSettingsClick = onDeveloperSettingsClick,
         )
     }
 }
@@ -147,9 +145,9 @@ private fun AddFirstAccountScaffold(
     loginView: @Composable () -> Unit,
     buttons: @Composable () -> Unit,
     onBackClick: () -> Unit,
-    onDeveloperSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val showInformationState = remember { mutableStateOf(false) }
     OnBoardingPage(
         modifier = modifier,
         renderBackground = true,
@@ -158,17 +156,14 @@ private fun AddFirstAccountScaffold(
                 modifier = Modifier.fillMaxSize(),
             ) {
                 EchoWelcomeContent(onBoardingLogoResId = state.onBoardingLogoResId)
-                if (state.showDeveloperSettings) {
-                    IconButton(
-                        onClick = onDeveloperSettingsClick,
-                        modifier = Modifier
-                            .align(Alignment.TopStart),
-                    ) {
-                        Icon(
-                            imageVector = CompoundIcons.SettingsSolid(),
-                            contentDescription = stringResource(CommonStrings.common_developer_options),
-                        )
-                    }
+                IconButton(
+                    onClick = { showInformationState.value = true },
+                    modifier = Modifier.align(Alignment.TopEnd),
+                ) {
+                    Icon(
+                        imageVector = CompoundIcons.OverflowVertical(),
+                        contentDescription = stringResource(R.string.echo_information),
+                    )
                 }
                 if (state.showBackButton) {
                     // Add icon button to "navigate back"
@@ -189,11 +184,6 @@ private fun AddFirstAccountScaffold(
         footer = {
             Column(horizontalAlignment = CenterHorizontally) {
                 buttons()
-                TextButton(
-                    text = stringResource(R.string.echo_information),
-                    onClick = { showInformationState.value = true },
-                    leadingIcon = IconSource.Vector(CompoundIcons.Info()),
-                )
             }
         }
     )
