@@ -1,6 +1,6 @@
 # ÉCHO — RÉFÉRENTIEL MAÎTRE PERMANENT
 
-> Version 1.0.2 — 2026-12-03 — statut documentaire : VALIDATED / PROTECTED
+> Version 1.0.3 — 2026-12-03 — statut documentaire : VALIDATED / PROTECTED
 >
 > **Autorité linguistique :** la version française fait foi en cas de divergence avec la version anglaise.
 >
@@ -86,11 +86,11 @@ Le texte existant sur l’origine spirituelle et métaphysique du nom, le Signe 
 
 ### UI-001 — Identité graphique — VALIDATED / PENDING
 
-La police est Poppins ; la cohérence vise la famille Le Fil, Agora et Atrium. Couleurs de référence : bleu-magenta `#4A0050` et violet Écho `#38306B`.
+La police est Poppins ; la cohérence vise la famille Le Fil, Agora et Atrium. La palette contractuelle Écho est : actions principales `#13016F`, texte et pictogrammes sur boutons foncés `#FFFFFF`, fond général clair blanc lavande `#FBF8FD`, cartes `#FFFFFF`, surfaces secondaires `#F3EFF8`, dégradés décoratifs légers `#E9E3F3` vers `#FBF8FD`, bleu nuit `#060122`, indigo complémentaires `#0E0151` et `#4008A1`, violet complémentaire `#3A0A8A`, mauve complémentaire `#290C41` et accent orange `#F58220`. Le mauve ne doit jamais devenir dominant.
 
 Logo officiel définitif : `https://le-fil.net/wp-content/uploads/2026/12/file_000000005ea081f49d452a67f0a2c3ec-1.png`. Il MUST conserver la transparence extérieure au cercle, le cercle bleu-violet, le liseré clair et les proportions originales ; aucune retouche n’est autorisée.
 
-Arrière-plan original : `https://le-fil.net/wp-content/uploads/2026/05/milad-fakurian-Oi_oaJk3qlo-unsplash-scaled_lwsoptimized.webp`. Il MUST NOT être recréé approximativement. Dimensions, espacements et composants définitifs restent PENDING jusqu’à validation graphique.
+Arrière-plan original : `https://le-fil.net/wp-content/uploads/2026/05/milad-fakurian-Oi_oaJk3qlo-unsplash-scaled_lwsoptimized.webp`. Il MUST NOT être recréé approximativement. Dimensions, espacements et composants définitifs restent PENDING jusqu’à validation graphique. Pour Android, cette palette est capitalisée dans les tokens Compound existants ; la liste authentifiée utilise le fond lavande, un dégradé supérieur discret et le FAB natif bleu outremer à pictogramme blanc. Les surfaces natives du mode sombre sont préservées, avec suppression des dégradés décoratifs verts. Les couleurs fonctionnelles, indicateurs de sécurité, avatars, mécanismes métier, accueil initial, landing page, logos, Poppins et bulles de conversation sont hors de cette harmonisation.
 
 ### AND-001 — Base Android sanctuarisée — PROTECTED / VERIFIED
 
@@ -106,7 +106,11 @@ Aucune de ces améliorations n’est une autorisation d’exécution sans valida
 
 ### DEV-001 — Références techniques — VALIDATED
 
-Les références obligatoires sont Element X Android, Tchap X et sa PR #59, Twake Chat, SchildiChat Next, Signal, Agora et Atrium. Une amélioration seulement étudiée MUST NOT être déclarée intégrée. Toute solution MUST reposer sur le code existant, la documentation officielle de la version et les retours d’expérience établis.
+Les références obligatoires sont Element X Android, Tchap X et sa PR #59, Twake Chat, SchildiChat Next, Signal, Agora et Atrium. La priorité absolue va aux forks directs d’Element X Android, en particulier Tchap X et SchildiChat Next. Leurs commits, correctifs, pull requests et mécanismes natifs MUST être exploités prioritairement lorsque pertinents.
+
+Tchap X MUST être capitalisé pour les éléments déjà identifiés : PR #59, Compound, FeatureFlags, personnalisation applicative, menus et mécanismes de fabrication. SchildiChat Next MUST être capitalisé pour les études existantes sur la personnalisation et l’ergonomie des conversations. Twake Chat est une référence complémentaire pour les parcours utilisateurs ; son architecture Flutter MUST NOT être transposée directement sans étude et compatibilité démontrées. Signal est une référence exclusivement graphique et ergonomique, jamais une référence technique.
+
+Pour E05.11, chaque amélioration MUST être associée à une source vérifiable, un point d’intégration existant, une compatibilité démontrée et des critères anti-régression. Les études antérieures MUST être conservées. Les acquis démontrés MUST être distingués des pistes restant à étudier ; aucune référence manquante ne doit être inventée.
 
 ### DEV-002 — Feuille de route — VALIDATED
 
@@ -152,6 +156,8 @@ AC-001 contenu précédent préservé ; AC-002 français et anglais complets ; A
 2026-12-03, version 1.0.0 : création du référentiel maître bilingue et de son miroir GitHub. Origine : décision explicite du responsable du projet dans la mission de création documentaire. Statut : VALIDATED pour les décisions fournies ; PROPOSED/PENDING conservé lorsque la validation n’était pas démontrée.
 
 2026-12-03, version 1.0.1 : ajout exclusif de QA-002 dans les deux langues, protocole anti-moulinage. Origine : décision explicite du responsable du projet. Statut : VALIDATED / PROTECTED.
+
+2026-12-03, version 1.0.3 : capitalisation bilingue des références prioritaires DEV-001 et des exigences de traçabilité E05.11. Origine : décision explicite du responsable du projet. Statut : VALIDATED / PROTECTED.
 
 ### DOC-007 — Questions restant à arbitrer — PENDING
 
@@ -223,7 +229,7 @@ The spirit is universal and open to everyone: as far as possible, love one’s n
 
 ### UI-001 — Permanent visual identity — VALIDATED / PENDING
 
-The font is Poppins and the visual family is Le Fil, Agora and Atrium. Reference colors are blue-magenta `#4A0050` and Écho purple `#38306B`. The official logo is `https://le-fil.net/wp-content/uploads/2026/12/file_000000005ea081f49d452a67f0a2c3ec-1.png`; its outer transparency, blue-purple circle, light rim and original proportions MUST be preserved and it MUST NOT be retouched. The original background is `https://le-fil.net/wp-content/uploads/2026/05/milad-fakurian-Oi_oaJk3qlo-unsplash-scaled_lwsoptimized.webp` and MUST NOT be approximated. Final dimensions, spacing and component values remain PENDING until visual approval.
+The font is Poppins and the visual family is Le Fil, Agora and Atrium. The contractual Écho palette is: primary actions `#13016F`, text and pictograms on dark buttons `#FFFFFF`, light lavender-white global background `#FBF8FD`, cards `#FFFFFF`, secondary surfaces `#F3EFF8`, light decorative gradients `#E9E3F3` to `#FBF8FD`, night blue `#060122`, complementary indigos `#0E0151` and `#4008A1`, complementary violet `#3A0A8A`, complementary mauve `#290C41`, and orange accent `#F58220`. Mauve MUST NOT become dominant. The official logo is `https://le-fil.net/wp-content/uploads/2026/12/file_000000005ea081f49d452a67f0a2c3ec-1.png`; its outer transparency, blue-purple circle, light rim and original proportions MUST be preserved and it MUST NOT be retouched. The original background is `https://le-fil.net/wp-content/uploads/2026/05/milad-fakurian-Oi_oaJk3qlo-unsplash-scaled_lwsoptimized.webp` and MUST NOT be approximated. Final dimensions, spacing and component values remain PENDING until visual approval. For Android, the palette is capitalized in existing Compound tokens; the authenticated list uses the lavender background, a discreet top gradient and a native ultramarine FAB with a white pictogram. Native dark surfaces are preserved and inherited green decorative gradients are removed. Functional colors, security indicators, avatars, business mechanisms, initial home, landing page, logos, Poppins and conversation bubbles are outside this harmonization.
 
 ### AND-001 — Protected Android baseline — PROTECTED / VERIFIED
 
@@ -235,7 +241,11 @@ The recorded work includes identifying Écho as messaging; balancing the home; g
 
 ### DEV-001 — Technical references — VALIDATED
 
-Mandatory references are Element X Android, Tchap X and PR #59, Twake Chat, SchildiChat Next, Signal, Agora and Atrium. A merely studied improvement MUST NOT be claimed as integrated. Every solution MUST rely on existing code, version-matching official documentation and established experience.
+Mandatory references are Element X Android, Tchap X and PR #59, Twake Chat, SchildiChat Next, Signal, Agora and Atrium. Direct Element X Android forks, especially Tchap X and SchildiChat Next, have absolute priority. Their relevant commits, fixes, pull requests and native mechanisms MUST be used first.
+
+Tchap X MUST be capitalized for the elements already identified: PR #59, Compound, FeatureFlags, application customization, menus and build mechanisms. SchildiChat Next MUST be capitalized for existing studies on conversation customization and ergonomics. Twake Chat is a complementary reference for user journeys; its Flutter architecture MUST NOT be directly transposed without demonstrated study and compatibility. Signal is exclusively a visual and ergonomic reference, never a technical reference.
+
+For E05.11, every improvement MUST be linked to a verifiable source, an existing integration point, demonstrated compatibility and anti-regression criteria. Previous studies MUST be preserved. Demonstrated acquisitions MUST be distinguished from leads still requiring study; missing references MUST NOT be invented.
 
 ### DEV-002 — Roadmap — VALIDATED
 
@@ -280,6 +290,8 @@ AC-001 previous content preserved; AC-002 complete French and English; AC-003 ma
 
 2026-12-03, version 1.0.1: exclusive addition of QA-002 in French and English, the anti-waste protocol. Origin: explicit project-owner decision. Status: VALIDATED / PROTECTED.
 
+2026-12-03, version 1.0.3: bilingual capitalization of prioritized DEV-001 references and E05.11 traceability requirements. Origin: explicit project-owner decision. Status: VALIDATED / PROTECTED.
+
 ### DOC-007 — Open questions — PENDING
 
 Final dimensions and components, editorial validation of name-origin sources, complete messaging acceptance and multiplatform validations remain to be decided or demonstrated in their respective work packages.
@@ -290,8 +302,15 @@ The permanent file `/home/philippea/lefil-echo-pilotage/ECHO-CONTENUS-EDITORIAUX
 
 ## Initial change log
 
+### E05.08 — Déploiement public — VERIFIED / PARTIAL
+
+2026-12-03, version 1.0.3 : publication de la landing page validée sous `/accueil/`, sans remplacement de l’index natif Element Web. Le lien « À propos » injecté dans les pieds de page d’authentification pointe désormais vers `https://echo.le-fil.net/accueil/`. Les routes natives `#/login`, `#/register`, `#/welcome` et les routes Matrix restent servies par Element Web. Source déployée : `/home/philippea/Echo-landing-version-finale.html`, SHA-256 `a4cb03b63b463b5e6c5fa6e6bc8aad2b50af20ba77c7c6db55c72858f68ca47a`. Sauvegarde ciblée : `/home/philippea/backups/echo-e05-08-deploy-20261203/`. Recette exécutée aux largeurs 390, 768 et 1280 px : PASS pour rendu, Poppins, absence de débordement, liens, fenêtres d’information, diaporama et accueil natif. Accès à une session authentifiée et conversation privée : non démontrable dans le navigateur de recette sans session existante.
+
+2026-12-03, version 1.0.4 : E05.08.01 — remplacement du texte provisoire de la fenêtre « Installer Écho » par le message temporaire validé sur la page `/accueil/`. Le mécanisme `<dialog>` existant, les fenêtres Matrix/Infomaniak, le bouton orange, les graphismes, les contenus, le diaporama et les parcours Element Web sont inchangés. Sauvegarde ciblée : `/home/philippea/backups/echo-e05-08-01-20261203/`. Recette réelle aux largeurs 390, 768 et 1280 px : PASS pour ouverture, texte exact, fermeture avec retour du focus, trois fenêtres successives, absence d’erreur JavaScript et diaporama.
+
 | Version | Date | Scope | Origin | Status |
 |---|---|---|---|---|
 | 1.0.0 | 2026-12-03 | Initial bilingual master; GOV, ARC, UX, UI, WEB, AND, DEV, QA, REL, SEC, DOC requirements | Project-owner creation request | VALIDATED / PROTECTED |
 | 1.0.1 | 2026-12-03 | Added QA-002 in French and English | Project-owner anti-waste protocol request | VALIDATED / PROTECTED |
 | 1.0.2 | 2026-12-03 | Added DOC-008 and supplied source editorial content reference in French and English | Project-owner E05.08 content-integration request | VALIDATED / PROTECTED |
+| 1.0.3 | 2026-12-03 | Prioritized direct Element X forks and documented E05.11 source, integration, compatibility and anti-regression requirements in French and English | Project-owner E05.11 reference-capitalization request | VALIDATED / PROTECTED |
