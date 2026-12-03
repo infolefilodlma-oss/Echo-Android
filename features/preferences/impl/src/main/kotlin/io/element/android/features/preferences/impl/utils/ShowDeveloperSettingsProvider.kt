@@ -33,7 +33,7 @@ class ShowDeveloperSettingsProvider(
     val showDeveloperSettings: StateFlow<Boolean> = _showDeveloperSettings
 
     fun unlockDeveloperSettings(scope: CoroutineScope) {
-        if (multipleTapToUnlock.unlock(scope)) {
+        if (isDeveloperBuild && multipleTapToUnlock.unlock(scope)) {
             _showDeveloperSettings.value = true
         }
     }

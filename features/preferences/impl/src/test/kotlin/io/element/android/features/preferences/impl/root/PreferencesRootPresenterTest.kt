@@ -171,7 +171,7 @@ class PreferencesRootPresenterTest {
     }
 
     @Test
-    fun `present - developer settings can be enabled in release builds`() = runTest {
+    fun `present - developer settings cannot be enabled in release builds`() = runTest {
         createPreferencesRootPresenter(
             showDeveloperSettingsProvider = ShowDeveloperSettingsProvider(aBuildMeta(BuildType.RELEASE))
         ).test {
@@ -180,7 +180,7 @@ class PreferencesRootPresenterTest {
                 assertThat(loadedState.showDeveloperSettings).isFalse()
                 loadedState.eventSink(PreferencesRootEvent.OnVersionInfoClick)
             }
-            assertThat(awaitItem().showDeveloperSettings).isTrue()
+            expectNoEvents()
         }
     }
 
