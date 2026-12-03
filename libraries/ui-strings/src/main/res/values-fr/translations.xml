@@ -220,7 +220,7 @@
   <string name="action_yes">"Oui"</string>
   <string name="action_yes_try_again">"Oui, réessayez"</string>
   <string name="common_about">"À propos"</string>
-  <string name="common_acceptable_use_policy">"Politique d’utilisation acceptable"</string>
+  <string name="common_acceptable_use_policy">"Conditions d’utilisation"</string>
   <string name="common_account_settings">"Paramètres du compte"</string>
   <string name="common_add_another_account">"Ajouter un autre compte"</string>
   <string name="common_adding_caption">"Ajout d’une légende"</string>
@@ -334,7 +334,7 @@ Raison : %1$s."</string>
   <string name="common_not_encrypted">"Non chiffré"</string>
   <string name="common_offline">"Hors ligne"</string>
   <string name="common_on_a_call">"En appel"</string>
-  <string name="common_open_source_licenses">"Licences open source"</string>
+  <string name="common_open_source_licenses">"Licences des logiciels libres"</string>
   <string name="common_or">"ou"</string>
   <string name="common_other_options">"Autres options"</string>
   <string name="common_password">"Mot de passe"</string>

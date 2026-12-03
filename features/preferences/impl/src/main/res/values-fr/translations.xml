@@ -55,7 +55,7 @@
   <string name="screen_labs_enable_threads_description">"Un changement entraînera le redémarrage de l’application."</string>
   <string name="screen_labs_header_description">"Découvrez nos dernières idées en cours de développement. Ces fonctionnalités ne sont pas encore finalisées; elles peuvent être instables et évoluer."</string>
   <string name="screen_labs_header_title">"Envie d’expérimenter?"</string>
-  <string name="screen_labs_title">"Expérimental"</string>
+  <string name="screen_labs_title">"Fonctionnalités en test"</string>
   <string name="screen_moderation_and_safety_invites_heading">"Invitations"</string>
   <string name="screen_moderation_and_safety_other_users_heading">"Autres utilisateurs"</string>
   <string name="screen_moderation_and_safety_share_presence_heading">"Votre apparence"</string>
