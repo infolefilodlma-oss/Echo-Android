@@ -30,6 +30,7 @@ import com.bumble.appyx.core.integrationpoint.NodeActivity
 import com.bumble.appyx.core.plugin.NodeReadyObserver
 import io.element.android.compound.colors.SemanticColorsLightDark
 import io.element.android.compound.theme.ElementTheme
+import io.element.android.compound.theme.withEchoBranding
 import io.element.android.features.lockscreen.api.LockScreenEntryPoint
 import io.element.android.features.lockscreen.api.LockScreenLockState
 import io.element.android.features.lockscreen.api.LockScreenService
@@ -79,8 +80,8 @@ class MainActivity : NodeActivity() {
         ElementThemeApp(
             appPreferencesStore = appBindings.preferencesStore(),
             featureFlagService = appBindings.featureFlagService(),
-            compoundLight = colors.light,
-            compoundDark = colors.dark,
+            compoundLight = colors.light.withEchoBranding(),
+            compoundDark = colors.dark.withEchoBranding(),
             buildMeta = appBindings.buildMeta()
         ) {
             CompositionLocalProvider(

@@ -32,9 +32,9 @@ import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedInject
 import im.vector.app.features.analytics.plan.MobileScreen
 import io.element.android.annotations.ContributesNode
-import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.colors.SemanticColorsLightDark
-import io.element.android.compound.tokens.generated.SemanticColors
+import io.element.android.compound.theme.ElementTheme
+import io.element.android.compound.theme.withEchoConversationBranding
 import io.element.android.features.enterprise.api.EnterpriseService
 import io.element.android.features.home.api.HomeEntryPoint
 import io.element.android.features.home.impl.components.RoomListMenuAction
@@ -227,8 +227,8 @@ class HomeFlowNode(
 
             ElementTheme(
                 applySystemBarsUpdate = false,
-                compoundLight = colors.light.withEchoBranding(),
-                compoundDark = colors.dark.withEchoBranding(),
+                compoundLight = colors.light.withEchoConversationBranding(),
+                compoundDark = colors.dark.withEchoConversationBranding(),
             ) {
                 HomeView(
                     homeState = state,
@@ -303,38 +303,4 @@ class HomeFlowNode(
             NavTarget.Root -> rootNode(buildContext)
         }
     }
-}
-
-private fun SemanticColors.withEchoBranding(): SemanticColors = if (isLight) {
-    copy(
-        bgActionPrimaryRest = androidx.compose.ui.graphics.Color(0xFF13016F),
-        bgCanvasDefault = androidx.compose.ui.graphics.Color(0xFFFBF8FD),
-        bgCanvasDefaultLevel1 = androidx.compose.ui.graphics.Color.White,
-        bgSubtlePrimary = androidx.compose.ui.graphics.Color(0xFFF3EFF8),
-        bgSubtleSecondary = androidx.compose.ui.graphics.Color(0xFFF3EFF8),
-        gradientActionStop1 = androidx.compose.ui.graphics.Color(0xFF13016F),
-        gradientActionStop2 = androidx.compose.ui.graphics.Color(0xFF13016F),
-        gradientActionStop3 = androidx.compose.ui.graphics.Color(0xFF13016F),
-        gradientActionStop4 = androidx.compose.ui.graphics.Color(0xFF13016F),
-        textOnSolidPrimary = androidx.compose.ui.graphics.Color.White,
-        gradientSubtleStop1 = androidx.compose.ui.graphics.Color(0xFFE9E3F3),
-        gradientSubtleStop2 = androidx.compose.ui.graphics.Color(0xFFE9E3F3),
-        gradientSubtleStop3 = androidx.compose.ui.graphics.Color(0xFFFBF8FD),
-        gradientSubtleStop4 = androidx.compose.ui.graphics.Color(0xFFFBF8FD),
-        gradientSubtleStop5 = androidx.compose.ui.graphics.Color(0xFFFBF8FD),
-        gradientSubtleStop6 = androidx.compose.ui.graphics.Color(0xFFFBF8FD),
-    )
-} else {
-    copy(
-        gradientActionStop1 = androidx.compose.ui.graphics.Color(0xFF13016F),
-        gradientActionStop2 = androidx.compose.ui.graphics.Color(0xFF13016F),
-        gradientActionStop3 = androidx.compose.ui.graphics.Color(0xFF13016F),
-        gradientActionStop4 = androidx.compose.ui.graphics.Color(0xFF13016F),
-        gradientSubtleStop1 = androidx.compose.ui.graphics.Color.Transparent,
-        gradientSubtleStop2 = androidx.compose.ui.graphics.Color.Transparent,
-        gradientSubtleStop3 = androidx.compose.ui.graphics.Color.Transparent,
-        gradientSubtleStop4 = androidx.compose.ui.graphics.Color.Transparent,
-        gradientSubtleStop5 = androidx.compose.ui.graphics.Color.Transparent,
-        gradientSubtleStop6 = androidx.compose.ui.graphics.Color.Transparent,
-    )
 }

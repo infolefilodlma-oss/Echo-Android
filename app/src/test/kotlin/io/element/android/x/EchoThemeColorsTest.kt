@@ -2,13 +2,25 @@ package io.element.android.x
 
 import androidx.compose.ui.graphics.Color
 import com.google.common.truth.Truth.assertThat
+import io.element.android.compound.theme.withEchoBranding
+import io.element.android.compound.theme.withEchoConversationBranding
 import io.element.android.compound.tokens.generated.compoundColorsLight
 import org.junit.Test
 
 class EchoThemeColorsTest {
     @Test
-    fun `light palette overrides only validated Echo roles`() {
+    fun `general branding preserves the audited global palette`() {
         val result = compoundColorsLight.withEchoBranding()
+
+        assertThat(result.bgActionPrimaryRest).isEqualTo(Color(0xFF38306B))
+        assertThat(result.bgAccentRest).isEqualTo(Color(0xFF4A0050))
+        assertThat(result.textActionAccent).isEqualTo(Color(0xFF4A0050))
+        assertThat(result.textOnSolidPrimary).isEqualTo(Color.White)
+    }
+
+    @Test
+    fun `light palette overrides only validated Echo roles`() {
+        val result = compoundColorsLight.withEchoConversationBranding()
 
         assertThat(result.bgActionPrimaryRest).isEqualTo(Color(0xFF13016F))
         assertThat(result.bgCanvasDefault).isEqualTo(Color(0xFFFBF8FD))
@@ -28,7 +40,7 @@ class EchoThemeColorsTest {
     fun `dark palette is preserved until a validated dark palette exists`() {
         val dark = compoundColorsLight.copy(isLight = false)
 
-        val result = dark.withEchoBranding()
+        val result = dark.withEchoConversationBranding()
 
         assertThat(result.gradientSubtleStop1).isEqualTo(Color.Transparent)
         assertThat(result.gradientSubtleStop6).isEqualTo(Color.Transparent)

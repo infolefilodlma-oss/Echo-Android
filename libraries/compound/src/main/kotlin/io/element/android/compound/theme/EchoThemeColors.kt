@@ -4,13 +4,25 @@
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial.
  */
 
-package io.element.android.x
+package io.element.android.compound.theme
 
 import androidx.compose.ui.graphics.Color
 import io.element.android.compound.tokens.generated.SemanticColors
 
-/** Applies the contractual Echo palette while preserving functional Compound roles. */
-internal fun SemanticColors.withEchoBranding(): SemanticColors = if (isLight) {
+/** Preserves the validated general Echo branding used outside the authenticated conversation list. */
+fun SemanticColors.withEchoBranding(): SemanticColors = if (isLight) {
+    copy(
+        bgActionPrimaryRest = Color(0xFF38306B),
+        bgAccentRest = Color(0xFF4A0050),
+        textActionAccent = Color(0xFF4A0050),
+        textOnSolidPrimary = Color(0xFFFFFFFF),
+    )
+} else {
+    this
+}
+
+/** Applies the contractual E05.10 palette to the authenticated conversation list. */
+fun SemanticColors.withEchoConversationBranding(): SemanticColors = if (isLight) {
     copy(
         bgActionPrimaryRest = Color(0xFF13016F),
         bgCanvasDefault = Color(0xFFFBF8FD),
