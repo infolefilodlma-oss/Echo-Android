@@ -76,8 +76,8 @@ internal fun TimelineItem.Event.canBeGrouped(): Boolean {
         is TimelineItemLegacyCallInviteContent,
         is TimelineItemRtcNotificationContent -> false
         is TimelineItemProfileChangeContent,
-        is TimelineItemRoomMembershipContent -> false
-        is TimelineItemStateEventContent -> content.groupableStateEvent != null
+        is TimelineItemRoomMembershipContent,
+        is TimelineItemStateEventContent -> true
     }
 }
 

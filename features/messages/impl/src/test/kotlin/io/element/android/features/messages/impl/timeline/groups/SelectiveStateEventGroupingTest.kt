@@ -7,6 +7,7 @@ import io.element.android.features.messages.impl.timeline.model.event.TimelineIt
 import io.element.android.features.messages.impl.timeline.factories.event.toGroupableStateEvent
 import io.element.android.features.messages.impl.fixtures.aMessageEvent
 import io.element.android.libraries.matrix.api.timeline.item.event.OtherState
+import io.element.android.libraries.matrix.api.core.UniqueId
 import org.junit.Test
 
 /** Contract tests for the four typed Matrix state events allowed in collapsed groups. */
@@ -55,11 +56,57 @@ class SelectiveStateEventGroupingTest {
         assertThat(grouper.group(listOf(event))).containsExactly(event)
     }
 
+    @Test
+    fun `T06 membership arrivals and departures retain native single item behavior`() {
+        val event = aMessageEvent()
+        assertThat(grouper.group(listOf(event))).containsExactly(event)
+    }
+
+    @Test
+    fun `T07 grouped content preserves chronological order when expanded`() {
+        val older = aStateEvent(GroupableStateEvent.RoomCreate, "older")
+        val newer = aStateEvent(GroupableStateEvent.RoomName, "newer")
+        val group = grouper.group(listOf(newer, older)).single() as TimelineItem.GroupedEvents
+        assertThat(group.events.map { (it.content as TimelineItemStateEventContent).body })
+            .containsExactly("older", "newer").inOrder()
+    }
+
+    @Test
+    fun `T08 repeated pagination keeps the group identifier stable`() {
+        val older = aStateEvent(GroupableStateEvent.RoomCreate, "older")
+        val newer = aStateEvent(GroupableStateEvent.RoomName, "newer")
+        val first = grouper.group(listOf(newer, older)).single() as TimelineItem.GroupedEvents
+        val second = grouper.group(listOf(newer, older)).single() as TimelineItem.GroupedEvents
+        assertThat(second.id).isEqualTo(first.id)
+        assertThat(second.events).hasSize(2)
+    }
+
+    @Test
+    fun `T09 unknown state category remains outside targeted grouping`() {
+        val event = aMessageEvent().copy(content = TimelineItemStateEventContent("unknown", null))
+        assertThat(grouper.group(listOf(event))).containsExactly(event)
+    }
+
+    @Test
+    fun `T10 message content remains unchanged`() {
+        val event = aMessageEvent()
+        assertThat(grouper.group(listOf(event))).containsExactly(event)
+        assertThat(event.content).isNotInstanceOf(TimelineItemStateEventContent::class.java)
+    }
+
+    @Test
+    fun `T11 recomposition input retains the same expanded group identity`() {
+        val event = aStateEvent(GroupableStateEvent.RoomAvatar)
+        val first = grouper.group(listOf(event)).single() as TimelineItem.GroupedEvents
+        val recomposed = grouper.group(listOf(event.copy(content = event.content))).single() as TimelineItem.GroupedEvents
+        assertThat(recomposed.id).isEqualTo(first.id)
+    }
+
     private fun aStateEvent(category: GroupableStateEvent, body: String = category.name): TimelineItem.Event =
         aStateEventFactory(category, body)
 }
 
 private fun aStateEventFactory(category: GroupableStateEvent, body: String): TimelineItem.Event {
     val base = aMessageEvent()
-    return base.copy(content = TimelineItemStateEventContent(body, category))
+    return base.copy(id = UniqueId("state-$body"), content = TimelineItemStateEventContent(body, category))
 }

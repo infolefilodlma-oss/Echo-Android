@@ -14,6 +14,8 @@ import dev.zacsweers.metro.SingleIn
 import io.element.android.features.messages.impl.timeline.model.TimelineItem
 import io.element.android.features.messages.impl.timeline.model.TimelineItemThreadInfo
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemRedactedContent
+import io.element.android.features.messages.impl.timeline.model.event.GroupableStateEvent
+import io.element.android.features.messages.impl.timeline.model.event.TimelineItemStateEventContent
 import io.element.android.libraries.di.RoomScope
 import io.element.android.libraries.matrix.api.core.UniqueId
 import kotlinx.collections.immutable.toImmutableList
@@ -33,16 +35,22 @@ class TimelineItemGrouper {
     fun group(from: List<TimelineItem>): List<TimelineItem> {
         val result = mutableListOf<TimelineItem>()
         val currentGroup = mutableListOf<TimelineItem.Event>()
+        var currentGroupCategory: GroupableStateEvent? = null
         from.forEach { timelineItem ->
             if (timelineItem is TimelineItem.Event && timelineItem.canBeGrouped()) {
-                currentGroup.add(0, timelineItem)
-            } else {
-                // timelineItem cannot be grouped
-                if (currentGroup.isNotEmpty()) {
-                // Targeted state events form a GroupedEvents even when the group has one item.
+                val category = timelineItem.groupableStateEventOrNull()
+                if (currentGroup.isNotEmpty() && currentGroupCategory != category && (currentGroupCategory != null || category != null)) {
                     result.addGroup(groupIds, currentGroup)
                     currentGroup.clear()
                 }
+                currentGroup.add(0, timelineItem)
+                currentGroupCategory = category
+            } else {
+                if (currentGroup.isNotEmpty()) {
+                    result.addGroup(groupIds, currentGroup)
+                    currentGroup.clear()
+                }
+                currentGroupCategory = null
                 result.add(timelineItem)
             }
         }
@@ -61,8 +69,7 @@ private fun MutableList<TimelineItem>.addGroup(
     groupIds: MutableMap<String, String>,
     groupOfItems: MutableList<TimelineItem.Event>
 ) {
-    if (groupOfItems.size == 1 && groupOfItems.first().isNotSingleTargetStateEvent()) {
-        // Non-targeted runs retain the native single-item presentation.
+    if (groupOfItems.size == 1 && groupOfItems.first().groupableStateEventOrNull() == null) {
         add(groupOfItems.first())
     } else {
         val groupId = groupIds.getOrPutGroupId(groupOfItems)
@@ -76,11 +83,8 @@ private fun MutableList<TimelineItem>.addGroup(
     }
 }
 
-private fun TimelineItem.Event.isNotSingleTargetStateEvent(): Boolean = when (val eventContent = content) {
-    is io.element.android.features.messages.impl.timeline.model.event.TimelineItemStateEventContent ->
-        eventContent.groupableStateEvent == null
-    else -> true
-}
+private fun TimelineItem.Event.groupableStateEventOrNull(): GroupableStateEvent? =
+    (content as? TimelineItemStateEventContent)?.groupableStateEvent
 
 private fun MutableMap<String, String>.getOrPutGroupId(timelineItems: List<TimelineItem>): String {
     assert(timelineItems.isNotEmpty())

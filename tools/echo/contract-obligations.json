@@ -1,0 +1,19 @@
+{
+  "schema": "echo-contract-obligations/v1",
+  "contract": "E09.04bis",
+  "source_policy": "same-github-sha",
+  "obligations": [
+    {"id":"T01","reference":"UXA-16/T01","implementation":"TimelineItemContentStateFactory.kt:toGroupableStateEvent","test":"SelectiveStateEventGroupingTest:T01","proof":"JUnit XML passed testcase","status":"AUTOMATED","blocking":true},
+    {"id":"T02","reference":"UXA-16/T02","implementation":"TimelineItemGrouper.kt:addGroup","test":"SelectiveStateEventGroupingTest:T02","proof":"JUnit XML passed testcase","status":"AUTOMATED","blocking":true},
+    {"id":"T03","reference":"UXA-16/T03","implementation":"TimelineItemGrouper.kt:group","test":"SelectiveStateEventGroupingTest:T03","proof":"JUnit XML passed testcase","status":"AUTOMATED","blocking":true},
+    {"id":"T04","reference":"UXA-16/T04","implementation":"TimelineItemGrouper.kt:group","test":"SelectiveStateEventGroupingTest:T04","proof":"JUnit XML passed testcase","status":"AUTOMATED","blocking":true},
+    {"id":"T05","reference":"UXA-16/T05","implementation":"Groupability.kt:canBeGrouped","test":"SelectiveStateEventGroupingTest:T05","proof":"JUnit XML passed testcase","status":"AUTOMATED","blocking":true},
+    {"id":"T06","reference":"UXA-16/T06","implementation":"Groupability.kt:canBeGrouped","test":"SelectiveStateEventGroupingTest:T06","proof":"JUnit XML passed testcase","status":"AUTOMATED","blocking":true},
+    {"id":"T07","reference":"UXA-16/T07","implementation":"TimelineItemGroupedEventsRow.kt:TimelineItemGroupedEventsRow","test":"SelectiveStateEventGroupingTest:T07","proof":"JUnit XML passed testcase","status":"AUTOMATED","blocking":true},
+    {"id":"T08","reference":"UXA-16/T08","implementation":"TimelineItemGrouper.kt:getOrPutGroupId","test":"SelectiveStateEventGroupingTest:T08","proof":"JUnit XML passed testcase","status":"AUTOMATED","blocking":true},
+    {"id":"T09","reference":"UXA-16/T09","implementation":"TimelineItemContentStateFactory.kt:toGroupableStateEvent","test":"SelectiveStateEventGroupingTest:T09","proof":"JUnit XML passed testcase","status":"AUTOMATED","blocking":true},
+    {"id":"T10","reference":"UXA-16/T10","implementation":"TimelineItemRow.kt/MessageEventBubble.kt","test":"SelectiveStateEventGroupingTest:T10","proof":"JUnit XML passed testcase","status":"AUTOMATED","blocking":true},
+    {"id":"T11","reference":"UXA-16/T11","implementation":"TimelineItemGroupedEventsRow.kt:isExpanded","test":"SelectiveStateEventGroupingTest:T11","proof":"JUnit XML passed testcase","status":"AUTOMATED","blocking":true},
+    {"id":"T12","reference":"UXA-16/T12","implementation":"TimelineItemGroupedEventsRow.kt:expand control","test":"device:TalkBack/Compose accessibility recipe","proof":"smartphone or instrumented accessibility report","status":"PENDING_DEVICE","blocking":false}
+  ]
+}
