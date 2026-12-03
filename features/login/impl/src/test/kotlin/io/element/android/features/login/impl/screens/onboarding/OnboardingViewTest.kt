@@ -126,6 +126,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
         ensureCalledOnce { callback ->
             setOnboardingView(
                 state = anOnBoardingState(
+                    isAddingAccount = true,
                     canLoginWithQrCode = true,
                     eventSink = eventSink,
                 ),
@@ -146,6 +147,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
         ensureCalledOnceWithParam(mustChooseAccountProvider) { callback ->
             setOnboardingView(
                 state = anOnBoardingState(
+                    isAddingAccount = true,
                     canLoginWithQrCode = true,
                     mustChooseAccountProvider = mustChooseAccountProvider,
                     eventSink = eventSink,
@@ -167,6 +169,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
         ensureCalledOnceWithParam(mustChooseAccountProvider) { callback ->
             setOnboardingView(
                 state = anOnBoardingState(
+                    isAddingAccount = true,
                     canLoginWithQrCode = false,
                     canCreateAccount = false,
                     mustChooseAccountProvider = mustChooseAccountProvider,

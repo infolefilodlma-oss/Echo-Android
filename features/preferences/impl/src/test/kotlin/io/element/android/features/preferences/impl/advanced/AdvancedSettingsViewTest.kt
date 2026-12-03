@@ -17,30 +17,30 @@ class AdvancedSettingsViewTest : RobolectricTest() {
     @Test
     fun p05ReportProblemOnly() = runAndroidComposeUiTest {
         setView(canReportBug = true, canDeactivateAccount = false)
-        onNodeWithText(activity.getString(R.string.echo_preferences_report_problem)).assertExists()
-        onNodeWithText(activity.getString(R.string.echo_preferences_delete_account)).assertDoesNotExist()
+        onNodeWithText(activity!!.application.getString(R.string.echo_preferences_report_problem)).assertExists()
+        onNodeWithText(activity!!.application.getString(R.string.echo_preferences_delete_account)).assertDoesNotExist()
     }
 
     @Test
     fun p05DeleteAccountOnly() = runAndroidComposeUiTest {
         setView(canReportBug = false, canDeactivateAccount = true)
-        onNodeWithText(activity.getString(R.string.echo_preferences_report_problem)).assertDoesNotExist()
-        onNodeWithText(activity.getString(R.string.echo_preferences_delete_account)).assertExists()
+        onNodeWithText(activity!!.application.getString(R.string.echo_preferences_report_problem)).assertDoesNotExist()
+        onNodeWithText(activity!!.application.getString(R.string.echo_preferences_delete_account)).assertExists()
     }
 
     @Test
     fun p05BothAdvancedActions() = runAndroidComposeUiTest {
         setView(canReportBug = true, canDeactivateAccount = true)
-        onNodeWithText(activity.getString(R.string.echo_preferences_report_problem)).assertExists()
-        onNodeWithText(activity.getString(R.string.echo_preferences_delete_account)).assertExists()
+        onNodeWithText(activity!!.application.getString(R.string.echo_preferences_report_problem)).assertExists()
+        onNodeWithText(activity!!.application.getString(R.string.echo_preferences_delete_account)).assertExists()
     }
 
     @Test
     fun p06NoAdvancedActionStillHasOnePageTitle() = runAndroidComposeUiTest {
         setView(canReportBug = false, canDeactivateAccount = false)
-        onNodeWithText(activity.getString(R.string.echo_preferences_advanced_settings)).assertExists()
-        onNodeWithText(activity.getString(R.string.echo_preferences_report_problem)).assertDoesNotExist()
-        onNodeWithText(activity.getString(R.string.echo_preferences_delete_account)).assertDoesNotExist()
+        onNodeWithText(activity!!.application.getString(R.string.echo_preferences_advanced_settings)).assertExists()
+        onNodeWithText(activity!!.application.getString(R.string.echo_preferences_report_problem)).assertDoesNotExist()
+        onNodeWithText(activity!!.application.getString(R.string.echo_preferences_delete_account)).assertDoesNotExist()
     }
 
     @Test
@@ -55,7 +55,7 @@ class AdvancedSettingsViewTest : RobolectricTest() {
                     onBackClick = EnsureNeverCalled(),
                 )
             }
-            onNodeWithText(activity.getString(R.string.echo_preferences_report_problem)).performClick()
+            onNodeWithText(activity!!.application.getString(R.string.echo_preferences_report_problem)).performClick()
         }
     }
 
@@ -71,7 +71,7 @@ class AdvancedSettingsViewTest : RobolectricTest() {
                     onBackClick = EnsureNeverCalled(),
                 )
             }
-            onNodeWithText(activity.getString(R.string.echo_preferences_delete_account)).performClick()
+            onNodeWithText(activity!!.application.getString(R.string.echo_preferences_delete_account)).performClick()
         }
     }
 
