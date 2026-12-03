@@ -129,7 +129,7 @@ fun OnBoardingView(
         AddOtherAccountScaffold(
             modifier = modifier,
             loginView = loginView,
-            buttons = initialButtons,
+            buttons = buttons,
             onBackClick = onBackClick,
         )
     } else {
@@ -137,7 +137,7 @@ fun OnBoardingView(
             modifier = modifier,
             state = state,
             loginView = loginView,
-            buttons = buttons,
+            buttons = initialButtons,
             onBackClick = onBackClick,
         )
     }
