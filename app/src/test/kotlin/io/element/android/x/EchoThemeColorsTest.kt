@@ -10,7 +10,7 @@ class EchoThemeColorsTest {
     fun `light palette overrides only validated Echo roles`() {
         val result = compoundColorsLight.withEchoBranding()
 
-        assertThat(result.bgActionPrimaryRest).isEqualTo(Color(0xFF4A0050))
+        assertThat(result.bgActionPrimaryRest).isEqualTo(Color(0xFF38306B))
         assertThat(result.bgAccentRest).isEqualTo(Color(0xFF4A0050))
         assertThat(result.textActionAccent).isEqualTo(Color(0xFF4A0050))
         assertThat(result.textOnSolidPrimary).isEqualTo(Color(0xFFFFFFFF))

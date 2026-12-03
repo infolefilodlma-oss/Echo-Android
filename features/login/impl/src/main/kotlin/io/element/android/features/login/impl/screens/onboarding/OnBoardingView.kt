@@ -19,11 +19,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.BiasAlignment
@@ -50,6 +53,7 @@ import io.element.android.libraries.designsystem.components.BigIcon
 import io.element.android.libraries.designsystem.preview.ElementPreview
 import io.element.android.libraries.designsystem.preview.PreviewsDayNight
 import io.element.android.libraries.designsystem.theme.components.Button
+import io.element.android.libraries.designsystem.theme.components.ButtonSize
 import io.element.android.libraries.designsystem.theme.components.Icon
 import io.element.android.libraries.designsystem.theme.components.IconButton
 import io.element.android.libraries.designsystem.theme.components.IconSource
@@ -98,6 +102,17 @@ fun OnBoardingView(
             }
         )
     }
+    val initialButtons = @Composable {
+        OnBoardingButtons(
+            state = state,
+            onSignInWithQrCode = onSignInWithQrCode,
+            onSignIn = onSignIn,
+            onCreateAccount = onCreateAccount,
+            onReportProblem = onReportProblem,
+            buttonSize = ButtonSize.LargeLowPadding,
+            showAboutLink = true,
+        )
+    }
     val buttons = @Composable {
         OnBoardingButtons(
             state = state,
@@ -105,6 +120,8 @@ fun OnBoardingView(
             onSignIn = onSignIn,
             onCreateAccount = onCreateAccount,
             onReportProblem = onReportProblem,
+            buttonSize = ButtonSize.Large,
+            showAboutLink = false,
         )
     }
 
@@ -112,7 +129,7 @@ fun OnBoardingView(
         AddOtherAccountScaffold(
             modifier = modifier,
             loginView = loginView,
-            buttons = buttons,
+            buttons = initialButtons,
             onBackClick = onBackClick,
         )
     } else {
@@ -138,28 +155,31 @@ private fun AddFirstAccountScaffold(
         modifier = modifier,
         renderBackground = true,
         content = {
-            Box(
-                modifier = Modifier.fillMaxWidth(),
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
             ) {
-                EchoWelcomeContent(
-                    onBoardingLogoResId = state.onBoardingLogoResId,
-                    buttons = buttons,
-                )
-                if (state.showBackButton) {
-                    // Add icon button to "navigate back"
-                    IconButton(
-                        onClick = onBackClick,
-                        modifier = Modifier
-                            .align(Alignment.TopEnd),
-                    ) {
-                        Icon(
-                            imageVector = CompoundIcons.Close(),
-                            contentDescription = stringResource(CommonStrings.action_cancel),
-                        )
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    EchoWelcomeContent(
+                        onBoardingLogoResId = state.onBoardingLogoResId,
+                        buttons = buttons,
+                    )
+                    if (state.showBackButton) {
+                        // Add icon button to "navigate back"
+                        IconButton(
+                            onClick = onBackClick,
+                            modifier = Modifier.align(Alignment.TopEnd),
+                        ) {
+                            Icon(
+                                imageVector = CompoundIcons.Close(),
+                                contentDescription = stringResource(CommonStrings.action_cancel),
+                            )
+                        }
                     }
                 }
+                loginView()
             }
-            loginView()
         },
     )
 }
@@ -277,14 +297,14 @@ private fun EchoWelcomeContent(
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = stringResource(R.string.echo_welcome_title),
-                color = androidx.compose.ui.graphics.Color(0xFF1B1D1F),
+                color = ElementTheme.colors.textPrimary,
                 textAlign = TextAlign.Center,
                 style = ElementTheme.typography.fontHeadingSmMedium,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.echo_welcome_subtitle),
-                color = androidx.compose.ui.graphics.Color(0xFF302536),
+                color = ElementTheme.colors.textSecondary,
                 textAlign = TextAlign.Center,
                 style = ElementTheme.typography.fontBodyMdRegular,
             )
@@ -301,6 +321,8 @@ private fun OnBoardingButtons(
     onSignIn: (mustChooseAccountProvider: Boolean) -> Unit,
     onCreateAccount: () -> Unit,
     onReportProblem: () -> Unit,
+    buttonSize: ButtonSize,
+    showAboutLink: Boolean,
 ) {
     val uriHandler = LocalUriHandler.current
     val isLoading by remember(state.loginModeState.loginMode) {
@@ -320,6 +342,7 @@ private fun OnBoardingButtons(
                 text = stringResource(id = R.string.screen_onboarding_sign_in_with_qr_code),
                 leadingIcon = IconSource.Vector(CompoundIcons.QrCode()),
                 onClick = onSignInWithQrCode,
+                size = buttonSize,
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -330,6 +353,7 @@ private fun OnBoardingButtons(
                 onClick = {
                     onSignIn(state.mustChooseAccountProvider)
                 },
+                size = buttonSize,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag(TestTags.onBoardingSignIn)
@@ -341,6 +365,7 @@ private fun OnBoardingButtons(
                 onClick = {
                     state.eventSink(OnBoardingEvent.OnSignIn(defaultAccountProvider))
                 },
+                size = buttonSize,
                 enabled = state.submitEnabled || isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -354,11 +379,13 @@ private fun OnBoardingButtons(
                     .fillMaxWidth()
             )
         }
-        TextButton(
-            text = stringResource(id = R.string.echo_information_about_echo),
-            onClick = { uriHandler.openUri("https://echo.le-fil.net/accueil/") },
-            modifier = Modifier.fillMaxWidth(),
-        )
+        if (showAboutLink) {
+            TextButton(
+                text = stringResource(id = R.string.echo_information_about_echo),
+                onClick = { uriHandler.openUri("https://echo.le-fil.net/accueil/") },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         if (state.isAddingAccount.not()) {
             if (state.canReportBug) {
                 // Add a report problem text button. Use a Text since we need a special theme here.

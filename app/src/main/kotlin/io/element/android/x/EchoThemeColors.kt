@@ -12,7 +12,7 @@ import io.element.android.compound.tokens.generated.SemanticColors
 /** Applies only the validated Echo light palette; all other tokens are preserved. */
 internal fun SemanticColors.withEchoBranding(): SemanticColors = if (isLight) {
     copy(
-        bgActionPrimaryRest = Color(0xFF4A0050),
+        bgActionPrimaryRest = Color(0xFF38306B),
         bgAccentRest = Color(0xFF4A0050),
         textActionAccent = Color(0xFF4A0050),
         textOnSolidPrimary = Color(0xFFFFFFFF),
