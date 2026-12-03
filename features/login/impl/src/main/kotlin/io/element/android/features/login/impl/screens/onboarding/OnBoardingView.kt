@@ -339,11 +339,6 @@ private fun OnBoardingButtons(
 
     ButtonColumnMolecule {
         val isFirstWelcome = showAboutLink
-        val signInButtonStringRes = if (state.canLoginWithQrCode || state.canCreateAccount) {
-            R.string.screen_onboarding_sign_in_manually
-        } else {
-            CommonStrings.action_continue
-        }
         if (isFirstWelcome) {
             val defaultAccountProvider = state.defaultAccountProvider
             if (defaultAccountProvider == null) {
@@ -357,7 +352,7 @@ private fun OnBoardingButtons(
                 )
             } else {
                 Button(
-                    text = stringResource(id = R.string.screen_onboarding_sign_in_to, defaultAccountProvider.friendlyServerName()),
+                    text = stringResource(id = R.string.echo_sign_in),
                     showProgress = isLoading,
                     onClick = { state.eventSink(OnBoardingEvent.OnSignIn(defaultAccountProvider)) },
                     size = buttonSize,
@@ -388,6 +383,11 @@ private fun OnBoardingButtons(
             }
         } else {
             // Keep the established add-account presentation unchanged.
+            val signInButtonStringRes = if (state.canLoginWithQrCode || state.canCreateAccount) {
+                R.string.screen_onboarding_sign_in_manually
+            } else {
+                CommonStrings.action_continue
+            }
             if (state.canLoginWithQrCode) {
                 Button(
                     text = stringResource(id = R.string.screen_onboarding_sign_in_with_qr_code),

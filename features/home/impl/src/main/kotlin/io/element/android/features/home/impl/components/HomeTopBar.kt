@@ -248,6 +248,20 @@ private fun RowScope.RoomListMenuItems(
                 )
             }
         }
+        DropdownMenuItem(
+            onClick = {
+                showMenu = false
+                onMenuActionClick(RoomListMenuAction.SupportLeFil)
+            },
+            text = { Text(stringResource(id = R.string.echo_support_le_fil)) },
+            leadingIcon = {
+                Icon(
+                    imageVector = CompoundIcons.ShareAndroid(),
+                    tint = ElementTheme.colors.iconSecondary,
+                    contentDescription = null,
+                )
+            }
+        )
     }
 }
 

@@ -15,6 +15,7 @@ import androidx.compose.ui.test.AndroidComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.fetchSemanticsNode
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runAndroidComposeUiTest
 import com.google.testing.junit.testparameterinjector.KotlinTestParameters.namedTestValues
@@ -48,11 +49,15 @@ class OnboardingViewTest : RobolectricTestParameter() {
     @Test
     fun `A02 to A05 first welcome renders ordered actions and support`() = runAndroidComposeUiTest {
         setOnboardingView(anOnBoardingState(canLoginWithQrCode = true, canCreateAccount = true))
-        onNodeWithText(activity!!.getString(R.string.echo_sign_in)).assertExists()
-        onNodeWithText(activity!!.getString(R.string.screen_onboarding_sign_up)).assertExists()
-        onNodeWithText(activity!!.getString(R.string.echo_sign_in_with_qr_code)).assertExists()
-        onNodeWithText(activity!!.getString(R.string.echo_information_about_echo)).assertExists()
-        onNodeWithText(activity!!.getString(R.string.echo_support_le_fil)).assertExists()
+        val signIn = onNodeWithText(activity!!.getString(R.string.echo_sign_in)).fetchSemanticsNode()
+        val signUp = onNodeWithText(activity!!.getString(R.string.screen_onboarding_sign_up)).fetchSemanticsNode()
+        val qr = onNodeWithText(activity!!.getString(R.string.echo_sign_in_with_qr_code)).fetchSemanticsNode()
+        val about = onNodeWithText(activity!!.getString(R.string.echo_information_about_echo)).fetchSemanticsNode()
+        val support = onNodeWithText(activity!!.getString(R.string.echo_support_le_fil)).fetchSemanticsNode()
+        check(signIn.positionInRoot.y < signUp.positionInRoot.y)
+        check(signUp.positionInRoot.y < qr.positionInRoot.y)
+        check(qr.positionInRoot.y < about.positionInRoot.y)
+        check(about.positionInRoot.y < support.positionInRoot.y)
     }
 
     @Test
@@ -73,7 +78,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
     @Test
     fun `A08 first welcome keeps conditional sign in states`() = runAndroidComposeUiTest {
         setOnboardingView(anOnBoardingState(canLoginWithQrCode = false, canCreateAccount = false))
-        onNodeWithText(activity!!.getString(CommonStrings.action_continue)).assertExists()
+        onNodeWithText(activity!!.getString(R.string.echo_sign_in)).assertExists()
     }
 
     @Test

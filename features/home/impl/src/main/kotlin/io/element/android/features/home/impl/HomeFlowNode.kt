@@ -51,6 +51,7 @@ import io.element.android.libraries.architecture.BaseFlowNode
 import io.element.android.libraries.architecture.appyx.launchMolecule
 import io.element.android.libraries.architecture.callback
 import io.element.android.libraries.core.extensions.runCatchingExceptions
+import io.element.android.libraries.androidutils.browser.openUrlInChromeCustomTab
 import io.element.android.libraries.deeplink.api.usecase.InviteFriendsUseCase
 import io.element.android.libraries.designsystem.components.ProgressDialog
 import io.element.android.libraries.designsystem.utils.DelayedVisibility
@@ -97,6 +98,10 @@ class HomeFlowNode(
     buildContext = buildContext,
     plugins = plugins
 ) {
+    private companion object {
+        const val SUPPORT_URL = "https://le-fil.net/soutenir.html"
+    }
+
     private val callback: HomeEntryPoint.Callback = callback()
     private val stateFlow = launchMolecule { presenter.present() }
 
@@ -152,6 +157,9 @@ class HomeFlowNode(
             }
             RoomListMenuAction.ReportBug -> {
                 callback.navigateToBugReport()
+            }
+            RoomListMenuAction.SupportLeFil -> {
+                activity.openUrlInChromeCustomTab(null, darkTheme = ElementTheme.isLightTheme.not(), url = SUPPORT_URL)
             }
         }
     }
