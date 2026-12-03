@@ -361,6 +361,12 @@ private fun HomeBottomBar(
         floatingActionButton = floatingActionButton,
         modifier = modifier
             .zIndex(1f),
+        // Native height: 48.dp touch target + 16.dp vertical padding = 64.dp.
+        // E08-E target: 90% = 57.6.dp, represented by 48.dp + 10.dp = 58.dp.
+        contentPadding = PaddingValues(
+            vertical = 5.dp,
+            horizontal = 12.dp,
+        ),
     ) {
         HomeNavigationBarItem.entries.forEachIndexed { index, item ->
             if (index > 0) {
