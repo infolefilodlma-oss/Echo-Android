@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
+import io.element.android.appconfig.MatrixConfiguration
 import io.element.android.appconfig.OnBoardingConfig
 import io.element.android.features.enterprise.api.EnterpriseService
 import io.element.android.features.login.impl.accesscontrol.DefaultAccountProviderAccessControl
@@ -90,10 +91,13 @@ class OnBoardingPresenter(
                     }
                 }
         }
-        val defaultAccountProvider = remember(linkAccountProvider) {
-            // If there is a forced account provider, this is the default account provider
-            // Else use the account provider passed in the params if any and if allowed
-            forcedAccountProvider ?: linkAccountProvider
+        val defaultAccountProvider = remember(linkAccountProvider, forcedAccountProvider, canConnectToAnyAccountProvider) {
+            // Écho uses its native provider directly when no enterprise provider list is configured.
+            forcedAccountProvider
+                ?: linkAccountProvider
+                ?: AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL).takeIf {
+                    canConnectToAnyAccountProvider && enterpriseService.accountProviderAllowList().isEmpty()
+                }
         }
         val canLoginWithQrCode by produceState(initialValue = false, linkAccountProvider) {
             value = linkAccountProvider == null
@@ -143,7 +147,9 @@ class OnBoardingPresenter(
             defaultAccountProvider = defaultAccountProvider,
             mustChooseAccountProvider = mustChooseAccountProvider,
             canLoginWithQrCode = canLoginWithQrCode,
-            canCreateAccount = defaultAccountProvider == null && canConnectToAnyAccountProvider && OnBoardingConfig.CAN_CREATE_ACCOUNT,
+            canCreateAccount = enterpriseService.accountProviderAllowList().isEmpty() &&
+                canConnectToAnyAccountProvider &&
+                OnBoardingConfig.CAN_CREATE_ACCOUNT,
             canReportBug = canReportBug && showReportBug,
             loginModeState = loginModeState,
             version = buildMeta.versionName,
