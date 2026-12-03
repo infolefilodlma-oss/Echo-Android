@@ -61,6 +61,9 @@ class OnBoardingPresenter(
     @Composable
     override fun present(): OnBoardingState {
         val localCoroutineScope = rememberCoroutineScope()
+        val echoAccountProvider = remember {
+            AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL)
+        }
         val canConnectToAnyAccountProvider = remember {
             enterpriseService.canConnectToAnyAccountProvider()
         }
@@ -84,7 +87,7 @@ class OnBoardingPresenter(
                 ?.takeIf {
                     try {
                         defaultAccountProviderAccessControl.assertIsAllowedToConnectToAccountProvider(it)
-                        true
+                        it.matches(echoAccountProvider)
                     } catch (e: Exception) {
                         Timber.e(e, "Failed to check account provider from link, assuming not allowed")
                         false
@@ -95,7 +98,7 @@ class OnBoardingPresenter(
             // Écho uses its native provider directly when no enterprise provider list is configured.
             forcedAccountProvider
                 ?: linkAccountProvider
-                ?: AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL).takeIf {
+                ?: echoAccountProvider.takeIf {
                     canConnectToAnyAccountProvider && enterpriseService.accountProviderAllowList().isEmpty()
                 }
         }

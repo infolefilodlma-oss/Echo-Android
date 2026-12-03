@@ -9,6 +9,7 @@
 package io.element.android.features.login.impl.screens.onboarding
 
 import com.google.common.truth.Truth.assertThat
+import io.element.android.appconfig.MatrixConfiguration
 import io.element.android.appconfig.OnBoardingConfig
 import io.element.android.features.enterprise.api.EnterpriseService
 import io.element.android.features.enterprise.api.IsEnterpriseBuild
@@ -99,6 +100,25 @@ class OnBoardingPresenterTest {
             assertThat(initialState.isAddingAccount).isFalse()
             val finalState = awaitItem()
             assertThat(finalState.canLoginWithQrCode).isTrue()
+        }
+    }
+
+    @Test
+    fun `present - external login link cannot override Echo provider`() = runTest {
+        val presenter = createPresenter(
+            params = OnBoardingNode.Params(
+                accountProvider = AN_ACCOUNT_PROVIDER,
+                loginHint = null,
+                showBackButton = false,
+            ),
+        )
+        presenter.test {
+            awaitItem().also {
+                assertThat(it.defaultAccountProvider).isEqualTo(
+                    AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL)
+                )
+                assertThat(it.canCreateAccount).isEqualTo(OnBoardingConfig.CAN_CREATE_ACCOUNT)
+            }
         }
     }
 
