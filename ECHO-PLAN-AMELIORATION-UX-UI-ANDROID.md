@@ -1,6 +1,6 @@
 # Écho Android — Plan directeur d’amélioration UX/UI
 
-Version 0.3 — 2026-12-03 — PROPOSED / PENDING (conception et dépôt demandés par le responsable du projet ; exécution applicative non autorisée par ce seul document).
+Version 0.4 — 2026-12-03 — PROPOSED / PENDING (conception et dépôt demandés par le responsable du projet ; exécution applicative non autorisée par ce seul document).
 
 ## 1. Autorité et périmètre
 Annexe de travail à ECHO-REFERENTIEL-MAITRE.md (GOV-001/002/003, ARC-002, UI-001, AND-001/002, DEV-001/002, QA-001/002, REL-001, SEC-001). La source de vérité reste le VPS, /home/philippea/lefil-echo-pilotage/. Ce dépôt initial GitHub est une proposition à synchroniser sur le VPS avant adoption ; il ne modifie pas le référentiel maître ni son miroir. En cas de divergence, le maître VPS prévaut.
@@ -113,3 +113,21 @@ Critères d'acceptation (avant réalisation, détailler le contrat et le rollbac
 4. E07 puis E08 selon DEV-002 ; exécution par micro-lots autorisés et contrôle indépendant. Rejouer la matrice E06 après tout changement de parcours. Guide final aligné sur la version validée, distribution GitHub Releases exclusivement. Le plan ne valide pas de nouvelles fonctionnalités par anticipation.
 
 Historique v0.3 : mandat de direction validé, ajout UXA-12 et stratégie progressive, sources YunoHost/Synapse, critères et contrôles locaux. Dépôt documentaire demandé par le responsable ; synchronisation VPS et preuve locale restent PENDING à ce stade. Aucun code ni serveur modifié.
+
+## 11. Complément v0.4 — Accueil Android simplifié et suivi du chantier (2026-12-03)
+Décision explicite du responsable : « Oui, c'est bien ça. C'est ce qu'il faut faire. » Validation de la maquette de principe présentée immédiatement avant cette décision (UXA-01/02/05/06). L'accueil installé est une porte d'accès et non une seconde landing page. Cette décision précise ARC-002 pour cet écran uniquement : les deux phrases descriptives précédentes sont remplacées par une identification courte. La présentation éditoriale complète reste sur le Web. Les autres acquis et la feuille de route DEV-002 sont inchangés. Statut de la cible : VALIDATED ; réalisation et recette : PENDING.
+
+### Contrat de conception de l'accueil
+- Conserver sans retouche le logo officiel, l'image de fond existante et le mécanisme de navigation natif. Aucun changement de serveur ou d'authentification.
+- Titre exact : « Votre messagerie Écho ». Retirer de cet écran « Une messagerie ouverte à tous » et « Échangez librement en toute confidentialité » ; conserver ces contenus sur la présentation Web.
+- Action principale : « Se connecter » (parcours manuel natif existant). Action secondaire : « Créer un compte » (parcours natif existant). Action tertiaire : « Se connecter par code QR » (parcours QR natif existant, non supprimé). Aucun libellé tronqué.
+- Liens secondaires : « Guide d’utilisation », « À propos d’Écho », « Soutenir Le Fil ». Préserver la destination À propos actuellement validée et le lien soutien https://le-fil.net/soutenir.html. Le guide doit être publié et vérifié avant d'activer son lien ; ne pas inventer d'URL. Version en pied de carte, valeur réelle issue du mécanisme existant.
+- Fond de carte #FBF8FD, action principale #13016F et texte blanc, action secondaire contour indigo, Poppins conservée avec hiérarchie visuelle allégée. Ajuster les dimensions uniquement après mesure des tokens natifs ; ne pas modifier la typographie globale pour ce micro-lot. Conserver les couleurs fonctionnelles et les modes existants. La maquette approuvée ne fixe pas de dimensions absolues en dp/sp.
+- Critères : carte équilibrée et moins haute à taille de texte normale, toutes actions visibles sur écran courant si possible, petit écran et texte agrandi accessibles par défilement si nécessaire, aucun débordement horizontal, zones tactiles >=48 dp, contraste et TalkBack conformes. Rejouer connexion manuelle, QR, inscription, retour navigateur et accès direct aux conversations quand session valide. Preuves avant/après, sans modification de l'écran authentifié ou du serveur.
+
+### État UXA-12 — rapport Codex 01 (17h09, rapport fourni)
+Existence des identités YunoHost, Friendica, HumHub et Synapse confirmée ; permissions distinctes des comptes ; aucun lien automatique démontré. Correspondances, collisions et rattachements PENDING. Aucune modification de compte, permission, LDAP, SSO, configuration, base ou service déclarée. L'extrait ne comporte pas les preuves de synchronisation documentaire ni les détails des mécanismes d'authentification ; ne pas les déclarer vérifiés. Prompt 02 déjà prescrit : rapprochement local en lecture seule, résultats agrégés et visibilité effective de l'annuaire Synapse. Ne pas répéter le prompt 01. Cette étude est indépendante de la conception d'accueil et ne justifie aucune migration.
+
+### Ordre d'exécution
+Synchroniser v0.4 sur le VPS selon le protocole documentaire ; conserver les versions précédentes. Poursuivre le prompt 02 s'il n'est pas déjà réalisé. La conception d'accueil est désormais approuvée ; sa réalisation sera un micro-lot séparé selon les portes de DEV-002 et QA-001, avec validation indépendante avant fabrication. Préparer le guide en parallèle documentaire. Aucun build ni changement applicatif effectué par ce dépôt.
+Historique v0.4 : validation explicite de la simplification d'accueil et capitalisation du rapport 01 ; mise en œuvre PENDING.
