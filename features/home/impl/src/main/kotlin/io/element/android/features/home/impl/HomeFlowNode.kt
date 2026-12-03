@@ -32,10 +32,8 @@ import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedInject
 import im.vector.app.features.analytics.plan.MobileScreen
 import io.element.android.annotations.ContributesNode
-import io.element.android.compound.colors.SemanticColorsLightDark
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.theme.withEchoConversationBranding
-import io.element.android.features.enterprise.api.EnterpriseService
 import io.element.android.features.home.api.HomeEntryPoint
 import io.element.android.features.home.impl.components.RoomListMenuAction
 import io.element.android.features.home.impl.model.RoomListRoomSummary
@@ -82,7 +80,6 @@ class HomeFlowNode(
     @Assisted buildContext: BuildContext,
     @Assisted plugins: List<Plugin>,
     private val matrixClient: MatrixClient,
-    private val enterpriseService: EnterpriseService,
     private val presenter: HomePresenter,
     private val inviteFriendsUseCase: InviteFriendsUseCase,
     private val analyticsService: AnalyticsService,
@@ -171,9 +168,7 @@ class HomeFlowNode(
         return node(buildContext) { modifier ->
             val state by stateFlow.collectAsState()
             val activity = requireNotNull(LocalActivity.current)
-            val colors by remember {
-                enterpriseService.semanticColorsFlow(matrixClient.sessionId)
-            }.collectAsState(SemanticColorsLightDark.default)
+            val conversationColors = ElementTheme.colors.withEchoConversationBranding()
 
             val loadingJoinedRoomJob = remember { mutableStateOf<AsyncData<Job>>(AsyncData.Uninitialized) }
             if (loadingJoinedRoomJob.value.isLoading()) {
@@ -226,9 +221,10 @@ class HomeFlowNode(
             }
 
             ElementTheme(
+                theme = ElementTheme.currentTheme,
                 applySystemBarsUpdate = false,
-                compoundLight = colors.light.withEchoConversationBranding(),
-                compoundDark = colors.dark.withEchoConversationBranding(),
+                compoundLight = conversationColors,
+                compoundDark = conversationColors,
             ) {
                 HomeView(
                     homeState = state,
