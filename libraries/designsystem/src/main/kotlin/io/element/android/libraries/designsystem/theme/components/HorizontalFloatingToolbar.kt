@@ -64,7 +64,7 @@ fun HorizontalFloatingToolbar(
     floatingActionButtonPosition: FloatingToolbarHorizontalFabPosition =
         FloatingToolbarHorizontalFabPosition.End,
     animationSpec: FiniteAnimationSpec<Float> = FloatingToolbarDefaults.animationSpec(),
-    expandedShadowElevation: Dp = 8.dp,
+    expandedShadowElevation: Dp = 4.dp,
     collapsedShadowElevation: Dp = if (floatingActionButton == null) {
         FloatingToolbarDefaults.ContainerCollapsedElevation
     } else {
