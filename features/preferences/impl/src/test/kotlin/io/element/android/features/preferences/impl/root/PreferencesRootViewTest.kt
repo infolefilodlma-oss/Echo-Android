@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runAndroidComposeUiTest
 import io.element.android.features.preferences.impl.R
+import io.element.android.features.preferences.impl.account.aPreferencesAccountState
 import io.element.android.libraries.emoji.api.picker.NoOpEmojiPickerRenderer
 import io.element.android.libraries.matrix.api.core.SessionId
 import io.element.android.libraries.matrix.api.user.MatrixUser
@@ -436,7 +437,7 @@ class PreferencesRootViewTest : RobolectricTest() {
                     callback()
                 },
             )
-            onNodeWithText(activity!!.getString(R.string.echo_preferences_advanced_settings)).performScrollTo().performClick()
+            onNodeWithText(activity.getString(R.string.echo_preferences_advanced_settings)).performScrollTo().performClick()
         }
     }
 }
