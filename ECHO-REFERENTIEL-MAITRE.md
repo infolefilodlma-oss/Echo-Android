@@ -360,3 +360,10 @@ The permanent file `/home/philippea/lefil-echo-pilotage/ECHO-CONTENUS-EDITORIAUX
 | 1.0.1 | 2026-12-03 | Added QA-002 in French and English | Project-owner anti-waste protocol request | VALIDATED / PROTECTED |
 | 1.0.2 | 2026-12-03 | Added DOC-008 and supplied source editorial content reference in French and English | Project-owner E05.08 content-integration request | VALIDATED / PROTECTED |
 | 1.0.3 | 2026-12-03 | Prioritized direct Element X forks and documented E05.11 source, integration, compatibility and anti-regression requirements in French and English | Project-owner E05.11 reference-capitalization request | VALIDATED / PROTECTED |
+| 1.0.4 | 2026-12-03 | E08 closure matrix updated through Android SHA `bfee46de3184785f4014acbc9c5ccc62f0246bd9`; E08-A contract test and E08-E local toolbar height reduction recorded; Guide Écho remains deferred pending LWS publication | Project-owner E08 closure request | VALIDATED / PENDING |
+
+### E08 — Contrôle de clôture contractuel (2026-12-03)
+
+Le rapport exhaustif `E08-CONTROLE-CLOTURE-UXA-20261203.md` actualise exclusivement la matrice UXA-01 à UXA-16 après le contrôle précédent. SHA Android contrôlé : `bfee46de3184785f4014acbc9c5ccc62f0246bd9`, branche `e08-integration-consolidated`. Depuis le contrôle précédent, E08-A ajoute uniquement un test de contrat des tokens typographiques (`a3f584e36b`, `EchoThemeColorsTest.kt`) et E08-E réduit localement la barre flottante d'accueil de 64 dp à 58 dp (`bfee46de31`, `HomeView.kt`, `HomeBottomBar`), avec cibles tactiles de 48 dp et ombre de 4 dp préservées.
+
+Les validations runtime, visuelles, accessibilité et smartphone ne sont pas déclarées réussies sans preuve d'exécution. Le Guide Écho demeure différé jusqu'à publication LWS vérifiée. La présente mise à jour est synchronisée depuis le maître VPS vers le miroir documentaire GitHub.
