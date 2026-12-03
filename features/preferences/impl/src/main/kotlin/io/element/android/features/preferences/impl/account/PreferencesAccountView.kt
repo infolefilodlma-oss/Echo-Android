@@ -32,11 +32,9 @@ fun PreferencesAccountView(
     onSecureBackupClick: () -> Unit,
     onManageAccountClick: (url: String) -> Unit,
     onLinkNewDeviceClick: () -> Unit,
-    onOpenRageShake: () -> Unit,
     onModerationAndSafetyClick: () -> Unit,
     onOpenNotificationSettings: () -> Unit,
     onSignOutClick: () -> Unit,
-    onDeactivateClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
@@ -55,9 +53,7 @@ fun PreferencesAccountView(
         GeneralSection(
             state = state,
             onModerationAndSafetyClick = onModerationAndSafetyClick,
-            onOpenRageShake = onOpenRageShake,
             onSignOutClick = onSignOutClick,
-            onDeactivateClick = onDeactivateClick,
         )
     }
 }
@@ -115,9 +111,7 @@ private fun ColumnScope.OtherSettingsSection(
 private fun ColumnScope.GeneralSection(
     state: PreferencesAccountState,
     onModerationAndSafetyClick: () -> Unit,
-    onOpenRageShake: () -> Unit,
     onSignOutClick: () -> Unit,
-    onDeactivateClick: () -> Unit,
 ) {
     HorizontalDivider()
     ListItem(
@@ -126,40 +120,12 @@ private fun ColumnScope.GeneralSection(
         onClick = onModerationAndSafetyClick,
     )
 
-    if (state.canReportBug) {
-        ListItem(
-            content = { Text(stringResource(id = CommonStrings.common_report_a_problem)) },
-            leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.ChatProblem())),
-            onClick = onOpenRageShake,
-        )
-    }
     HorizontalDivider()
     ListItem(
-        content = { Text(stringResource(id = CommonStrings.action_signout)) },
-        leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Close())),
+        content = { Text(stringResource(id = R.string.echo_action_sign_out)) },
+        leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.SignOut())),
         onClick = onSignOutClick,
     )
-    AdvancedAccountSection(
-        state = state,
-        onDeactivateClick = onDeactivateClick,
-    )
-}
-
-@Composable
-private fun ColumnScope.AdvancedAccountSection(
-    state: PreferencesAccountState,
-    onDeactivateClick: () -> Unit,
-) {
-    if (state.canDeactivateAccount) {
-        PreferenceCategory(title = stringResource(CommonStrings.common_advanced_settings)) {
-            ListItem(
-                content = { Text(stringResource(id = CommonStrings.action_delete_account)) },
-                leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Delete())),
-                style = ListItemStyle.Destructive,
-                onClick = onDeactivateClick,
-            )
-        }
-    }
 }
 
 @PreviewsDayNight
@@ -169,12 +135,10 @@ internal fun PreferencesAccountViewPreview(@PreviewParameter(PreferencesAccountS
         PreferencesAccountView(
             state = state,
             onModerationAndSafetyClick = {},
-            onOpenRageShake = {},
             onSecureBackupClick = {},
             onManageAccountClick = {},
             onLinkNewDeviceClick = {},
             onOpenNotificationSettings = {},
             onSignOutClick = {},
-            onDeactivateClick = {},
         )
     }

@@ -441,11 +441,11 @@ private fun AndroidComposeUiTest<ComponentActivity>.setView(
     onSecureBackupClick: () -> Unit = EnsureNeverCalled(),
     onManageAccountClick: (url: String) -> Unit = EnsureNeverCalledWithParam(),
     onLinkNewDeviceClick: () -> Unit = EnsureNeverCalled(),
-    onOpenRageShake: () -> Unit = EnsureNeverCalled(),
     onModerationAndSafetyClick: () -> Unit = EnsureNeverCalled(),
     onOpenNotificationSettings: () -> Unit = EnsureNeverCalled(),
     onSignOutClick: () -> Unit = EnsureNeverCalled(),
-    onDeactivateClick: () -> Unit = EnsureNeverCalled(),
+    onOpenAdvancedSettings: (Boolean, Boolean) -> Unit = { _, _ -> error("Unexpected advanced settings navigation") },
+    onOpenSupport: () -> Unit = EnsureNeverCalled(),
 ) {
     setContent {
         PreferencesRootView(
@@ -461,15 +461,15 @@ private fun AndroidComposeUiTest<ComponentActivity>.setView(
             onOpenMediaSettings = onOpenMediaSettings,
             onOpenLocationSettings = onOpenLocationSettings,
             onOpenLabs = onOpenLabs,
+            onOpenAdvancedSettings = onOpenAdvancedSettings,
+            onOpenSupport = onOpenSupport,
             onEditProfileClick = onEditProfileClick,
             onSecureBackupClick = onSecureBackupClick,
             onManageAccountClick = onManageAccountClick,
             onLinkNewDeviceClick = onLinkNewDeviceClick,
-            onOpenRageShake = onOpenRageShake,
             onModerationAndSafetyClick = onModerationAndSafetyClick,
             onOpenNotificationSettings = onOpenNotificationSettings,
             onSignOutClick = onSignOutClick,
-            onDeactivateClick = onDeactivateClick,
         )
     }
 }

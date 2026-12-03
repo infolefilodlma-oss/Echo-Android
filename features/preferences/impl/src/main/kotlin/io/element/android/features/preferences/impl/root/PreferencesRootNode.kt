@@ -34,6 +34,9 @@ class PreferencesRootNode(
     private val presenter: PreferencesRootPresenter,
     private val emojiPickerRenderer: EmojiPickerRenderer,
 ) : Node(buildContext, plugins = plugins) {
+    private companion object {
+        const val SUPPORT_URL = "https://le-fil.net/soutenir.html"
+    }
     interface Callback : PreferencesAccountCallback, Plugin {
         fun navigateToAddAccount()
         fun navigateToSession(sessionId: SessionId)
@@ -44,6 +47,7 @@ class PreferencesRootNode(
         fun navigateToMediaSettings()
         fun navigateToLocationSettings()
         fun navigateToLabs()
+        fun navigateToAdvancedSettings(canReportBug: Boolean, canDeactivateAccount: Boolean)
     }
 
     private val callback: Callback = callback()
@@ -81,8 +85,11 @@ class PreferencesRootNode(
             onOpenMediaSettings = callback::navigateToMediaSettings,
             onOpenLocationSettings = callback::navigateToLocationSettings,
             onOpenLabs = callback::navigateToLabs,
+            onOpenAdvancedSettings = callback::navigateToAdvancedSettings,
+            onOpenSupport = {
+                activity.openUrlInChromeCustomTab(null, darkTheme = isDark, url = SUPPORT_URL)
+            },
             onOpenLockScreenSettings = callback::navigateToLockScreenSettings,
-            onOpenRageShake = callback::navigateToBugReport,
             onSecureBackupClick = callback::navigateToSecureBackup,
             onModerationAndSafetyClick = callback::navigateToModerationAndSafety,
             onLinkNewDeviceClick = callback::navigateToLinkNewDevice,
@@ -90,7 +97,6 @@ class PreferencesRootNode(
             onOpenNotificationSettings = callback::navigateToNotificationSettings,
             onEditProfileClick = callback::navigateToUserProfile,
             onSignOutClick = callback::startSignOutFlow,
-            onDeactivateClick = callback::startAccountDeactivationFlow
         )
     }
 }

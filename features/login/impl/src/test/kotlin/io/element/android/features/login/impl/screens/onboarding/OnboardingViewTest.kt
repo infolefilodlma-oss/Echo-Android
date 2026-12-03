@@ -243,6 +243,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
         onOAuthDetails: (OAuthDetails) -> Unit = EnsureNeverCalledWithParam(),
         onNeedLoginPassword: () -> Unit = EnsureNeverCalled(),
         onLearnMoreClick: () -> Unit = EnsureNeverCalled(),
+        onOpenSupport: () -> Unit = EnsureNeverCalled(),
     ) {
         setContent {
             OnBoardingView(
@@ -256,6 +257,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
                 onOAuthDetails = onOAuthDetails,
                 onNeedLoginPassword = onNeedLoginPassword,
                 onLearnMoreClick = onLearnMoreClick,
+                onOpenSupport = onOpenSupport,
             )
         }
     }

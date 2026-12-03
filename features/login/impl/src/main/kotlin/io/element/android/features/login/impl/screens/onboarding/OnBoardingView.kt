@@ -57,6 +57,7 @@ import io.element.android.libraries.designsystem.theme.components.ButtonSize
 import io.element.android.libraries.designsystem.theme.components.Icon
 import io.element.android.libraries.designsystem.theme.components.IconButton
 import io.element.android.libraries.designsystem.theme.components.IconSource
+import io.element.android.libraries.designsystem.theme.components.OutlinedButton
 import io.element.android.libraries.designsystem.theme.components.Text
 import io.element.android.libraries.designsystem.theme.components.TextButton
 import io.element.android.libraries.matrix.api.auth.OAuthDetails
@@ -80,6 +81,7 @@ fun OnBoardingView(
     onNeedLoginPassword: () -> Unit,
     onLearnMoreClick: () -> Unit,
     onReportProblem: () -> Unit,
+    onOpenSupport: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val loginView = @Composable {
@@ -109,6 +111,7 @@ fun OnBoardingView(
             onSignIn = onSignIn,
             onCreateAccount = onCreateAccount,
             onReportProblem = onReportProblem,
+            onOpenSupport = onOpenSupport,
             buttonSize = ButtonSize.LargeLowPadding,
             showAboutLink = true,
         )
@@ -120,6 +123,7 @@ fun OnBoardingView(
             onSignIn = onSignIn,
             onCreateAccount = onCreateAccount,
             onReportProblem = onReportProblem,
+            onOpenSupport = onOpenSupport,
             buttonSize = ButtonSize.Large,
             showAboutLink = false,
         )
@@ -321,6 +325,7 @@ private fun OnBoardingButtons(
     onSignIn: (mustChooseAccountProvider: Boolean) -> Unit,
     onCreateAccount: () -> Unit,
     onReportProblem: () -> Unit,
+    onOpenSupport: () -> Unit,
     buttonSize: ButtonSize,
     showAboutLink: Boolean,
 ) {
@@ -336,15 +341,6 @@ private fun OnBoardingButtons(
             R.string.screen_onboarding_sign_in_manually
         } else {
             CommonStrings.action_continue
-        }
-        if (state.canLoginWithQrCode) {
-            Button(
-                text = stringResource(id = R.string.screen_onboarding_sign_in_with_qr_code),
-                leadingIcon = IconSource.Vector(CompoundIcons.QrCode()),
-                onClick = onSignInWithQrCode,
-                size = buttonSize,
-                modifier = Modifier.fillMaxWidth()
-            )
         }
         val defaultAccountProvider = state.defaultAccountProvider
         if (defaultAccountProvider == null) {
@@ -372,17 +368,31 @@ private fun OnBoardingButtons(
             )
         }
         if (state.canCreateAccount) {
-            TextButton(
+            OutlinedButton(
                 text = stringResource(id = R.string.screen_onboarding_sign_up),
                 onClick = onCreateAccount,
+                size = buttonSize,
                 modifier = Modifier
                     .fillMaxWidth()
+            )
+        }
+        if (state.canLoginWithQrCode) {
+            TextButton(
+                text = stringResource(id = R.string.screen_onboarding_sign_in_with_qr_code),
+                leadingIcon = IconSource.Vector(CompoundIcons.QrCode()),
+                onClick = onSignInWithQrCode,
+                modifier = Modifier.fillMaxWidth()
             )
         }
         if (showAboutLink) {
             TextButton(
                 text = stringResource(id = R.string.echo_information_about_echo),
                 onClick = { uriHandler.openUri("https://echo.le-fil.net/accueil/") },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            TextButton(
+                text = stringResource(id = R.string.echo_support_le_fil),
+                onClick = onOpenSupport,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -429,5 +439,6 @@ internal fun OnBoardingViewPreview(
         onOAuthDetails = {},
         onNeedLoginPassword = {},
         onLearnMoreClick = {},
+        onOpenSupport = {},
     )
 }

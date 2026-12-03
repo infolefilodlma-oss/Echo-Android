@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="screen_about_identity">"Réseau Le Fil"</string>
+  <string name="echo_action_sign_out">"Se déconnecter"</string>
+  <string name="echo_preferences_advanced_settings">"Paramètres avancés"</string>
+  <string name="echo_support_le_fil">"Soutenir Le Fil"</string>
   <string name="dialog_default_video_quality_selector_subtitle">"Sélectionnez la qualité par défaut des vidéos que vous envoyez."</string>
   <string name="dialog_default_video_quality_selector_title">"Qualité des vidéos envoyées"</string>
   <string name="full_screen_intent_banner_message_android">"Afin de ne jamais manquer un appel important, veuillez modifier vos paramètres pour autoriser les notifications en plein écran lorsque votre appareil est verrouillé."</string>

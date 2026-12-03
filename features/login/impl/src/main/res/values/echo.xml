@@ -8,6 +8,7 @@
     <string name="echo_information_legal">Legal notices</string>
     <string name="echo_information_matrix">Discover Matrix</string>
     <string name="echo_information_infomaniak">Discover Infomaniak</string>
-    <string name="echo_welcome_title">An open messaging service for everyone</string>
+    <string name="echo_welcome_title">Your Écho messaging</string>
+    <string name="echo_support_le_fil">Support Le Fil</string>
     <string name="echo_welcome_subtitle">Exchange freely with complete privacy</string>
 </resources>

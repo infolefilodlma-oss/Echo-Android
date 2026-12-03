@@ -105,14 +105,8 @@ class PreferencesAccountViewTest : RobolectricTest() {
 
     @Test
     fun `click on Report a problem invokes the expected callback`() = runAndroidComposeUiTest {
-        ensureCalledOnce { callback ->
-            setView(
-                aPreferencesAccountState(canReportBug = true),
-                onOpenRageShake = callback,
-            )
-            val text = activity!!.getString(CommonStrings.common_report_a_problem)
-            onNode(hasText(text) and hasClickAction()).performClick()
-        }
+        setView(aPreferencesAccountState(canReportBug = true))
+        onNodeWithText(activity!!.getString(CommonStrings.common_report_a_problem)).assertDoesNotExist()
     }
 
     @Test
@@ -128,27 +122,21 @@ class PreferencesAccountViewTest : RobolectricTest() {
                 aPreferencesAccountState(),
                 onSignOutClick = callback,
             )
-            val text = activity!!.getString(CommonStrings.action_signout)
+            val text = activity!!.getString(R.string.echo_action_sign_out)
             onNode(hasText(text) and hasClickAction()).performClick()
         }
     }
 
     @Test
     fun `click on Deactivate invokes the expected callback`() = runAndroidComposeUiTest {
-        ensureCalledOnce { callback ->
-            setView(
-                aPreferencesAccountState(canDeactivateAccount = true),
-                onDeactivateClick = callback,
-            )
-            val text = activity!!.getString(CommonStrings.action_delete_account)
-            onNode(hasText(text) and hasClickAction()).performClick()
-        }
+        setView(aPreferencesAccountState(canDeactivateAccount = true))
+        onNodeWithText(activity!!.getString(CommonStrings.action_delete_account)).assertDoesNotExist()
     }
 
     @Test
     fun `delete account is presented in advanced settings`() = runAndroidComposeUiTest {
         setView(aPreferencesAccountState(canDeactivateAccount = true))
-        onNodeWithText(activity!!.getString(CommonStrings.common_advanced_settings)).assertExists()
+        onNodeWithText(activity!!.getString(CommonStrings.common_advanced_settings)).assertDoesNotExist()
     }
 
     @Test
@@ -163,11 +151,9 @@ private fun AndroidComposeUiTest<ComponentActivity>.setView(
     onSecureBackupClick: () -> Unit = EnsureNeverCalled(),
     onManageAccountClick: (url: String) -> Unit = EnsureNeverCalledWithParam(),
     onLinkNewDeviceClick: () -> Unit = EnsureNeverCalled(),
-    onOpenRageShake: () -> Unit = EnsureNeverCalled(),
     onModerationAndSafetyClick: () -> Unit = EnsureNeverCalled(),
     onOpenNotificationSettings: () -> Unit = EnsureNeverCalled(),
     onSignOutClick: () -> Unit = EnsureNeverCalled(),
-    onDeactivateClick: () -> Unit = EnsureNeverCalled(),
 ) {
     setContent {
         PreferencesAccountView(
@@ -175,11 +161,9 @@ private fun AndroidComposeUiTest<ComponentActivity>.setView(
             onSecureBackupClick = onSecureBackupClick,
             onManageAccountClick = onManageAccountClick,
             onLinkNewDeviceClick = onLinkNewDeviceClick,
-            onOpenRageShake = onOpenRageShake,
             onModerationAndSafetyClick = onModerationAndSafetyClick,
             onOpenNotificationSettings = onOpenNotificationSettings,
             onSignOutClick = onSignOutClick,
-            onDeactivateClick = onDeactivateClick,
         )
     }
 }

@@ -26,6 +26,7 @@ import io.element.android.features.lockscreen.api.LockScreenEntryPoint
 import io.element.android.features.logout.api.LogoutEntryPoint
 import io.element.android.features.preferences.api.PreferencesEntryPoint
 import io.element.android.features.preferences.impl.about.AboutNode
+import io.element.android.features.preferences.impl.advanced.AdvancedSettingsNode
 import io.element.android.features.preferences.impl.analytics.AnalyticsSettingsNode
 import io.element.android.features.preferences.impl.blockedusers.BlockedUsersNode
 import io.element.android.features.preferences.impl.developer.DeveloperSettingsNode
@@ -134,6 +135,9 @@ class PreferencesFlowNode(
 
         @Parcelize
         data object OssLicenses : NavTarget
+
+        @Parcelize
+        data class AdvancedSettings(val canReportBug: Boolean, val canDeactivateAccount: Boolean) : NavTarget
     }
 
     private val callback: PreferencesEntryPoint.Callback = callback()
@@ -176,6 +180,10 @@ class PreferencesFlowNode(
 
                     override fun navigateToLabs() {
                         backstack.push(NavTarget.Labs)
+                    }
+
+                    override fun navigateToAdvancedSettings(canReportBug: Boolean, canDeactivateAccount: Boolean) {
+                        backstack.push(NavTarget.AdvancedSettings(canReportBug, canDeactivateAccount))
                     }
 
                     override fun navigateToBugReport() {
@@ -389,6 +397,28 @@ class PreferencesFlowNode(
             }
             NavTarget.AccountDeactivation -> {
                 accountDeactivationEntryPoint.createNode(this, buildContext)
+            }
+            is NavTarget.AdvancedSettings -> {
+                val advancedCallback = object : AdvancedSettingsNode.Callback {
+                    override fun onReportProblem() {
+                        callback.navigateToBugReport()
+                    }
+
+                    override fun onDeactivateClick() {
+                        backstack.push(NavTarget.AccountDeactivation)
+                    }
+
+                    override fun onDone() {
+                        if (backstack.canPop()) backstack.pop() else navigateUp()
+                    }
+                }
+                createNode(
+                    buildContext,
+                    plugins = listOf(
+                        AdvancedSettingsNode.Inputs(navTarget.canReportBug, navTarget.canDeactivateAccount),
+                        advancedCallback,
+                    ),
+                )
             }
         }
     }

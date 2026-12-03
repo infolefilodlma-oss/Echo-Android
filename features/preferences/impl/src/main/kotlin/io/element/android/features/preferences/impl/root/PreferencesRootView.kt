@@ -71,15 +71,15 @@ fun PreferencesRootView(
     onOpenMediaSettings: () -> Unit,
     onOpenLocationSettings: () -> Unit,
     onOpenLabs: () -> Unit,
+    onOpenAdvancedSettings: (canReportBug: Boolean, canDeactivateAccount: Boolean) -> Unit,
+    onOpenSupport: () -> Unit,
     onEditProfileClick: (MatrixUser) -> Unit,
     onSecureBackupClick: () -> Unit,
     onManageAccountClick: (url: String) -> Unit,
     onLinkNewDeviceClick: () -> Unit,
-    onOpenRageShake: () -> Unit,
     onModerationAndSafetyClick: () -> Unit,
     onOpenNotificationSettings: () -> Unit,
     onSignOutClick: () -> Unit,
-    onDeactivateClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = rememberSnackbarHostState(snackbarMessage = state.snackbarMessage)
@@ -122,11 +122,9 @@ fun PreferencesRootView(
                 onSecureBackupClick = onSecureBackupClick,
                 onManageAccountClick = onManageAccountClick,
                 onLinkNewDeviceClick = onLinkNewDeviceClick,
-                onOpenRageShake = onOpenRageShake,
                 onModerationAndSafetyClick = onModerationAndSafetyClick,
                 onOpenNotificationSettings = onOpenNotificationSettings,
                 onSignOutClick = onSignOutClick,
-                onDeactivateClick = onDeactivateClick,
             )
             // 'App settings' section
             AppSettingsSection(
@@ -142,6 +140,7 @@ fun PreferencesRootView(
                 onOpenAnalytics = onOpenAnalytics,
                 onOpenDeveloperSettings = onOpenDeveloperSettings,
                 onOpenLabs = onOpenLabs,
+                onOpenSupport = onOpenSupport,
             )
             // Version
             Footer(
@@ -254,6 +253,8 @@ private fun ColumnScope.GeneralSection(
     onOpenAnalytics: () -> Unit,
     onOpenLabs: () -> Unit,
     onOpenDeveloperSettings: () -> Unit,
+    onOpenAdvancedSettings: (Boolean, Boolean) -> Unit,
+    onOpenSupport: () -> Unit,
 ) {
     HorizontalDivider(
         thickness = 1.dp,
@@ -277,6 +278,16 @@ private fun ColumnScope.GeneralSection(
         content = { Text(stringResource(id = CommonStrings.common_about)) },
         leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Info())),
         onClick = onOpenAbout,
+    )
+    ListItem(
+        content = { Text(stringResource(id = R.string.echo_preferences_advanced_settings)) },
+        leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Settings())),
+        onClick = { onOpenAdvancedSettings(state.preferencesAccountState.canReportBug, state.preferencesAccountState.canDeactivateAccount) },
+    )
+    ListItem(
+        content = { Text(stringResource(id = R.string.echo_support_le_fil)) },
+        leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.PopOut())),
+        onClick = onOpenSupport,
     )
     // Put developer settings at the end, so nothing bad happens if the user clicks 8 times to enable the entry
     AnimatedVisibility(
@@ -340,16 +351,16 @@ private fun ContentToPreview(state: PreferencesRootState) {
         onOpenLocationSettings = {},
         onOpenMediaSettings = {},
         onOpenLabs = {},
+        onOpenAdvancedSettings = { _, _ -> },
+        onOpenSupport = {},
         onOpenAbout = {},
         onOpenLockScreenSettings = {},
         onEditProfileClick = {},
         onSecureBackupClick = {},
         onManageAccountClick = {},
         onLinkNewDeviceClick = {},
-        onOpenRageShake = {},
         onModerationAndSafetyClick = {},
         onOpenNotificationSettings = {},
         onSignOutClick = {},
-        onDeactivateClick = {},
     )
 }
