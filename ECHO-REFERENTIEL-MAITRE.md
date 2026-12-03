@@ -1,6 +1,6 @@
 # ÉCHO — RÉFÉRENTIEL MAÎTRE PERMANENT
 
-> Version 1.0.2 — 2026-12-03 — statut documentaire : VALIDATED / PROTECTED
+> Version 1.0.3 — 2026-12-03 — statut documentaire : VALIDATED / PROTECTED
 >
 > **Autorité linguistique :** la version française fait foi en cas de divergence avec la version anglaise.
 >
@@ -106,7 +106,11 @@ Aucune de ces améliorations n’est une autorisation d’exécution sans valida
 
 ### DEV-001 — Références techniques — VALIDATED
 
-Les références obligatoires sont Element X Android, Tchap X et sa PR #59, Twake Chat, SchildiChat Next, Signal, Agora et Atrium. Une amélioration seulement étudiée MUST NOT être déclarée intégrée. Toute solution MUST reposer sur le code existant, la documentation officielle de la version et les retours d’expérience établis.
+Les références obligatoires sont Element X Android, Tchap X et sa PR #59, Twake Chat, SchildiChat Next, Signal, Agora et Atrium. La priorité absolue va aux forks directs d’Element X Android, en particulier Tchap X et SchildiChat Next. Leurs commits, correctifs, pull requests et mécanismes natifs MUST être exploités prioritairement lorsque pertinents.
+
+Tchap X MUST être capitalisé pour les éléments déjà identifiés : PR #59, Compound, FeatureFlags, personnalisation applicative, menus et mécanismes de fabrication. SchildiChat Next MUST être capitalisé pour les études existantes sur la personnalisation et l’ergonomie des conversations. Twake Chat est une référence complémentaire pour les parcours utilisateurs ; son architecture Flutter MUST NOT être transposée directement sans étude et compatibilité démontrées. Signal est une référence exclusivement graphique et ergonomique, jamais une référence technique.
+
+Pour E05.11, chaque amélioration MUST être associée à une source vérifiable, un point d’intégration existant, une compatibilité démontrée et des critères anti-régression. Les études antérieures MUST être conservées. Les acquis démontrés MUST être distingués des pistes restant à étudier ; aucune référence manquante ne doit être inventée.
 
 ### DEV-002 — Feuille de route — VALIDATED
 
@@ -152,6 +156,8 @@ AC-001 contenu précédent préservé ; AC-002 français et anglais complets ; A
 2026-12-03, version 1.0.0 : création du référentiel maître bilingue et de son miroir GitHub. Origine : décision explicite du responsable du projet dans la mission de création documentaire. Statut : VALIDATED pour les décisions fournies ; PROPOSED/PENDING conservé lorsque la validation n’était pas démontrée.
 
 2026-12-03, version 1.0.1 : ajout exclusif de QA-002 dans les deux langues, protocole anti-moulinage. Origine : décision explicite du responsable du projet. Statut : VALIDATED / PROTECTED.
+
+2026-12-03, version 1.0.3 : capitalisation bilingue des références prioritaires DEV-001 et des exigences de traçabilité E05.11. Origine : décision explicite du responsable du projet. Statut : VALIDATED / PROTECTED.
 
 ### DOC-007 — Questions restant à arbitrer — PENDING
 
@@ -235,7 +241,11 @@ The recorded work includes identifying Écho as messaging; balancing the home; g
 
 ### DEV-001 — Technical references — VALIDATED
 
-Mandatory references are Element X Android, Tchap X and PR #59, Twake Chat, SchildiChat Next, Signal, Agora and Atrium. A merely studied improvement MUST NOT be claimed as integrated. Every solution MUST rely on existing code, version-matching official documentation and established experience.
+Mandatory references are Element X Android, Tchap X and PR #59, Twake Chat, SchildiChat Next, Signal, Agora and Atrium. Direct Element X Android forks, especially Tchap X and SchildiChat Next, have absolute priority. Their relevant commits, fixes, pull requests and native mechanisms MUST be used first.
+
+Tchap X MUST be capitalized for the elements already identified: PR #59, Compound, FeatureFlags, application customization, menus and build mechanisms. SchildiChat Next MUST be capitalized for existing studies on conversation customization and ergonomics. Twake Chat is a complementary reference for user journeys; its Flutter architecture MUST NOT be directly transposed without demonstrated study and compatibility. Signal is exclusively a visual and ergonomic reference, never a technical reference.
+
+For E05.11, every improvement MUST be linked to a verifiable source, an existing integration point, demonstrated compatibility and anti-regression criteria. Previous studies MUST be preserved. Demonstrated acquisitions MUST be distinguished from leads still requiring study; missing references MUST NOT be invented.
 
 ### DEV-002 — Roadmap — VALIDATED
 
@@ -280,6 +290,8 @@ AC-001 previous content preserved; AC-002 complete French and English; AC-003 ma
 
 2026-12-03, version 1.0.1: exclusive addition of QA-002 in French and English, the anti-waste protocol. Origin: explicit project-owner decision. Status: VALIDATED / PROTECTED.
 
+2026-12-03, version 1.0.3: bilingual capitalization of prioritized DEV-001 references and E05.11 traceability requirements. Origin: explicit project-owner decision. Status: VALIDATED / PROTECTED.
+
 ### DOC-007 — Open questions — PENDING
 
 Final dimensions and components, editorial validation of name-origin sources, complete messaging acceptance and multiplatform validations remain to be decided or demonstrated in their respective work packages.
@@ -290,8 +302,15 @@ The permanent file `/home/philippea/lefil-echo-pilotage/ECHO-CONTENUS-EDITORIAUX
 
 ## Initial change log
 
+### E05.08 — Déploiement public — VERIFIED / PARTIAL
+
+2026-12-03, version 1.0.3 : publication de la landing page validée sous `/accueil/`, sans remplacement de l’index natif Element Web. Le lien « À propos » injecté dans les pieds de page d’authentification pointe désormais vers `https://echo.le-fil.net/accueil/`. Les routes natives `#/login`, `#/register`, `#/welcome` et les routes Matrix restent servies par Element Web. Source déployée : `/home/philippea/Echo-landing-version-finale.html`, SHA-256 `a4cb03b63b463b5e6c5fa6e6bc8aad2b50af20ba77c7c6db55c72858f68ca47a`. Sauvegarde ciblée : `/home/philippea/backups/echo-e05-08-deploy-20261203/`. Recette exécutée aux largeurs 390, 768 et 1280 px : PASS pour rendu, Poppins, absence de débordement, liens, fenêtres d’information, diaporama et accueil natif. Accès à une session authentifiée et conversation privée : non démontrable dans le navigateur de recette sans session existante.
+
+2026-12-03, version 1.0.4 : E05.08.01 — remplacement du texte provisoire de la fenêtre « Installer Écho » par le message temporaire validé sur la page `/accueil/`. Le mécanisme `<dialog>` existant, les fenêtres Matrix/Infomaniak, le bouton orange, les graphismes, les contenus, le diaporama et les parcours Element Web sont inchangés. Sauvegarde ciblée : `/home/philippea/backups/echo-e05-08-01-20261203/`. Recette réelle aux largeurs 390, 768 et 1280 px : PASS pour ouverture, texte exact, fermeture avec retour du focus, trois fenêtres successives, absence d’erreur JavaScript et diaporama.
+
 | Version | Date | Scope | Origin | Status |
 |---|---|---|---|---|
 | 1.0.0 | 2026-12-03 | Initial bilingual master; GOV, ARC, UX, UI, WEB, AND, DEV, QA, REL, SEC, DOC requirements | Project-owner creation request | VALIDATED / PROTECTED |
 | 1.0.1 | 2026-12-03 | Added QA-002 in French and English | Project-owner anti-waste protocol request | VALIDATED / PROTECTED |
 | 1.0.2 | 2026-12-03 | Added DOC-008 and supplied source editorial content reference in French and English | Project-owner E05.08 content-integration request | VALIDATED / PROTECTED |
+| 1.0.3 | 2026-12-03 | Prioritized direct Element X forks and documented E05.11 source, integration, compatibility and anti-regression requirements in French and English | Project-owner E05.11 reference-capitalization request | VALIDATED / PROTECTED |
