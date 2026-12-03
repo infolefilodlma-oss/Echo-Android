@@ -39,7 +39,7 @@ class TimelineItemGrouper {
             } else {
                 // timelineItem cannot be grouped
                 if (currentGroup.isNotEmpty()) {
-                    // There is a pending group, create a TimelineItem.GroupedEvents if there is more than 1 Event in the pending group.
+                // Targeted state events form a GroupedEvents even when the group has one item.
                     result.addGroup(groupIds, currentGroup)
                     currentGroup.clear()
                 }
@@ -61,8 +61,8 @@ private fun MutableList<TimelineItem>.addGroup(
     groupIds: MutableMap<String, String>,
     groupOfItems: MutableList<TimelineItem.Event>
 ) {
-    if (groupOfItems.size == 1) {
-        // Do not create a group with just 1 item, just add the item to the result
+    if (groupOfItems.size == 1 && groupOfItems.first().isNotSingleTargetStateEvent()) {
+        // Non-targeted runs retain the native single-item presentation.
         add(groupOfItems.first())
     } else {
         val groupId = groupIds.getOrPutGroupId(groupOfItems)
@@ -74,6 +74,12 @@ private fun MutableList<TimelineItem>.addGroup(
             )
         )
     }
+}
+
+private fun TimelineItem.Event.isNotSingleTargetStateEvent(): Boolean = when (val eventContent = content) {
+    is io.element.android.features.messages.impl.timeline.model.event.TimelineItemStateEventContent ->
+        eventContent.groupableStateEvent == null
+    else -> true
 }
 
 private fun MutableMap<String, String>.getOrPutGroupId(timelineItems: List<TimelineItem>): String {

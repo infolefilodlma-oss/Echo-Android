@@ -11,10 +11,13 @@ package io.element.android.features.messages.impl.timeline.factories.event
 import dev.zacsweers.metro.Inject
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemEventContent
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemStateEventContent
+import io.element.android.features.messages.impl.timeline.model.event.GroupableStateEvent
 import io.element.android.libraries.core.extensions.orEmpty
 import io.element.android.libraries.eventformatter.api.TimelineEventFormatter
 import io.element.android.libraries.matrix.api.core.UserId
 import io.element.android.libraries.matrix.api.timeline.item.event.EventContent
+import io.element.android.libraries.matrix.api.timeline.item.event.OtherState
+import io.element.android.libraries.matrix.api.timeline.item.event.StateContent
 
 @Inject
 class TimelineItemContentStateFactory(
@@ -22,6 +25,18 @@ class TimelineItemContentStateFactory(
 ) {
     fun create(eventContent: EventContent, isOutgoing: Boolean, sender: UserId, senderDisambiguatedDisplayName: String): TimelineItemEventContent {
         val text = timelineEventFormatter.format(eventContent, isOutgoing, sender, senderDisambiguatedDisplayName)
-        return TimelineItemStateEventContent(text.orEmpty().toString())
+        val groupableStateEvent = (eventContent as? StateContent)?.content?.toGroupableStateEvent()
+        return TimelineItemStateEventContent(
+            body = text.orEmpty().toString(),
+            groupableStateEvent = groupableStateEvent,
+        )
     }
+}
+
+internal fun OtherState.toGroupableStateEvent(): GroupableStateEvent? = when (this) {
+    OtherState.RoomCreate -> GroupableStateEvent.RoomCreate
+    is OtherState.RoomName -> GroupableStateEvent.RoomName
+    is OtherState.RoomTopic -> GroupableStateEvent.RoomTopic
+    is OtherState.RoomAvatar -> GroupableStateEvent.RoomAvatar
+    else -> null
 }

@@ -30,8 +30,8 @@ Méthode : traçabilité bidirectionnelle entre exigences, code rendu, tests et 
 | UXA-14.a titre ; UXA-14.b logo ; UXA-14.c mentions techniques | E08-B : « Connexion à Écho », logo officiel, mentions inutiles masquées | login resources, `LoginFlowNode`, `OnBoardingView` | Ressources et composants ciblés conformes statiquement | Vérifier l'écran effectivement rendu | INTÉGRÉ |
 | UXA-14.d session, récupération et protections | E08-B : mécanismes natifs inchangés | `LoginFlowNode`, parcours de récupération | Aucun mécanisme de session modifié ; preuve fonctionnelle absente | Tester connexion/récupération et erreurs | TEST À EXÉCUTER |
 | UXA-15.a fournisseur facultatif désactivé ; UXA-15.b consentement absent ; UXA-15.c préférence antérieure inopérante | E08-C.02 : `ECHO_PUBLIC_BUILD` | `DefaultAnalyticsService.kt`, configuration publique, workflow | Désactivation publique et protections existantes préservées ; aucun fournisseur Matrix/notification modifié | Exécuter test public Debug et installation avec préférence antérieure | TEST À EXÉCUTER |
-| UXA-16.a création/nom/description/avatar regroupés ; UXA-16.b consultables | E08-E : regroupement spécifique demandé, sans nouvelle classification incompatible | `Groupability.kt` — inchangé ; `TimelineItemEventRow.kt` | Le code `Groupability.kt` demeure inchangé : le regroupement spécifique demandé n'est pas démontré | Décision/réalisation compatible à établir puis recette des événements | NON CONFORME |
-| UXA-16.c autres événements et sécurité visibles | E08-E : messages, dates, pièces jointes, appels, permissions et avertissements conservés | `MessageEventBubble.kt`, `TimelineItemEventRow.kt` | Mécanismes natifs conservés ; preuve fonctionnelle absente | Recette des événements et avertissements | TEST À EXÉCUTER |
+| UXA-16.a classification typée des quatre événements ; UXA-16.b groupe singleton ; UXA-16.c groupes consécutifs séparés | E09.04 : `m.room.create`, `m.room.name`, `m.room.topic`, `m.room.avatar` exclusivement, groupes consultables/dépliables, ordre conservé | `TimelineItemContentStateFactory.kt`, `TimelineItemStateEventContent.kt`, `Groupability.kt`, `TimelineItemGrouper.kt` | Catégorie dérivée de `OtherState` typé ; aucune classification par texte ; `GroupedEvents` créé aussi pour un singleton ciblé. Tests T01–T05 ajoutés | Exécuter T01–T05 et contrôler le rendu de dépliage | TEST À EXÉCUTER |
+| UXA-16.d autres états ; UXA-16.e messages/bulles/appels/pièces jointes ; UXA-16.f pagination/recomposition/accessibilité | E08-E/E09.04 : permissions, sécurité, appels, pièces jointes, historique et navigation inchangés | `Groupability.kt`, `TimelineItemGrouper.kt`, `TimelineItemRow.kt`, `MessageEventBubble.kt` | Les états non ciblés ne reçoivent aucune catégorie ; aucun mécanisme de bulles n'est modifié. T06–T12 restent à exécuter | Exécuter T06–T12, dont pagination, recomposition, défilement et accessibilité | TEST À EXÉCUTER |
 
 ## Corrections réalisées dans E09.03bis
 
@@ -39,7 +39,11 @@ Méthode : traçabilité bidirectionnelle entre exigences, code rendu, tests et 
 - `OnboardingViewTest.kt` : A08 vérifie `echo_sign_in`; A02–A05 vérifient l'ordre vertical effectif via les positions sémantiques, et non la seule présence.
 - Les accès « Soutenir Le Fil » restent limités à `OnBoardingNode.kt` avant connexion et `PreferencesRootNode.kt` après connexion, dans Informations. Aucun accès n'est ajouté au menu des conversations.
 - UXA-07, UXA-08, UXA-10, UXA-13 et UXA-14 sont décomposées : une réalisation statique intégrée n'est pas transformée en succès de recette ; les obligations sans preuve d'exécution restent `TEST À EXÉCUTER`.
-- UXA-16 est explicitement `NON CONFORME` : `Groupability.kt` n'a pas changé et le regroupement création/nom/description/avatar n'est pas démontré.
+- UXA-16 reçoit désormais une adaptation native ciblée ; ses tests T01–T12 restent distingués entre préparés et exécutés.
+
+## E09.04 — réalisation UXA-16
+
+Le type `OtherState` est conservé jusqu'à `TimelineItemContentStateFactory`, où seules les quatre variantes contractuelles produisent `GroupableStateEvent`. Les autres `StateContent` restent sans catégorie. `TimelineItemGrouper` utilise ensuite le mécanisme natif `GroupedEvents` et ne modifie ni les événements Matrix, ni leur ordre, ni leur pagination. Les tests T01–T05 couvrent la classification, le singleton, les groupes consécutifs, la séparation par message et la conservation d'un état de sécurité ; T06–T12 sont préparés par les tests natifs existants et restent non exécutés dans ce lot.
 
 ## Contrôles de ce lot
 

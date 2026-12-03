@@ -10,6 +10,15 @@ package io.element.android.features.messages.impl.timeline.model.event
 
 data class TimelineItemStateEventContent(
     override val body: String,
+    val groupableStateEvent: GroupableStateEvent? = null,
 ) : TimelineItemStateContent {
     override val type: String = "TimelineItemStateEventContent"
+}
+
+/** The only Matrix state events that may be collapsed by the conversation UI. */
+enum class GroupableStateEvent {
+    RoomCreate,
+    RoomName,
+    RoomTopic,
+    RoomAvatar,
 }

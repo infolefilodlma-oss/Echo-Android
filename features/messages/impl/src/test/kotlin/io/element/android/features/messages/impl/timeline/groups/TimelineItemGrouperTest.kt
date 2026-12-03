@@ -17,6 +17,7 @@ import io.element.android.features.messages.impl.timeline.model.TimelineItem
 import io.element.android.features.messages.impl.timeline.model.TimelineItemReadReceipts
 import io.element.android.features.messages.impl.timeline.model.TimelineItemThreadInfo
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemRedactedContent
+import io.element.android.features.messages.impl.timeline.model.event.GroupableStateEvent
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemStateEventContent
 import io.element.android.features.messages.impl.timeline.model.virtual.aTimelineItemDaySeparatorModel
 import io.element.android.libraries.architecture.AsyncData
@@ -39,7 +40,7 @@ class TimelineItemGrouperTest {
         senderId = A_USER_ID,
         senderAvatar = anAvatarData(),
         senderProfile = aProfileDetailsReady(displayName = ""),
-        content = TimelineItemStateEventContent(body = "a state event"),
+        content = TimelineItemStateEventContent(body = "a state event", groupableStateEvent = GroupableStateEvent.RoomCreate),
         reactionsState = aTimelineItemReactions(count = 0),
         readReceiptState = TimelineItemReadReceipts(emptyList<ReadReceiptData>().toImmutableList()),
         localSendState = LocalEventSendState.Sent(AN_EVENT_ID),
@@ -104,7 +105,7 @@ class TimelineItemGrouperTest {
     }
 
     @Test
-    fun `test 1 groupable, not group must be created`() {
+    fun `test 1 targeted state event is grouped and non targeted items remain native`() {
         val listsToTest = listOf(
             listOf(aGroupableItem),
             listOf(aGroupableItem, aNonGroupableItem),
@@ -120,7 +121,18 @@ class TimelineItemGrouperTest {
         )
         listsToTest.forEach { listToTest ->
             val result = sut.group(listToTest)
-            assertThat(result).isEqualTo(listToTest)
+            val expected = listToTest.map { item ->
+                if (item === aGroupableItem) {
+                    TimelineItem.GroupedEvents(
+                        id = computeGroupIdWith(item),
+                        events = listOf(item).toImmutableList(),
+                        aggregatedReadReceipts = emptyList<ReadReceiptData>().toImmutableList(),
+                    )
+                } else {
+                    item
+                }
+            }
+            assertThat(result).isEqualTo(expected)
         }
     }
 
