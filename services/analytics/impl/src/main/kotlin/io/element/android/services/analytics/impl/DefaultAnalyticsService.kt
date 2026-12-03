@@ -17,6 +17,7 @@ import im.vector.app.features.analytics.itf.VectorAnalyticsScreen
 import im.vector.app.features.analytics.plan.SuperProperties
 import im.vector.app.features.analytics.plan.UserProperties
 import io.element.android.libraries.di.annotations.AppCoroutineScope
+import io.element.android.libraries.core.meta.BuildMeta
 import io.element.android.libraries.sessionstorage.api.observer.SessionListener
 import io.element.android.libraries.sessionstorage.api.observer.SessionObserver
 import io.element.android.services.analytics.api.AnalyticsLongRunningTransaction
@@ -30,6 +31,7 @@ import io.element.android.services.analytics.impl.store.AnalyticsStore
 import io.element.android.services.analyticsproviders.api.AnalyticsProvider
 import io.element.android.services.analyticsproviders.api.AnalyticsTransaction
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -42,6 +44,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 class DefaultAnalyticsService(
     private val analyticsProviders: Set<@JvmSuppressWildcards AnalyticsProvider>,
     private val analyticsStore: AnalyticsStore,
+    private val buildMeta: BuildMeta,
     @AppCoroutineScope private val coroutineScope: CoroutineScope,
     private val sessionObserver: SessionObserver,
     private val analyticsSdkManager: AnalyticsSdkManager,
@@ -54,28 +57,47 @@ class DefaultAnalyticsService(
     // Cache for the properties to send
     private var pendingUserProperties: UserProperties? = null
 
-    override val userConsentFlow: Flow<Boolean> = analyticsStore.userConsentFlow
-    override val didAskUserConsentFlow: Flow<Boolean> = analyticsStore.didAskUserConsentFlow
+    private val isPublicBuild = buildMeta.isPublicBuild
+
+    override val userConsentFlow: Flow<Boolean> = if (isPublicBuild) {
+        kotlinx.coroutines.flow.flowOf(false)
+    } else {
+        analyticsStore.userConsentFlow
+    }
+    override val didAskUserConsentFlow: Flow<Boolean> = if (isPublicBuild) {
+        kotlinx.coroutines.flow.flowOf(true)
+    } else {
+        analyticsStore.didAskUserConsentFlow
+    }
     override val analyticsIdFlow: Flow<String> = analyticsStore.analyticsIdFlow
 
     init {
+        if (isPublicBuild) {
+            coroutineScope.launch {
+                analyticsStore.setUserConsent(false)
+                analyticsStore.setDidAskUserConsent(true)
+            }
+        }
         observeUserConsent()
         observeSessions()
     }
 
     override fun getAvailableAnalyticsProviders(): Set<AnalyticsProvider> {
-        return analyticsProviders
+        return analyticsProviders.takeUnless { isPublicBuild }.orEmpty()
     }
 
     override suspend fun setUserConsent(userConsent: Boolean) {
-        Timber.tag(analyticsTag.value).d("setUserConsent($userConsent)")
-        analyticsStore.setUserConsent(userConsent)
-        analyticsSdkManager.enableSdkAnalytics(enabled = userConsent)
+        val effectiveConsent = userConsent && !isPublicBuild
+        Timber.tag(analyticsTag.value).d("setUserConsent($effectiveConsent)")
+        analyticsStore.setUserConsent(effectiveConsent)
+        analyticsSdkManager.enableSdkAnalytics(enabled = effectiveConsent)
     }
 
     override suspend fun setDidAskUserConsent() {
         Timber.tag(analyticsTag.value).d("setDidAskUserConsent()")
-        analyticsStore.setDidAskUserConsent()
+        if (!isPublicBuild) {
+            analyticsStore.setDidAskUserConsent()
+        }
     }
 
     override suspend fun setAnalyticsId(analyticsId: String) {

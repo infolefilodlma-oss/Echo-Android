@@ -17,10 +17,12 @@ import im.vector.app.features.analytics.plan.MobileScreen
 import im.vector.app.features.analytics.plan.PollEnd
 import im.vector.app.features.analytics.plan.SuperProperties
 import im.vector.app.features.analytics.plan.UserProperties
+import io.element.android.libraries.core.meta.BuildMeta
 import io.element.android.libraries.matrix.test.analytics.FakeAnalyticsSdkManager
 import io.element.android.libraries.sessionstorage.api.observer.SessionObserver
 import io.element.android.libraries.sessionstorage.test.observer.NoOpSessionObserver
 import io.element.android.services.analytics.impl.store.AnalyticsStore
+import io.element.android.libraries.matrix.test.core.aBuildMeta
 import io.element.android.services.analytics.impl.store.FakeAnalyticsStore
 import io.element.android.services.analyticsproviders.api.AnalyticsProvider
 import io.element.android.services.analyticsproviders.test.FakeAnalyticsProvider
@@ -50,6 +52,21 @@ class DefaultAnalyticsServiceTest {
         )
         val result = sut.getAvailableAnalyticsProviders()
         assertThat(result).isEqualTo(providers)
+    }
+
+    @Test
+    fun `public build disables providers and consent even when previously enabled`() = runTest {
+        val store = FakeAnalyticsStore(defaultUserConsent = true, defaultDidAskUserConsent = false)
+        val sut = createDefaultAnalyticsService(
+            analyticsStore = store,
+            buildMeta = aBuildMeta(isPublicBuild = true),
+        )
+
+        assertThat(sut.getAvailableAnalyticsProviders()).isEmpty()
+        assertThat(sut.userConsentFlow.first()).isFalse()
+        assertThat(sut.didAskUserConsentFlow.first()).isTrue()
+        sut.setUserConsent(true)
+        assertThat(store.userConsentFlow.first()).isFalse()
     }
 
     @Test
@@ -285,11 +302,13 @@ class DefaultAnalyticsServiceTest {
             )
         ),
         analyticsStore: AnalyticsStore = FakeAnalyticsStore(),
+        buildMeta: BuildMeta = aBuildMeta(),
         sessionObserver: SessionObserver = NoOpSessionObserver(),
         sdkAnalyticsManager: FakeAnalyticsSdkManager = FakeAnalyticsSdkManager(enableSdkAnalyticsLambda = {}),
     ) = DefaultAnalyticsService(
         analyticsProviders = analyticsProviders,
         analyticsStore = analyticsStore,
+        buildMeta = buildMeta,
         coroutineScope = coroutineScope,
         sessionObserver = sessionObserver,
         analyticsSdkManager = sdkAnalyticsManager,
