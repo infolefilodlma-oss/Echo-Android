@@ -15,7 +15,7 @@ grep -Fq 'const val DESKTOP_APPLICATION_NAME: String = "Écho"' appconfig/src/ma
 grep -Fq 'resValue("string", "app_name", baseAppName)' app/build.gradle.kts || fail 'debug app name'
 if grep -Fq 'baseAppName dbg' app/build.gradle.kts; then fail 'debug suffix remains'; fi
 grep -Fq 'const val CAN_CREATE_ACCOUNT = true' appconfig/src/main/kotlin/io/element/android/appconfig/OnBoardingConfig.kt || fail 'account creation setting'
-grep -Fq 'screen_onboarding_welcome_title">"Échangez librement en toute confidentialité"' features/login/impl/src/main/res/values-fr/translations.xml || fail 'French onboarding title'
+grep -Fq 'screen_onboarding_welcome_title">"Votre messagerie Écho"' features/login/impl/src/main/res/values-fr/translations.xml || fail 'French onboarding title'
 grep -Fq 'screen_onboarding_welcome_message">"Contrôlez vos conversations."' features/login/impl/src/main/res/values-fr/translations.xml || fail 'French onboarding message'
 echo_colors='libraries/compound/src/main/kotlin/io/element/android/compound/theme/EchoThemeColors.kt'
 grep -Fq 'bgActionPrimaryRest = Color(0xFF38306B)' "$echo_colors" || fail 'Echo primary action color'
@@ -39,7 +39,7 @@ grep -Fq 'compoundLight = colors.light.withEchoBranding()' app/src/main/kotlin/i
 grep -Fq 'compoundDark = colors.dark.withEchoBranding()' app/src/main/kotlin/io/element/android/x/MainActivity.kt || fail 'Echo dark colors not injected'
 test "$(sha256sum features/login/impl/src/main/res/drawable-nodpi/onboarding_logo.png | cut -d' ' -f1)" = 'b60fffefcb5e315ae7de4534d79eaaffe2873ce61604c811da8230f0d5099944' || fail 'Echo official logo checksum'
 test "$(sha256sum libraries/designsystem/src/main/res/drawable/onboarding_bg.webp | cut -d' ' -f1)" = '8414dee494e4d5ba5a2e139713ae73af9a0eaa90c5eb8675271932f9e156966e' || fail 'Echo official background checksum'
-grep -Fq 'Échangez librement en toute confidentialité' features/login/impl/src/main/res/values-fr/translations.xml || fail 'Echo welcome title'
+grep -Fq 'screen_onboarding_welcome_title">"Votre messagerie Écho"' features/login/impl/src/main/res/values-fr/translations.xml || fail 'Echo welcome title'
 grep -Fq 'echo_information_infomaniak' features/login/impl/src/main/res/values-fr/translations.xml || fail 'Echo information entries'
 
 logo='appicon/element/src/main/res/drawable-nodpi/ic_launcher_background_echo.png'
