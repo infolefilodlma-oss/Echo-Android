@@ -1,0 +1,257 @@
+# ÉCHO — RÉFÉRENTIEL MAÎTRE PERMANENT
+
+> Version 1.0.0 — 2026-12-03 — statut documentaire : VALIDATED / PROTECTED
+>
+> **Autorité linguistique :** la version française fait foi en cas de divergence avec la version anglaise.
+>
+> **Source de vérité :** `/home/philippea/lefil-echo-pilotage/ECHO-REFERENTIEL-MAITRE.md`. La copie GitHub est un miroir versionné et ne doit jamais évoluer indépendamment.
+
+## Partie française — exigences normatives
+
+Les termes MUST, MUST NOT, SHOULD et MAY sont employés au sens normatif de RFC 2119 et RFC 8174.
+
+### DOC-001 — Source de vérité unique — PROTECTED
+
+Le présent fichier MUST constituer la source de vérité unique pour la conception, l’architecture, le développement, le contrôle et l’évolution d’Écho. Il MUST rester hors des arborescences Web publiques. La copie GitHub MUST être identique au maître ; toute divergence MUST être signalée et le maître VPS prévaut.
+
+### DOC-002 — Lecture préalable — PROTECTED
+
+Tout agent intervenant sur Écho, notamment ChatGPT, Codex, Claude Code et tout agent futur, MUST lire intégralement ce référentiel et les instructions permanentes applicables avant toute modification. Un résumé ne remplace pas cette lecture.
+
+### DOC-003 — Gestion documentaire — VALIDATED
+
+Toute évolution MUST comporter un numéro de version, une date, les identifiants modifiés, sa justification, l’origine de la décision, l’historique et le statut de validation. Les décisions antérieures MUST rester consultables ; aucune décision ne doit être effacée silencieusement.
+
+### GOV-001 — Responsabilités — VALIDATED
+
+- Le responsable du projet est l’utilisateur, propriétaire de la vision, des orientations et des validations définitives.
+- ChatGPT assure la direction de conception, l’architecture, la recherche documentaire, le pilotage technique et le contrôle indépendant.
+- Codex assure la réalisation technique dans le périmètre contractuel défini.
+
+Codex MUST NOT prendre de décision graphique, ergonomique, éditoriale ou architecturale non explicitement autorisée.
+
+### GOV-002 — Compétences permanentes — VALIDATED
+
+Le pilotage mobilise huit compétences distinctes : Product Designer senior ; UX Researcher ; UX/UI Designer senior ; expert en accessibilité numérique ; architecte logiciel senior ; développeur senior Web et Android ; ingénieur QA et auditeur de code ; ingénieur DevOps. La conception, la réalisation et le contrôle constituent des fonctions distinctes.
+
+### GOV-003 — Hiérarchie des autorités — VALIDATED
+
+L’ordre d’autorité est : (1) décisions explicites du responsable du projet ; (2) présent référentiel maître validé ; (3) spécifications contractuelles du chantier autorisé ; (4) instructions permanentes de `CLAUDE.md` ; (5) documentation technique et code existant. En cas de contradiction, l’opération concernée MUST être suspendue, le conflit signalé précisément et l’état existant préservé.
+
+### ARC-001 — Produit multi-environnements — VALIDATED
+
+Écho est une messagerie unique accessible depuis PC Windows, Mac, Android, iPhone/iPad et navigateur Web. Les modalités techniques propres à chaque environnement MUST être définies et validées séparément. Une application ou une fonction non validée MUST NOT être présentée comme disponible.
+
+### WEB-001 — Landing page publique — VALIDATED
+
+L’adresse cible est `https://echo.le-fil.net`. Une landing page responsive unique MUST centraliser la présentation complète d’Écho pour ordinateurs, smartphones et tablettes, avec une référence structurelle et graphique Agora/Atrium.
+
+Le bandeau supérieur commun MUST contenir le logo Le Fil, le bouton d’information « ? », « Se connecter » et « Rejoindre ». Le logo Écho figure en haut de la présentation. Les deux actions MUST conduire aux parcours natifs existants, sans seconde page publique redondante. L’accès direct aux conversations MUST être préservé lorsqu’une session est active.
+
+### WEB-002 — Installation indépendante — VALIDATED
+
+La landing page affiche les pictogrammes des appareils et un seul bouton « Installer Écho ». Ce bouton conduit à une page indépendante proposant Windows, Mac, Android et iPhone/iPad. Les instructions détaillées MUST NOT être intégrées dans la landing page.
+
+### ARC-002 — Applications installées — VALIDATED
+
+L’accueil installé MUST rester simple et comprendre le logo Écho, l’identification comme messagerie ouverte à tous, la signature « Échangez librement en toute confidentialité », « Se connecter », « Créer un compte » et « À propos d’Écho ». Ce dernier lien renvoie vers `https://echo.le-fil.net`. Les contenus éditoriaux MUST NOT être dupliqués dans les applications. Après authentification, les ouvertures suivantes MUST accéder directement aux conversations tant que la session reste valide.
+
+### UX-001 — Référentiel éditorial — VALIDATED
+
+Écho est une messagerie mise à la disposition de tous par Le Fil, initiative associative portée par quelques Pèlerins d’Arès de France. Le Fil développe des services numériques indépendants dans un esprit d’universalité et de partage, dans le respect de la liberté et des convictions de chacun. Écho s’adresse aux Pèlerins d’Arès comme aux autres personnes, croyantes ou incroyantes.
+
+### UX-002 — Émancipation numérique — VALIDATED
+
+Le texte de référence est :
+
+> Les géants du numérique captent notre attention, exploitent nos données et réduisent notre autonomie.
+>
+> Nous avons choisi de proposer une alternative à ces services, de ne plus en dépendre et de reprendre peu à peu la maîtrise de nos usages numériques.
+>
+> Des alternatives libres, éthiques et respectueuses de la vie privée existent.
+>
+> Écho en est une.
+
+### UX-003 — Choix technologiques et confidentialité — VALIDATED
+
+Écho s’appuie sur Matrix et Infomaniak. Les deux seuls boutons partenaires sont « Découvrir Matrix » et « Découvrir Infomaniak ». Les fenêtres d’information et contenus existants d’Écho Web MUST être réutilisés. Aucun troisième partenaire ne doit être ajouté.
+
+L’engagement associatif « Vos conversations vous appartiennent » distingue l’absence de vocation du Fil à surveiller, contrôler ou exploiter commercialement les échanges des garanties techniques apportées par Matrix. Aucune garantie technique absolue non démontrée ne doit être formulée.
+
+### UX-004 — Valeurs, charte et origine — VALIDATED / PENDING
+
+L’esprit est universel et ouvert à tous. Autant que possible : aimer son prochain en dehors des sentiments ; pardonner les offenses ; chercher la paix en toutes circonstances ; réfléchir avec un cœur libre de tout préjugé. Ces valeurs n’imposent aucune croyance.
+
+Le texte existant sur l’origine spirituelle et métaphysique du nom, le Signe ou La Révélation d’Arès, Michel Potay, les citations et la photographie de la nébuleuse MUST être préservé et centralisé sans réécriture arbitraire. Le détail des sources et la validation éditoriale complète restent PENDING si non démontrés dans le code courant.
+
+### UI-001 — Identité graphique — VALIDATED / PENDING
+
+La police est Poppins ; la cohérence vise la famille Le Fil, Agora et Atrium. Couleurs de référence : bleu-magenta `#4A0050` et violet Écho `#38306B`.
+
+Logo officiel définitif : `https://le-fil.net/wp-content/uploads/2026/12/file_000000005ea081f49d452a67f0a2c3ec-1.png`. Il MUST conserver la transparence extérieure au cercle, le cercle bleu-violet, le liseré clair et les proportions originales ; aucune retouche n’est autorisée.
+
+Arrière-plan original : `https://le-fil.net/wp-content/uploads/2026/05/milad-fakurian-Oi_oaJk3qlo-unsplash-scaled_lwsoptimized.webp`. Il MUST NOT être recréé approximativement. Dimensions, espacements et composants définitifs restent PENDING jusqu’à validation graphique.
+
+### AND-001 — Base Android sanctuarisée — PROTECTED / VERIFIED
+
+La version de recette est E05.06.02 ARM64. La base applicative est le commit `40d72a5cc7e742bceb80ad094e2945adf28eab33`, sous réserve des évolutions déjà documentées. Acquis constatés : installation, ouverture, connexion Matrix, authentification, conversations, paramètres, nouveau logo, Poppins, fabrication ARM64 et téléchargement GitHub confirmé par l’utilisateur. APK ARM64 : 178579250 octets.
+
+Le fork natif Element X Android MUST être conservé. Toute substitution par PWA, TWA ou WebView est REJECTED. La connexion validée ne constitue pas une validation complète de la messagerie.
+
+### AND-002 — Audit ergonomique Android — PROPOSED / PENDING
+
+Les travaux recensés comprennent : identifier Écho comme messagerie ; rééquilibrer l’accueil ; regrouper connexion/inscription ; supprimer les troncatures ; corriger les contrastes ; ajouter « À propos » ; préserver connexion manuelle et QR ; simplifier les formulations ; examiner inscription et récupération ; identifier Compound ; remplacer les accents verdâtres hérités d’Element sans toucher aux couleurs fonctionnelles ; garantir Poppins ; corriger le dégradé et les boutons verts des conversations ; clarifier navigation et pictogrammes ; préserver les avatars ; masquer les options développeur dans les versions publiques après examen des options expérimentales ; préserver les outils de maintenance ; ne pas modifier la sécurité pour l’esthétique ; examiner salons, groupes, barres système et appels Element Call.
+
+Aucune de ces améliorations n’est une autorisation d’exécution sans validation explicite.
+
+### DEV-001 — Références techniques — VALIDATED
+
+Les références obligatoires sont Element X Android, Tchap X et sa PR #59, Twake Chat, SchildiChat Next, Signal, Agora et Atrium. Une amélioration seulement étudiée MUST NOT être déclarée intégrée. Toute solution MUST reposer sur le code existant, la documentation officielle de la version et les retours d’expérience établis.
+
+### DEV-002 — Feuille de route — VALIDATED
+
+E05.07 design system et conception ergonomique ; E05.08 landing responsive ; E05.09 accueil et connexion Android ; E05.10 harmonisation graphique ; E05.11 améliorations issues des références ; E06 recette fonctionnelle complète ; E07 installation, distribution et mises à jour multiplateformes ; E08 harmonisation finale. Cette feuille de route ne vaut pas autorisation d’exécution simultanée.
+
+### QA-001 — Protocole permanent — PROTECTED
+
+Pour chaque intervention, l’agent MUST : lire ce référentiel et `CLAUDE.md` intégralement ; identifier acquis et chantier autorisé ; examiner l’état et les points d’injection ; consulter la documentation pertinente ; définir l’état cible et le différentiel minimal ; appliquer les spécifications non interprétatives ; préparer sauvegarde et rollback ; appliquer SDD et ATDD ; contrôler le code produit ; effectuer une auto-attaque effective ; contrôler régressions et critères ; soumettre les changements au contrôle indépendant avant fabrication/déploiement ; produire les preuves ; capitaliser après validation.
+
+L’agent MUST NOT transformer GitHub Actions en boucle de découverte répétitive des erreurs et MUST NOT considérer son propre compte rendu comme une validation indépendante.
+
+### REL-001 — Fabrication et distribution — PROTECTED
+
+Aucun Gradle, émulateur ou compilation Android ne doit être exécuté sur le VPS. La fabrication est contrôlée sur GitHub. Les APK ARM64 servent aux recettes du smartphone actuel ; la distribution Android de référence se fait via GitHub Releases. Atrium MUST NOT être utilisé comme hébergeur permanent des APK Écho. Signatures, identifiants et sessions MUST être préservés. Les liens et empreintes MUST être vérifiés. Les versions debug de recette MUST être distinguées des versions de production.
+
+### SEC-001 — Secrets et exposition — PROTECTED
+
+Le référentiel MUST ne contenir aucun secret ni identifiant sensible. Le maître VPS MUST rester hors de toute arborescence Web publique. Aucune information manquante ne doit être inventée.
+
+### DOC-004 — Registres permanents — VALIDATED
+
+Le référentiel conserve les décisions datées, acquis sanctuarisés, points d’injection, références documentaires, anomalies, corrections, résultats ATDD, versions/commits, sauvegardes/rollback, chantiers en cours et questions à arbitrer. Les statuts sont VALIDATED, VERIFIED, PROPOSED, PENDING, REJECTED et PROTECTED.
+
+### DOC-005 — Critères d’acceptation — VERIFIED / PENDING
+
+AC-001 contenu précédent préservé ; AC-002 français et anglais complets ; AC-003 identifiants correspondants ; AC-004 équivalence sémantique ; AC-005 statuts explicites ; AC-006 référence dans `CLAUDE.md` ; AC-007 SHA-256 maître/GitHub concordants ; AC-008 aucune modification applicative ; AC-009 aucune compilation ; AC-010 aucun secret exposé. Les contrôles AC-001 à AC-005 sont couverts par ce document ; AC-006 à AC-010 sont à vérifier à la clôture de cette création.
+
+### DOC-006 — Historique initial — VERIFIED
+
+2026-12-03, version 1.0.0 : création du référentiel maître bilingue et de son miroir GitHub. Origine : décision explicite du responsable du projet dans la mission de création documentaire. Statut : VALIDATED pour les décisions fournies ; PROPOSED/PENDING conservé lorsque la validation n’était pas démontrée.
+
+### DOC-007 — Questions restant à arbitrer — PENDING
+
+Les dimensions et composants définitifs, la validation éditoriale des sources sur l’origine du nom, la recette fonctionnelle complète de la messagerie et les validations multiplateformes restent à arbitrer ou démontrer dans leurs chantiers respectifs.
+
+## English part — normative requirements
+
+This English part is a complete semantic mirror of the French part. In case of discrepancy, the French part prevails. MUST, MUST NOT, SHOULD and MAY have the RFC 2119/RFC 8174 meaning.
+
+### DOC-001 — Single source of truth — PROTECTED
+
+This file MUST be the single source of truth for Écho design, architecture, development, control and evolution. It MUST remain outside publicly served Web trees. The GitHub copy MUST be identical to the master; any divergence MUST be reported and the VPS master prevails.
+
+### DOC-002 — Mandatory preliminary reading — PROTECTED
+
+Every agent working on Écho, including ChatGPT, Codex, Claude Code and any future agent, MUST read this complete reference and all applicable permanent instructions before making changes. A summary does not replace the complete reading.
+
+### DOC-003 — Document control — VALIDATED
+
+Every update MUST include a version number, date, modified identifiers, rationale, decision origin, history and validation status. Previous decisions MUST remain accessible; no decision may be silently removed.
+
+### GOV-001 — Responsibilities — VALIDATED
+
+The project owner is the user, who owns the vision, directions and final approvals. ChatGPT provides design direction, architecture, documentary research, technical steering and independent control. Codex performs technical implementation within the defined contractual scope. Codex MUST NOT make any unapproved graphic, UX, editorial or architectural decision.
+
+### GOV-002 — Permanent professional skills — VALIDATED
+
+The steering process uses eight distinct skills: senior Product Designer; UX Researcher; senior UX/UI Designer; digital accessibility expert; senior software architect; senior Web and Android developer; QA engineer and code auditor; DevOps engineer. Design, implementation and control are distinct functions.
+
+### GOV-003 — Authority hierarchy — VALIDATED
+
+Authority is ordered as follows: (1) explicit project-owner decisions; (2) this approved master reference; (3) contractual specifications of the authorized work package; (4) permanent `CLAUDE.md` instructions; (5) technical documentation and existing source code. In a conflict, only the affected operation MUST be suspended, the conflict precisely reported and the existing state preserved.
+
+### ARC-001 — Multi-environment product — VALIDATED
+
+Écho is one messaging product accessible from Windows PC, Mac, Android, iPhone/iPad and Web browsers. Technical methods for each environment MUST be defined and approved separately. An unvalidated application or feature MUST NOT be presented as available.
+
+### WEB-001 — Public landing page — VALIDATED
+
+The target address is `https://echo.le-fil.net`. One responsive landing page MUST centralize the complete Écho presentation for computers, smartphones and tablets, using Agora/Atrium as structural and visual references. The common top bar MUST contain the Le Fil logo, information “?” button, “Sign in” and “Join”. The Écho logo is at the top of the presentation. Both actions MUST use the existing native sign-in and registration flows, without a redundant second public page. Direct access to conversations MUST be preserved when a session is active.
+
+### WEB-002 — Independent installation page — VALIDATED
+
+The landing page shows device pictograms and one “Install Écho” button. That button leads to an independent page offering Windows, Mac, Android and iPhone/iPad. Detailed installation instructions MUST NOT be embedded in the landing page.
+
+### ARC-002 — Installed applications — VALIDATED
+
+The installed-app home MUST remain simple and include the Écho logo, explicit identification as open-to-all messaging, “Exchange freely with privacy”, “Sign in”, “Create an account” and “About Écho”. “About Écho” links to `https://echo.le-fil.net`. Editorial content MUST NOT be duplicated in applications. After authentication, subsequent openings MUST go directly to conversations while the session remains valid.
+
+### UX-001 — Editorial reference — VALIDATED
+
+Écho is messaging made available to everyone by Le Fil, an association initiative carried by a few Pilgrims of Arès from France. Le Fil develops independent digital services in a spirit of universality and sharing, respecting everyone’s freedom and convictions. Écho is for Pilgrims of Arès and for other people, believers or non-believers.
+
+### UX-002 — Digital emancipation — VALIDATED
+
+The reference text is: “Digital giants capture our attention, exploit our data and reduce our autonomy. We chose to offer an alternative to these services, to stop depending on them and gradually regain control of our digital uses. Free, ethical and privacy-respecting alternatives exist. Écho is one of them.”
+
+### UX-003 — Technology choices and privacy — VALIDATED
+
+Écho relies on Matrix and Infomaniak. The only two partner buttons are “Discover Matrix” and “Discover Infomaniak”. Existing Écho Web information windows and content MUST be reused. No third partner may be added. The association commitment “Your conversations belong to you” distinguishes Le Fil’s non-surveillance, non-control and non-commercial-exploitation commitment from Matrix’s technical guarantees. No unsupported absolute technical guarantee may be stated.
+
+### UX-004 — Values, charter and name origin — VALIDATED / PENDING
+
+The spirit is universal and open to everyone: as far as possible, love one’s neighbour beyond feelings; forgive offences; seek peace in all circumstances; think with a heart free of prejudice. These values impose no belief. Existing content about the spiritual and metaphysical origin of the name, the Sign or Revelation of Arès, Michel Potay, existing quotations and the nebula photograph MUST be preserved and centralized without arbitrary rewriting. Full source detail and editorial approval remain PENDING where not demonstrated in current code.
+
+### UI-001 — Permanent visual identity — VALIDATED / PENDING
+
+The font is Poppins and the visual family is Le Fil, Agora and Atrium. Reference colors are blue-magenta `#4A0050` and Écho purple `#38306B`. The official logo is `https://le-fil.net/wp-content/uploads/2026/12/file_000000005ea081f49d452a67f0a2c3ec-1.png`; its outer transparency, blue-purple circle, light rim and original proportions MUST be preserved and it MUST NOT be retouched. The original background is `https://le-fil.net/wp-content/uploads/2026/05/milad-fakurian-Oi_oaJk3qlo-unsplash-scaled_lwsoptimized.webp` and MUST NOT be approximated. Final dimensions, spacing and component values remain PENDING until visual approval.
+
+### AND-001 — Protected Android baseline — PROTECTED / VERIFIED
+
+The test version is E05.06.02 ARM64. The application baseline is commit `40d72a5cc7e742bceb80ad094e2945adf28eab33`, subject to documented later evolution. Verified acquisitions are installation, opening, Matrix connection, authentication, conversations, settings, new logo, Poppins, ARM64 build and GitHub download confirmed by the user. ARM64 APK size: 178579250 bytes. The native Element X Android fork MUST be retained. PWA, TWA or WebView substitution is REJECTED. Validated connection is not full messaging validation.
+
+### AND-002 — Android UX audit — PROPOSED / PENDING
+
+The recorded work includes identifying Écho as messaging; balancing the home; grouping sign-in/registration; removing truncation; fixing contrast; adding About; preserving manual and QR sign-in; simplifying technical wording; reviewing registration and recovery; identifying Compound; replacing inherited green accents without changing functional colors; ensuring Poppins; fixing conversation green gradient/buttons; clarifying navigation and icons; preserving personal avatars; reviewing developer/experimental settings and system-bar overlap; examining rooms, groups and Element Call. None is authorization to implement without explicit approval.
+
+### DEV-001 — Technical references — VALIDATED
+
+Mandatory references are Element X Android, Tchap X and PR #59, Twake Chat, SchildiChat Next, Signal, Agora and Atrium. A merely studied improvement MUST NOT be claimed as integrated. Every solution MUST rely on existing code, version-matching official documentation and established experience.
+
+### DEV-002 — Roadmap — VALIDATED
+
+E05.07 design system and consolidated UX; E05.08 responsive public landing page; E05.09 Android home and sign-in; E05.10 cross-platform visual harmonization; E05.11 improvements from studied references; E06 complete functional acceptance; E07 multiplatform installation, distribution and updates; E08 final harmonization. This roadmap is not authorization to execute all work packages concurrently.
+
+### QA-001 — Permanent protocol — PROTECTED
+
+For every intervention, the agent MUST read this reference and `CLAUDE.md` completely; identify protected baselines and authorized work; inspect current state and injection points; use relevant documentation; define target state and minimal diff; apply non-interpretive specifications; prepare targeted backup and verified rollback; apply SDD and ATDD; inspect produced code; perform effective adversarial self-review; check regressions and acceptance criteria; submit changes to independent control before build/deployment; produce evidence; and capitalize results after approval. The agent MUST NOT turn GitHub Actions into a repetitive error-discovery loop and MUST NOT treat its own report as independent validation.
+
+### REL-001 — Build and distribution — PROTECTED
+
+No Gradle, emulator or Android build may run on the VPS. Builds are controlled on GitHub. ARM64 APKs serve current-smartphone acceptance; reference Android distribution is through GitHub Releases. Atrium MUST NOT be the permanent host for Écho APKs. Signatures, identifiers and sessions MUST be preserved. Download links and hashes MUST be checked. Debug acceptance versions MUST be distinguished from production versions.
+
+### SEC-001 — Secrets and exposure — PROTECTED
+
+The reference MUST contain no secret or sensitive identifier. The VPS master MUST remain outside publicly served Web trees. Missing information MUST NOT be invented.
+
+### DOC-004 — Permanent registers — VALIDATED
+
+The reference retains dated decisions, protected baselines, verified injection points, documentary references, findings, fixes, ATDD results, versions/commits, backups/rollback, active work packages and open questions. Statuses are VALIDATED, VERIFIED, PROPOSED, PENDING, REJECTED and PROTECTED.
+
+### DOC-005 — Acceptance criteria — VERIFIED / PENDING
+
+AC-001 previous content preserved; AC-002 complete French and English; AC-003 matching identifiers; AC-004 semantic equivalence; AC-005 explicit statuses; AC-006 `CLAUDE.md` reference; AC-007 matching VPS/GitHub SHA-256; AC-008 no application changes; AC-009 no build; AC-010 no exposed secret. AC-001 through AC-005 are covered by this document; AC-006 through AC-010 are checked at creation closure.
+
+### DOC-006 — Initial history — VERIFIED
+
+2026-12-03, version 1.0.0: creation of the bilingual master reference and its GitHub mirror. Origin: explicit project-owner decision in the documentation-creation mission. Status: VALIDATED for supplied decisions; PROPOSED/PENDING retained where validation was not demonstrated.
+
+### DOC-007 — Open questions — PENDING
+
+Final dimensions and components, editorial validation of name-origin sources, complete messaging acceptance and multiplatform validations remain to be decided or demonstrated in their respective work packages.
+
+## Initial change log
+
+| Version | Date | Scope | Origin | Status |
+|---|---|---|---|---|
+| 1.0.0 | 2026-12-03 | Initial bilingual master; GOV, ARC, UX, UI, WEB, AND, DEV, QA, REL, SEC, DOC requirements | Project-owner creation request | VALIDATED / PROTECTED |
