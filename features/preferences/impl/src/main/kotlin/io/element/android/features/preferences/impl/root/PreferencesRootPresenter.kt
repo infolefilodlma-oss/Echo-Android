@@ -131,7 +131,9 @@ class PreferencesRootPresenter(
         val snackbarMessage by snackbarDispatcher.collectSnackbarMessageAsState()
         val hasAnalyticsProviders = remember { analyticsService.getAvailableAnalyticsProviders().isNotEmpty() }
 
-        val showLabsItem = remember { featureFlagService.getAvailableFeatures(isInLabs = true).isNotEmpty() }
+        val showLabsItem = remember {
+            showDeveloperSettingsProvider.isDeveloperBuild() && featureFlagService.getAvailableFeatures(isInLabs = true).isNotEmpty()
+        }
 
         val showDeveloperSettings by showDeveloperSettingsProvider.showDeveloperSettings.collectAsState()
 

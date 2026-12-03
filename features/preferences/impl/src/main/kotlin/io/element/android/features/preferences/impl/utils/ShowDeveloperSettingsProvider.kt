@@ -27,6 +27,8 @@ class ShowDeveloperSettingsProvider(
     private val multipleTapToUnlock = MultipleTapToUnlock(DEVELOPER_SETTINGS_COUNTER)
     private val isDeveloperBuild = buildMeta.buildType != BuildType.RELEASE
 
+    fun isDeveloperBuild(): Boolean = isDeveloperBuild
+
     private val _showDeveloperSettings = MutableStateFlow(isDeveloperBuild)
     val showDeveloperSettings: StateFlow<Boolean> = _showDeveloperSettings
 

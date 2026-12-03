@@ -146,6 +146,12 @@ class PreferencesAccountViewTest : RobolectricTest() {
     }
 
     @Test
+    fun `delete account is presented in advanced settings`() = runAndroidComposeUiTest {
+        setView(aPreferencesAccountState(canDeactivateAccount = true))
+        onNodeWithText(activity!!.getString(CommonStrings.common_advanced_settings)).assertExists()
+    }
+
+    @Test
     fun `when canDeactivateAccount is false, item is not shown`() = runAndroidComposeUiTest {
         setView(aPreferencesAccountState(canDeactivateAccount = false))
         onNodeWithText(activity!!.getString(CommonStrings.action_delete_account)).assertDoesNotExist()

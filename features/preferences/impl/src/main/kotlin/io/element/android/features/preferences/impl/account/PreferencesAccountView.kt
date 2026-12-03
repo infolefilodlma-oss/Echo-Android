@@ -140,13 +140,26 @@ private fun ColumnScope.GeneralSection(
         style = ListItemStyle.Destructive,
         onClick = onSignOutClick,
     )
+    AdvancedAccountSection(
+        state = state,
+        onDeactivateClick = onDeactivateClick,
+    )
+}
+
+@Composable
+private fun ColumnScope.AdvancedAccountSection(
+    state: PreferencesAccountState,
+    onDeactivateClick: () -> Unit,
+) {
     if (state.canDeactivateAccount) {
-        ListItem(
-            content = { Text(stringResource(id = CommonStrings.action_delete_account)) },
-            leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Delete())),
-            style = ListItemStyle.Destructive,
-            onClick = onDeactivateClick,
-        )
+        PreferenceCategory(title = stringResource(CommonStrings.common_advanced_settings)) {
+            ListItem(
+                content = { Text(stringResource(id = CommonStrings.action_delete_account)) },
+                leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Delete())),
+                style = ListItemStyle.Destructive,
+                onClick = onDeactivateClick,
+            )
+        }
     }
 }
 
