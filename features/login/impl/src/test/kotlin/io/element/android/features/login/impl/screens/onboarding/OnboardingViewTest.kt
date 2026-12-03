@@ -42,18 +42,20 @@ class OnboardingViewTest : RobolectricTestParameter() {
     @Test
     fun `A01 first welcome renders the contract title and subtitle`() = runAndroidComposeUiTest {
         setOnboardingView(anOnBoardingState())
-        onNodeWithText(activity!!.resources.getString(R.string.echo_welcome_title)).assertExists()
-        onNodeWithText(activity!!.resources.getString(R.string.echo_welcome_subtitle)).assertExists()
+        val context = activity!!
+        onNodeWithText(context.getString(R.string.echo_welcome_title)).assertExists()
+        onNodeWithText(context.getString(R.string.echo_welcome_subtitle)).assertExists()
     }
 
     @Test
     fun `A02 to A05 first welcome renders ordered actions and support`() = runAndroidComposeUiTest {
         setOnboardingView(anOnBoardingState(canLoginWithQrCode = true, canCreateAccount = true))
-        val signIn = onNodeWithText(activity!!.resources.getString(R.string.echo_sign_in)).getBoundsInRoot()
-        val signUp = onNodeWithText(activity!!.resources.getString(R.string.screen_onboarding_sign_up)).getBoundsInRoot()
-        val qr = onNodeWithText(activity!!.resources.getString(R.string.echo_sign_in_with_qr_code)).getBoundsInRoot()
-        val about = onNodeWithText(activity!!.resources.getString(R.string.echo_information_about_echo)).getBoundsInRoot()
-        val support = onNodeWithText(activity!!.resources.getString(R.string.echo_support_le_fil)).getBoundsInRoot()
+        val context = activity!!
+        val signIn = onNodeWithText(context.getString(R.string.echo_sign_in)).getBoundsInRoot()
+        val signUp = onNodeWithText(context.getString(R.string.screen_onboarding_sign_up)).getBoundsInRoot()
+        val qr = onNodeWithText(context.getString(R.string.echo_sign_in_with_qr_code)).getBoundsInRoot()
+        val about = onNodeWithText(context.getString(R.string.echo_information_about_echo)).getBoundsInRoot()
+        val support = onNodeWithText(context.getString(R.string.echo_support_le_fil)).getBoundsInRoot()
         check(signIn.top < signUp.top)
         check(signUp.top < qr.top)
         check(qr.top < about.top)
@@ -62,23 +64,26 @@ class OnboardingViewTest : RobolectricTestParameter() {
 
     @Test
     fun `A06 support callback is preserved on first welcome`() = runAndroidComposeUiTest {
+        val context = activity!!
         ensureCalledOnce { callback ->
             setOnboardingView(anOnBoardingState(), onOpenSupport = callback)
-            onNodeWithText(activity!!.resources.getString(R.string.echo_support_le_fil)).performClick()
+            onNodeWithText(context.getString(R.string.echo_support_le_fil)).performClick()
         }
     }
 
     @Test
     fun `A07 add account keeps the established QR presentation`() = runAndroidComposeUiTest {
+        val context = activity!!
         setOnboardingView(anOnBoardingState(isAddingAccount = true, canLoginWithQrCode = true))
-        onNodeWithText(activity!!.resources.getString(R.string.screen_onboarding_sign_in_with_qr_code)).assertExists()
-        onNodeWithText(activity!!.resources.getString(R.string.echo_support_le_fil)).assertDoesNotExist()
+        onNodeWithText(context.getString(R.string.screen_onboarding_sign_in_with_qr_code)).assertExists()
+        onNodeWithText(context.getString(R.string.echo_support_le_fil)).assertDoesNotExist()
     }
 
     @Test
     fun `A08 first welcome keeps conditional sign in states`() = runAndroidComposeUiTest {
+        val context = activity!!
         setOnboardingView(anOnBoardingState(canLoginWithQrCode = false, canCreateAccount = false))
-        onNodeWithText(activity!!.resources.getString(R.string.echo_sign_in)).assertExists()
+        onNodeWithText(context.getString(R.string.echo_sign_in)).assertExists()
     }
 
     @Test
