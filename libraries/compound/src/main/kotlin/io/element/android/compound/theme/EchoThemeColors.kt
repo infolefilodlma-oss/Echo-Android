@@ -43,6 +43,7 @@ fun SemanticColors.withEchoConversationBranding(): SemanticColors = if (isLight)
     )
 } else {
     copy(
+        bgActionPrimaryRest = Color(0xFF13016F),
         gradientActionStop1 = Color(0xFF13016F),
         gradientActionStop2 = Color(0xFF13016F),
         gradientActionStop3 = Color(0xFF13016F),

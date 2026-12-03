@@ -46,7 +46,7 @@ internal fun SendButtonIcon(
         else -> 2.dp
     }
     val backgroundColor = if (canSendMessage) {
-        ElementTheme.colors.bgAccentRest
+        ElementTheme.colors.bgActionPrimaryRest
     } else {
         Color.Transparent
     }
@@ -64,7 +64,7 @@ internal fun SendButtonIcon(
             // Note: accessibility is managed in TextComposer.
             contentDescription = null,
             tint = if (canSendMessage) {
-                ElementTheme.colors.iconOnSolidPrimary
+                ElementTheme.colors.textOnSolidPrimary
             } else {
                 ElementTheme.colors.iconQuaternary
             }
