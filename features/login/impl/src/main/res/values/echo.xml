@@ -11,5 +11,6 @@
     <string name="echo_welcome_title">Your Écho messaging</string>
     <string name="echo_support_le_fil">Support Le Fil</string>
     <string name="echo_sign_in_with_qr_code">Sign in with a QR code</string>
+    <string name="echo_sign_in">Sign in</string>
     <string name="echo_welcome_subtitle">Exchange freely with complete privacy</string>
 </resources>

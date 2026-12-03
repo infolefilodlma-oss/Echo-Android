@@ -37,7 +37,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import io.element.android.compound.theme.ElementTheme
@@ -339,57 +338,90 @@ private fun OnBoardingButtons(
     }
 
     ButtonColumnMolecule {
+        val isFirstWelcome = showAboutLink
         val signInButtonStringRes = if (state.canLoginWithQrCode || state.canCreateAccount) {
             R.string.screen_onboarding_sign_in_manually
         } else {
             CommonStrings.action_continue
         }
-        val defaultAccountProvider = state.defaultAccountProvider
-        if (defaultAccountProvider == null) {
-            Button(
-                text = stringResource(id = signInButtonStringRes),
-                onClick = {
-                    onSignIn(state.mustChooseAccountProvider)
-                },
-                size = buttonSize,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag(TestTags.onBoardingSignIn)
-            )
+        if (isFirstWelcome) {
+            val defaultAccountProvider = state.defaultAccountProvider
+            if (defaultAccountProvider == null) {
+                Button(
+                    text = stringResource(id = R.string.echo_sign_in),
+                    onClick = { onSignIn(state.mustChooseAccountProvider) },
+                    size = buttonSize,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag(TestTags.onBoardingSignIn)
+                )
+            } else {
+                Button(
+                    text = stringResource(id = R.string.screen_onboarding_sign_in_to, defaultAccountProvider.friendlyServerName()),
+                    showProgress = isLoading,
+                    onClick = { state.eventSink(OnBoardingEvent.OnSignIn(defaultAccountProvider)) },
+                    size = buttonSize,
+                    enabled = state.submitEnabled || isLoading,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            if (state.canCreateAccount) {
+                OutlinedButton(
+                    text = stringResource(id = R.string.screen_onboarding_sign_up),
+                    onClick = onCreateAccount,
+                    size = buttonSize,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            if (state.canLoginWithQrCode) {
+                androidx.compose.material3.TextButton(
+                    onClick = onSignInWithQrCode,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp),
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.echo_sign_in_with_qr_code),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
         } else {
-            Button(
-                text = stringResource(id = R.string.screen_onboarding_sign_in_to, defaultAccountProvider.friendlyServerName()),
-                showProgress = isLoading,
-                onClick = {
-                    state.eventSink(OnBoardingEvent.OnSignIn(defaultAccountProvider))
-                },
-                size = buttonSize,
-                enabled = state.submitEnabled || isLoading,
-                modifier = Modifier
-                    .fillMaxWidth()
-            )
-        }
-        if (state.canCreateAccount) {
-            OutlinedButton(
-                text = stringResource(id = R.string.screen_onboarding_sign_up),
-                onClick = onCreateAccount,
-                size = buttonSize,
-                modifier = Modifier
-                    .fillMaxWidth()
-            )
-        }
-        if (state.canLoginWithQrCode) {
-            androidx.compose.material3.TextButton(
-                onClick = onSignInWithQrCode,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp),
-            ) {
-                Text(
-                    text = stringResource(id = R.string.echo_sign_in_with_qr_code),
-                    maxLines = 2,
-                    overflow = TextOverflow.Clip,
-                    textAlign = TextAlign.Center,
+            // Keep the established add-account presentation unchanged.
+            if (state.canLoginWithQrCode) {
+                Button(
+                    text = stringResource(id = R.string.screen_onboarding_sign_in_with_qr_code),
+                    leadingIcon = IconSource.Vector(CompoundIcons.QrCode()),
+                    onClick = onSignInWithQrCode,
+                    size = buttonSize,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            val defaultAccountProvider = state.defaultAccountProvider
+            if (defaultAccountProvider == null) {
+                Button(
+                    text = stringResource(id = signInButtonStringRes),
+                    onClick = { onSignIn(state.mustChooseAccountProvider) },
+                    size = buttonSize,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag(TestTags.onBoardingSignIn)
+                )
+            } else {
+                Button(
+                    text = stringResource(id = R.string.screen_onboarding_sign_in_to, defaultAccountProvider.friendlyServerName()),
+                    showProgress = isLoading,
+                    onClick = { state.eventSink(OnBoardingEvent.OnSignIn(defaultAccountProvider)) },
+                    size = buttonSize,
+                    enabled = state.submitEnabled || isLoading,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            if (state.canCreateAccount) {
+                TextButton(
+                    text = stringResource(id = R.string.screen_onboarding_sign_up),
+                    onClick = onCreateAccount,
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
         }

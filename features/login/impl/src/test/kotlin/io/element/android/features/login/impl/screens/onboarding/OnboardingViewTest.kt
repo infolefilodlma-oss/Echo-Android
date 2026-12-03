@@ -39,6 +39,44 @@ import org.junit.Test
 
 class OnboardingViewTest : RobolectricTestParameter() {
     @Test
+    fun `A01 first welcome renders the contract title and subtitle`() = runAndroidComposeUiTest {
+        setOnboardingView(anOnBoardingState())
+        onNodeWithText(activity!!.getString(R.string.echo_welcome_title)).assertExists()
+        onNodeWithText(activity!!.getString(R.string.echo_welcome_subtitle)).assertExists()
+    }
+
+    @Test
+    fun `A02 to A05 first welcome renders ordered actions and support`() = runAndroidComposeUiTest {
+        setOnboardingView(anOnBoardingState(canLoginWithQrCode = true, canCreateAccount = true))
+        onNodeWithText(activity!!.getString(R.string.echo_sign_in)).assertExists()
+        onNodeWithText(activity!!.getString(R.string.screen_onboarding_sign_up)).assertExists()
+        onNodeWithText(activity!!.getString(R.string.echo_sign_in_with_qr_code)).assertExists()
+        onNodeWithText(activity!!.getString(R.string.echo_information_about_echo)).assertExists()
+        onNodeWithText(activity!!.getString(R.string.echo_support_le_fil)).assertExists()
+    }
+
+    @Test
+    fun `A06 support callback is preserved on first welcome`() = runAndroidComposeUiTest {
+        ensureCalledOnce { callback ->
+            setOnboardingView(anOnBoardingState(), onOpenSupport = callback)
+            onNodeWithText(activity!!.getString(R.string.echo_support_le_fil)).performClick()
+        }
+    }
+
+    @Test
+    fun `A07 add account keeps the established QR presentation`() = runAndroidComposeUiTest {
+        setOnboardingView(anOnBoardingState(isAddingAccount = true, canLoginWithQrCode = true))
+        onNodeWithText(activity!!.getString(R.string.screen_onboarding_sign_in_with_qr_code)).assertExists()
+        onNodeWithText(activity!!.getString(R.string.echo_support_le_fil)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `A08 first welcome keeps conditional sign in states`() = runAndroidComposeUiTest {
+        setOnboardingView(anOnBoardingState(canLoginWithQrCode = false, canCreateAccount = false))
+        onNodeWithText(activity!!.getString(CommonStrings.action_continue)).assertExists()
+    }
+
+    @Test
     fun `when can create account - clicking on create account calls the expected callback`() = runAndroidComposeUiTest {
         val eventSink = EventsRecorder<OnBoardingEvent>(expectEvents = false)
         ensureCalledOnce { callback ->

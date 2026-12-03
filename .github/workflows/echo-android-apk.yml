@@ -29,6 +29,36 @@ jobs:
       - name: Verify Écho compliance
         run: ./tools/echo/verify-compliance.sh
 
+      - name: Run targeted Écho acceptance tests
+        run: >-
+          ./gradlew
+          :features:login:impl:testDebugUnitTest
+          :features:preferences:impl:testDebugUnitTest
+          -Pecho.public-build=true
+          --no-configuration-cache
+          --stacktrace
+
+      - name: Run available Compose/Paparazzi rendering checks
+        run: >-
+          ./gradlew
+          :features:login:impl:verifyPaparazziDebug
+          :features:preferences:impl:verifyPaparazziDebug
+          -Pecho.public-build=true
+          --no-configuration-cache
+          --stacktrace
+
+      - name: Upload targeted test and rendering reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: echo-e09-02ter-test-reports-${{ github.sha }}
+          path: |
+            features/login/impl/build/reports/tests/
+            features/preferences/impl/build/reports/tests/
+            features/login/impl/build/paparazzi/
+            features/preferences/impl/build/paparazzi/
+          if-no-files-found: warn
+
       - name: Assemble test APK
         run: ./gradlew -Pecho.public-build=true :app:assembleGplayDebug --no-configuration-cache --stacktrace
 

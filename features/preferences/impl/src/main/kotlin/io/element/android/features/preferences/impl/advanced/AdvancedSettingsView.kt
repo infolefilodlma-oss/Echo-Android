@@ -40,7 +40,6 @@ fun AdvancedSettingsView(
                 style = ListItemStyle.Destructive,
                 onClick = onDeactivateClick,
             )
-            }
         }
     }
 }

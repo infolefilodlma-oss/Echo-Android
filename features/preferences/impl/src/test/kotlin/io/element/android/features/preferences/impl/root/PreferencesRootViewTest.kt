@@ -423,6 +423,22 @@ class PreferencesRootViewTest : RobolectricTest() {
         onNodeWithText(version).performScrollTo().performClick()
         eventsRecorder.assertSingle(PreferencesRootEvent.OnVersionInfoClick)
     }
+    @Test
+    fun preferencesP04AdvancedSettingsNavigation() = runAndroidComposeUiTest {
+        ensureCalledOnce { callback ->
+            setView(
+                aPreferencesRootState(
+                    preferencesAccountState = aPreferencesAccountState(canReportBug = true),
+                ),
+                onOpenAdvancedSettings = { canReportBug, canDeactivateAccount ->
+                    check(canReportBug)
+                    check(!canDeactivateAccount)
+                    callback()
+                },
+            )
+            onNodeWithText(activity!!.getString(R.string.echo_preferences_advanced_settings)).performScrollTo().performClick()
+        }
+    }
 }
 
 private fun AndroidComposeUiTest<ComponentActivity>.setView(
