@@ -9,6 +9,7 @@
 package io.element.android.features.startchat.impl.root
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.provider.ContactsContract
@@ -27,6 +28,8 @@ import dev.zacsweers.metro.AssistedInject
 import im.vector.app.features.analytics.plan.MobileScreen
 import io.element.android.annotations.ContributesNode
 import io.element.android.features.startchat.impl.StartChatNavigator
+import io.element.android.libraries.androidutils.system.toast
+import io.element.android.libraries.deeplink.api.usecase.InviteFriendsUseCase
 import io.element.android.libraries.di.SessionScope
 import io.element.android.libraries.matrix.api.core.toRoomIdOrAlias
 import io.element.android.services.analytics.api.AnalyticsService
@@ -38,6 +41,7 @@ class StartChatNode(
     @Assisted plugins: List<Plugin>,
     private val presenter: StartChatPresenter,
     private val analyticsService: AnalyticsService,
+    private val inviteFriendsUseCase: InviteFriendsUseCase,
 ) : Node(buildContext, plugins = plugins) {
     private companion object {
         const val ECHO_ACCESS_URL = "https://echo.le-fil.net"
@@ -59,17 +63,27 @@ class StartChatNode(
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 result.data?.data?.let { emailUri ->
-                    activity.contentResolver.query(
-                        emailUri,
-                        arrayOf(ContactsContract.CommonDataKinds.Email.ADDRESS),
-                        null,
-                        null,
-                        null,
-                    )?.use { cursor ->
-                        if (cursor.moveToFirst()) {
-                            val email = cursor.getString(0)
-                            openInvitationEmail(activity, email)
+                    try {
+                        activity.contentResolver.query(
+                            emailUri,
+                            arrayOf(ContactsContract.CommonDataKinds.Email.ADDRESS),
+                            null,
+                            null,
+                            null,
+                        )?.use { cursor ->
+                            if (cursor.moveToFirst()) {
+                                val email = cursor.getString(0)
+                                if (email.isNullOrBlank()) {
+                                    activity.toast(R.string.screen_start_chat_error_contact_unreadable)
+                                } else {
+                                    openInvitationEmail(activity, email)
+                                }
+                            } else {
+                                activity.toast(R.string.screen_start_chat_error_contact_unreadable)
+                            }
                         }
+                    } catch (_: SecurityException) {
+                        activity.toast(R.string.screen_start_chat_error_contact_unreadable)
                     }
                 }
             }
@@ -82,14 +96,19 @@ class StartChatNode(
             onOpenDM = {
                 navigator.onRoomCreated(roomIdOrAlias = it.toRoomIdOrAlias(), serverNames = emptyList())
             },
+            onInviteFriendsClick = { inviteFriendsUseCase.execute(activity) },
             onJoinByAddressClick = navigator::onShowJoinRoomByAddress,
             onMyContactsClick = {
-                contactPicker.launch(
-                    Intent(
-                        Intent.ACTION_PICK,
-                        ContactsContract.CommonDataKinds.Email.CONTENT_URI,
+                try {
+                    contactPicker.launch(
+                        Intent(
+                            Intent.ACTION_PICK,
+                            ContactsContract.CommonDataKinds.Email.CONTENT_URI,
+                        )
                     )
-                )
+                } catch (_: ActivityNotFoundException) {
+                    activity.toast(io.element.android.libraries.androidutils.R.string.error_no_compatible_app_found)
+                }
             },
             onInviteByEmailClick = { openInvitationEmail(activity, null) },
             onRoomDirectorySearchClick = navigator::onOpenRoomDirectory
@@ -105,6 +124,10 @@ class StartChatNode(
                 activity.getString(R.string.screen_start_chat_invitation_body, ECHO_ACCESS_URL),
             )
         }
-        activity.startActivity(Intent.createChooser(intent, null))
+        try {
+            activity.startActivity(Intent.createChooser(intent, null))
+        } catch (_: ActivityNotFoundException) {
+            activity.toast(io.element.android.libraries.androidutils.R.string.error_no_compatible_app_found)
+        }
     }
 }

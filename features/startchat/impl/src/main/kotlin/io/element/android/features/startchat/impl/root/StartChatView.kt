@@ -59,6 +59,7 @@ fun StartChatView(
     onCloseClick: () -> Unit,
     onNewRoomClick: () -> Unit,
     onOpenDM: (RoomId) -> Unit,
+    onInviteFriendsClick: () -> Unit,
     onMyContactsClick: () -> Unit,
     onInviteByEmailClick: () -> Unit,
     onJoinByAddressClick: () -> Unit,
@@ -104,6 +105,7 @@ fun StartChatView(
                 CreateRoomActionButtonsList(
                     state = state,
                     onNewRoomClick = onNewRoomClick,
+                    onInviteFriendsClick = onInviteFriendsClick,
                     onMyContactsClick = onMyContactsClick,
                     onInviteByEmailClick = onInviteByEmailClick,
                     onJoinByAddressClick = onJoinByAddressClick,
@@ -166,6 +168,7 @@ private fun CreateRoomRootViewTopBar(
 private fun CreateRoomActionButtonsList(
     state: StartChatState,
     onNewRoomClick: () -> Unit,
+    onInviteFriendsClick: () -> Unit,
     onMyContactsClick: () -> Unit,
     onInviteByEmailClick: () -> Unit,
     onJoinByAddressClick: () -> Unit,
@@ -175,6 +178,13 @@ private fun CreateRoomActionButtonsList(
     LazyColumn(
         contentPadding = lazyColumnContentPadding,
     ) {
+        item {
+            CreateRoomActionButton(
+                iconRes = CompoundDrawables.ic_compound_share_android,
+                text = stringResource(id = CommonStrings.action_invite_friends_to_app, state.applicationName),
+                onClick = onInviteFriendsClick,
+            )
+        }
         item {
             CreateRoomActionButton(
                 iconRes = CompoundDrawables.ic_compound_plus,
@@ -270,6 +280,7 @@ internal fun StartChatViewPreview(@PreviewParameter(StartChatStatePreviewParam::
             onCloseClick = {},
             onNewRoomClick = {},
             onOpenDM = {},
+            onInviteFriendsClick = {},
             onJoinByAddressClick = {},
             onMyContactsClick = {},
             onInviteByEmailClick = {},

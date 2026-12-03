@@ -4,4 +4,5 @@
   <string name="screen_start_chat_action_invite_by_email">Invite by email</string>
   <string name="screen_start_chat_invitation_subject">Join Écho</string>
   <string name="screen_start_chat_invitation_body">Discover Écho and join me there: %1$s</string>
+  <string name="screen_start_chat_error_contact_unreadable">The selected contact has no readable email address.</string>
 </resources>

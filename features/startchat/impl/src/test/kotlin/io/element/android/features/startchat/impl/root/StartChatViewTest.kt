@@ -21,6 +21,7 @@ import io.element.android.features.startchat.impl.userlist.aRecentDirectRoomList
 import io.element.android.features.startchat.impl.userlist.aUserListState
 import io.element.android.libraries.matrix.api.core.RoomId
 import io.element.android.libraries.matrix.ui.model.getBestName
+import io.element.android.libraries.ui.strings.CommonStrings
 import io.element.android.tests.testutils.EnsureNeverCalled
 import io.element.android.tests.testutils.EnsureNeverCalledWithParam
 import io.element.android.tests.testutils.EventsRecorder
@@ -92,6 +93,18 @@ class StartChatViewTest : RobolectricTest() {
 
     @Config(qualifiers = "h1024dp")
     @Test
+    fun `clicking on Invite people preserves the existing callback`() = runAndroidComposeUiTest {
+        ensureCalledOnce {
+            setStartChatView(
+                aCreateRoomRootState(applicationName = "test"),
+                onInviteFriendsClick = it,
+            )
+            onNodeWithText(activity!!.getString(CommonStrings.action_invite_friends_to_app, "test")).performClick()
+        }
+    }
+
+    @Config(qualifiers = "h1024dp")
+    @Test
     fun `clicking on a user suggestion invokes the expected callback`() = runAndroidComposeUiTest {
         val recentDirectRoomList = aRecentDirectRoomList()
         val firstRoom = recentDirectRoomList[0]
@@ -145,6 +158,7 @@ private fun AndroidComposeUiTest<ComponentActivity>.setStartChatView(
     onCloseClick: () -> Unit = EnsureNeverCalled(),
     onNewRoomClick: () -> Unit = EnsureNeverCalled(),
     onOpenDM: (RoomId) -> Unit = EnsureNeverCalledWithParam(),
+    onInviteFriendsClick: () -> Unit = EnsureNeverCalled(),
     onMyContactsClick: () -> Unit = EnsureNeverCalled(),
     onInviteByEmailClick: () -> Unit = EnsureNeverCalled(),
     onJoinRoomByAddressClick: () -> Unit = EnsureNeverCalled(),
@@ -156,6 +170,7 @@ private fun AndroidComposeUiTest<ComponentActivity>.setStartChatView(
             onCloseClick = onCloseClick,
             onNewRoomClick = onNewRoomClick,
             onOpenDM = onOpenDM,
+            onInviteFriendsClick = onInviteFriendsClick,
             onMyContactsClick = onMyContactsClick,
             onInviteByEmailClick = onInviteByEmailClick,
             onJoinByAddressClick = onJoinRoomByAddressClick,
