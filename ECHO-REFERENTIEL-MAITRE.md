@@ -144,6 +144,9 @@ Ces SHA sont des SHA Git Android et ne constituent pas une preuve de recette fon
 
 Cette matrice prépare E06 et n’autorise aucune modification fonctionnelle supplémentaire.
 
+### P0 — Programme directeur UX/UI et architecture — SYNCHRONISÉ / PENDING
+Le programme directeur v1.0 est synchronisé depuis `infolefilodlma-oss/Echo-Android`, branche `pilotage-echo`, commit `83e025269f4c7402d82b1024ec306b9f2365e9c1`, blob `96c2ca6320dbc4b7eb9aa3cc0cb6a1fca2448b18`. Copie VPS : `/home/philippea/lefil-echo-pilotage/ECHO-PLAN-AMELIORATION-UX-UI-ANDROID.md`, SHA-256 `145a6cfe0d3d7b4df59255c4947ee07d581e2bc2d7b8d89df338f04c8dd4d7ca`. La version v0.4 est conservée séparément. La section 17.E est exécutée : P0 documentaire terminé ; E06 reste à prouver sur smartphone ; les rapprochements UXA-12 disponibles sont techniques et agrégés, sans preuve d’identité interservice ni de visibilité complète de l’annuaire Synapse. Aucun changement applicatif, compte, permission, LDAP, SSO ou build n’est autorisé par cette capitalisation.
+
 ### DEV-002 — Feuille de route — VALIDATED
 
 E05.07 design system et conception ergonomique ; E05.08 landing responsive ; E05.09 accueil et connexion Android ; E05.10 harmonisation graphique ; E05.11 améliorations issues des références ; E06 recette fonctionnelle complète ; E07 installation, distribution et mises à jour multiplateformes ; E08 harmonisation finale. Cette feuille de route ne vaut pas autorisation d’exécution simultanée.
@@ -286,6 +289,9 @@ The Android programme is published on `audit-e05-10-01` with the corresponding F
 ### E06 — Functional acceptance matrix — PENDING
 
 The E06 matrix covers the AND-002 journeys: registration, account recovery, private conversations, groups, notifications, attachments, voice messages, audio calls and video calls. Each journey remains PENDING until independently tested and evidenced. This documentation entry authorizes no additional functional change.
+
+### P0 — UX/UI and architecture director programme — SYNCHRONIZED / PENDING
+Programme v1.0 synchronized from `infolefilodlma-oss/Echo-Android`, branch `pilotage-echo`, commit `83e025269f4c7402d82b1024ec306b9f2365e9c1`, blob `96c2ca6320dbc4b7eb9aa3cc0cb6a1fca2448b18`. VPS copy: `/home/philippea/lefil-echo-pilotage/ECHO-PLAN-AMELIORATION-UX-UI-ANDROID.md`, SHA-256 `145a6cfe0d3d7b4df59255c4947ee07d581e2bc2d7b8d89df338f04c8dd4d7ca`. Version v0.4 is preserved separately. Section 17.E is executed: documentary P0 complete; E06 still requires smartphone evidence; available UXA-12 matches are technical and aggregated, with no proven cross-service identity or complete Synapse directory visibility. This capitalization authorizes no application, account, permission, LDAP, SSO or build change.
 
 ### DEV-002 — Roadmap — VALIDATED
 
