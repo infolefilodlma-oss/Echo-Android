@@ -32,6 +32,7 @@ import io.element.android.features.messages.impl.utils.containsOnlyEmojis
 import io.element.android.libraries.androidutils.text.LinkifyHelper
 import io.element.android.libraries.designsystem.preview.ElementPreview
 import io.element.android.libraries.designsystem.preview.PreviewsDayNight
+import io.element.android.libraries.designsystem.preview.WithFontScale
 import io.element.android.libraries.designsystem.utils.LocalUiTestMode
 import io.element.android.libraries.htmlrenderer.api.MentionNodeContent
 import io.element.android.libraries.htmlrenderer.api.ui.HtmlMessageContent
@@ -163,4 +164,28 @@ internal fun TimelineItemTextViewWithLinkifiedUrlAndNestedParenthesisPreview() =
         onLinkClick = {},
         onLinkLongClick = {},
     )
+}
+
+@Preview
+@Composable
+internal fun TimelineItemTextViewWithLongTextPreview() = ElementPreview {
+    TimelineItemTextView(
+        content = aTimelineItemTextContent(
+            body = "This deliberately long conversation message exercises wrapping across several lines without changing the native bubble width, spacing, or typography."
+        ),
+        onLinkClick = {},
+        onLinkLongClick = {},
+    )
+}
+
+@Preview
+@Composable
+internal fun TimelineItemTextViewWithLargeTextPreview() = ElementPreview {
+    WithFontScale(fontScale = 1.5f) {
+        TimelineItemTextView(
+            content = aTimelineItemTextContent(body = "Large text remains readable and wraps inside the native conversation bubble."),
+            onLinkClick = {},
+            onLinkLongClick = {},
+        )
+    }
 }
