@@ -5,6 +5,7 @@ import com.google.common.truth.Truth.assertThat
 import io.element.android.compound.theme.withEchoBranding
 import io.element.android.compound.theme.withEchoConversationBranding
 import io.element.android.compound.tokens.generated.compoundColorsLight
+import io.element.android.compound.tokens.generated.TypographyTokens
 import org.junit.Test
 
 class EchoThemeColorsTest {
@@ -46,5 +47,18 @@ class EchoThemeColorsTest {
         assertThat(result.gradientSubtleStop6).isEqualTo(Color.Transparent)
         assertThat(result.gradientActionStop1).isEqualTo(Color(0xFF13016F))
         assertThat(result.bgActionPrimaryRest).isEqualTo(dark.bgActionPrimaryRest)
+    }
+
+    @Test
+    fun `approved heading typography values remain scoped to headings`() {
+        assertThat(TypographyTokens.fontHeadingXlRegular.fontSize.value).isEqualTo(30f)
+        assertThat(TypographyTokens.fontHeadingXlRegular.lineHeight.value).isEqualTo(36f)
+        assertThat(TypographyTokens.fontHeadingLgRegular.fontSize.value).isEqualTo(25f)
+        assertThat(TypographyTokens.fontHeadingLgRegular.lineHeight.value).isEqualTo(30f)
+        assertThat(TypographyTokens.fontHeadingMdRegular.fontSize.value).isEqualTo(20f)
+        assertThat(TypographyTokens.fontHeadingMdRegular.lineHeight.value).isEqualTo(24f)
+        assertThat(TypographyTokens.fontHeadingSmRegular.fontSize.value).isEqualTo(18f)
+        assertThat(TypographyTokens.fontHeadingSmRegular.lineHeight.value).isEqualTo(22f)
+        assertThat(TypographyTokens.fontBodyMdRegular.fontSize.value).isEqualTo(14f)
     }
 }
