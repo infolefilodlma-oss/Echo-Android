@@ -20,18 +20,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Card
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.SheetValue
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.BiasAlignment
@@ -61,7 +53,6 @@ import io.element.android.libraries.designsystem.theme.components.Button
 import io.element.android.libraries.designsystem.theme.components.Icon
 import io.element.android.libraries.designsystem.theme.components.IconButton
 import io.element.android.libraries.designsystem.theme.components.IconSource
-import io.element.android.libraries.designsystem.theme.components.ModalBottomSheet
 import io.element.android.libraries.designsystem.theme.components.Text
 import io.element.android.libraries.designsystem.theme.components.TextButton
 import io.element.android.libraries.matrix.api.auth.OAuthDetails
@@ -69,8 +60,6 @@ import io.element.android.libraries.permissions.api.localnetwork.LocalNetworkPer
 import io.element.android.libraries.testtags.TestTags
 import io.element.android.libraries.testtags.testTag
 import io.element.android.libraries.ui.strings.CommonStrings
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.rememberCoroutineScope
 
 /**
  * Ref: https://www.figma.com/design/pDlJZGBsri47FNTXMnEdXB/Compound-Android-Templates?node-id=41-6503
@@ -145,24 +134,17 @@ private fun AddFirstAccountScaffold(
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val showInformationState = remember { mutableStateOf(false) }
     OnBoardingPage(
         modifier = modifier,
         renderBackground = true,
         content = {
             Box(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                EchoWelcomeContent(onBoardingLogoResId = state.onBoardingLogoResId)
-                IconButton(
-                    onClick = { showInformationState.value = true },
-                    modifier = Modifier.align(Alignment.TopEnd),
-                ) {
-                    Icon(
-                        imageVector = CompoundIcons.OverflowVertical(),
-                        contentDescription = stringResource(R.string.echo_information),
-                    )
-                }
+                EchoWelcomeContent(
+                    onBoardingLogoResId = state.onBoardingLogoResId,
+                    buttons = buttons,
+                )
                 if (state.showBackButton) {
                     // Add icon button to "navigate back"
                     IconButton(
@@ -179,57 +161,7 @@ private fun AddFirstAccountScaffold(
             }
             loginView()
         },
-        footer = {
-            Column(horizontalAlignment = CenterHorizontally) {
-                buttons()
-            }
-        }
     )
-    if (showInformationState.value) {
-        EchoInformationSheet(onDismiss = { showInformationState.value = false })
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun EchoInformationSheet(onDismiss: () -> Unit) {
-    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Expanded)
-    val scope = rememberCoroutineScope()
-    val uriHandler = LocalUriHandler.current
-    val entries = listOf(
-        R.string.echo_information_le_fil to "https://le-fil.net/",
-        R.string.echo_information_about_echo to "https://echo.le-fil.net/accueil/",
-        R.string.echo_information_privacy to "https://le-fil.net/VieNum/vie-privee.html",
-        R.string.echo_information_legal to "https://le-fil.net/mentions/",
-        R.string.echo_information_matrix to "https://matrix.org/",
-        R.string.echo_information_infomaniak to "https://www.infomaniak.com/",
-    )
-    ModalBottomSheet(
-        sheetState = sheetState,
-        onDismissRequest = onDismiss,
-        scrollable = false,
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-        ) {
-            entries.forEach { (label, url) ->
-                TextButton(
-                    text = stringResource(label),
-                    onClick = {
-                        scope.launch {
-                            sheetState.hide()
-                            onDismiss()
-                            uriHandler.openUri(url)
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-    }
 }
 
 /**
@@ -320,7 +252,10 @@ private fun OnBoardingLogo(
 }
 
 @Composable
-private fun EchoWelcomeContent(onBoardingLogoResId: Int?) {
+private fun EchoWelcomeContent(
+    onBoardingLogoResId: Int?,
+    buttons: @Composable () -> Unit,
+) {
     Card(
         modifier = Modifier
             .widthIn(max = 420.dp)
@@ -353,6 +288,8 @@ private fun EchoWelcomeContent(onBoardingLogoResId: Int?) {
                 textAlign = TextAlign.Center,
                 style = ElementTheme.typography.fontBodyMdRegular,
             )
+            Spacer(modifier = Modifier.height(20.dp))
+            buttons()
         }
     }
 }
