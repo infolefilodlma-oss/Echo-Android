@@ -79,8 +79,8 @@ class MainActivity : NodeActivity() {
         ElementThemeApp(
             appPreferencesStore = appBindings.preferencesStore(),
             featureFlagService = appBindings.featureFlagService(),
-            compoundLight = colors.light.withEchoBranding(),
-            compoundDark = colors.dark.withEchoBranding(),
+            compoundLight = colors.light,
+            compoundDark = colors.dark,
             buildMeta = appBindings.buildMeta()
         ) {
             CompositionLocalProvider(

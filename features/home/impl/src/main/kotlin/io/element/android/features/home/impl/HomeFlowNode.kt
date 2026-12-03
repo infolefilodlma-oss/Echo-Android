@@ -32,6 +32,10 @@ import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedInject
 import im.vector.app.features.analytics.plan.MobileScreen
 import io.element.android.annotations.ContributesNode
+import io.element.android.compound.theme.ElementTheme
+import io.element.android.compound.colors.SemanticColorsLightDark
+import io.element.android.compound.tokens.generated.SemanticColors
+import io.element.android.features.enterprise.api.EnterpriseService
 import io.element.android.features.home.api.HomeEntryPoint
 import io.element.android.features.home.impl.components.RoomListMenuAction
 import io.element.android.features.home.impl.model.RoomListRoomSummary
@@ -78,6 +82,7 @@ class HomeFlowNode(
     @Assisted buildContext: BuildContext,
     @Assisted plugins: List<Plugin>,
     private val matrixClient: MatrixClient,
+    private val enterpriseService: EnterpriseService,
     private val presenter: HomePresenter,
     private val inviteFriendsUseCase: InviteFriendsUseCase,
     private val analyticsService: AnalyticsService,
@@ -166,6 +171,9 @@ class HomeFlowNode(
         return node(buildContext) { modifier ->
             val state by stateFlow.collectAsState()
             val activity = requireNotNull(LocalActivity.current)
+            val colors by remember {
+                enterpriseService.semanticColorsFlow(matrixClient.sessionId)
+            }.collectAsState(SemanticColorsLightDark.default)
 
             val loadingJoinedRoomJob = remember { mutableStateOf<AsyncData<Job>>(AsyncData.Uninitialized) }
             if (loadingJoinedRoomJob.value.isLoading()) {
@@ -217,8 +225,13 @@ class HomeFlowNode(
                 loadingJoinedRoomJob.value = AsyncData.Loading(job)
             }
 
-            HomeView(
-                homeState = state,
+            ElementTheme(
+                applySystemBarsUpdate = false,
+                compoundLight = colors.light.withEchoBranding(),
+                compoundDark = colors.dark.withEchoBranding(),
+            ) {
+                HomeView(
+                    homeState = state,
                 onRoomClick = ::navigateToRoom,
                 onSettingsClick = callback::navigateToSettings,
                 onAddAccountClick = callback::navigateToAddAccount,
@@ -240,14 +253,15 @@ class HomeFlowNode(
                         modifier = Modifier
                     )
                 },
-                leaveRoomView = {
+                    leaveRoomView = {
                     leaveRoomRenderer.Render(
                         state = state.roomListState.leaveRoomState,
                         onSelectNewOwners = ::navigateToSelectNewOwnersWhenLeavingRoom,
                         modifier = Modifier
                     )
-                }
-            )
+                    }
+                )
+            }
         }
     }
 
@@ -289,4 +303,38 @@ class HomeFlowNode(
             NavTarget.Root -> rootNode(buildContext)
         }
     }
+}
+
+private fun SemanticColors.withEchoBranding(): SemanticColors = if (isLight) {
+    copy(
+        bgActionPrimaryRest = androidx.compose.ui.graphics.Color(0xFF13016F),
+        bgCanvasDefault = androidx.compose.ui.graphics.Color(0xFFFBF8FD),
+        bgCanvasDefaultLevel1 = androidx.compose.ui.graphics.Color.White,
+        bgSubtlePrimary = androidx.compose.ui.graphics.Color(0xFFF3EFF8),
+        bgSubtleSecondary = androidx.compose.ui.graphics.Color(0xFFF3EFF8),
+        gradientActionStop1 = androidx.compose.ui.graphics.Color(0xFF13016F),
+        gradientActionStop2 = androidx.compose.ui.graphics.Color(0xFF13016F),
+        gradientActionStop3 = androidx.compose.ui.graphics.Color(0xFF13016F),
+        gradientActionStop4 = androidx.compose.ui.graphics.Color(0xFF13016F),
+        textOnSolidPrimary = androidx.compose.ui.graphics.Color.White,
+        gradientSubtleStop1 = androidx.compose.ui.graphics.Color(0xFFE9E3F3),
+        gradientSubtleStop2 = androidx.compose.ui.graphics.Color(0xFFE9E3F3),
+        gradientSubtleStop3 = androidx.compose.ui.graphics.Color(0xFFFBF8FD),
+        gradientSubtleStop4 = androidx.compose.ui.graphics.Color(0xFFFBF8FD),
+        gradientSubtleStop5 = androidx.compose.ui.graphics.Color(0xFFFBF8FD),
+        gradientSubtleStop6 = androidx.compose.ui.graphics.Color(0xFFFBF8FD),
+    )
+} else {
+    copy(
+        gradientActionStop1 = androidx.compose.ui.graphics.Color(0xFF13016F),
+        gradientActionStop2 = androidx.compose.ui.graphics.Color(0xFF13016F),
+        gradientActionStop3 = androidx.compose.ui.graphics.Color(0xFF13016F),
+        gradientActionStop4 = androidx.compose.ui.graphics.Color(0xFF13016F),
+        gradientSubtleStop1 = androidx.compose.ui.graphics.Color.Transparent,
+        gradientSubtleStop2 = androidx.compose.ui.graphics.Color.Transparent,
+        gradientSubtleStop3 = androidx.compose.ui.graphics.Color.Transparent,
+        gradientSubtleStop4 = androidx.compose.ui.graphics.Color.Transparent,
+        gradientSubtleStop5 = androidx.compose.ui.graphics.Color.Transparent,
+        gradientSubtleStop6 = androidx.compose.ui.graphics.Color.Transparent,
+    )
 }
