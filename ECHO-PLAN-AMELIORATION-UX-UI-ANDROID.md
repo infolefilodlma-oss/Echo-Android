@@ -1,6 +1,6 @@
 # Écho Android — Plan directeur d’amélioration UX/UI
 
-Version 0.8 — 2026-12-03 — PROPOSED / PENDING (conception et dépôt demandés par le responsable du projet ; exécution applicative non autorisée par ce seul document).
+Version 1.0 — 2026-12-03 — programme consolidé ; mandat de pilotage VALIDATED, réalisation PENDING selon les portes et validations du référentiel maître.
 
 ## 1. Autorité et périmètre
 Annexe de travail à ECHO-REFERENTIEL-MAITRE.md (GOV-001/002/003, ARC-002, UI-001, AND-001/002, DEV-001/002, QA-001/002, REL-001, SEC-001). La source de vérité reste le VPS, /home/philippea/lefil-echo-pilotage/. Ce dépôt initial GitHub est une proposition à synchroniser sur le VPS avant adoption ; il ne modifie pas le référentiel maître ni son miroir. En cas de divergence, le maître VPS prévaut.
@@ -191,3 +191,62 @@ Cible de présentation Écho : identité publique « Réseau Le Fil », et non t
 Le remplacement technique du server_name Matrix par reseau.le-fil.net n'est pas autorisé par cette clarification : distinguer domaine d'e-mail, identité affichée et identifiant Matrix immuable. Ne pas renommer les MXID, migrer les comptes, modifier la fédération ou changer les DNS. Toute éventuelle migration technique exige une étude distincte et une décision explicite ; ne pas la lancer pour une correction d'affichage.
 UXA-16 renforcé : réduire par défaut les informations système ordinaires, notamment création du salon et changements de nom/description par les administrateurs, en s'appuyant sur les regroupements natifs ; conserver l'accès aux événements utiles, alertes de chiffrement, sécurité, permissions importantes, modération et erreurs. Ne supprimer aucun événement Matrix ni journal serveur. Ce traitement concerne les conversations Écho, pas les autres applications.
 Statut : périmètre Écho et réutilisation de l'identité existante VALIDATED ; présentation détaillée et correspondance technique Matrix PROPOSED/PENDING ; réalisation PENDING. La présente clarification prévaut sur toute formulation antérieure impliquant une redéfinition des comptes des trois services. Synchroniser v0.8 sur le VPS selon le protocole documentaire ; aucun changement applicatif ni fabrication.
+
+## 17. Programme d'exécution consolidé v1.0 — 2026-12-03
+Origine : le responsable demande de consolider les décisions, déposer le programme sur GitHub et VPS, puis conduire sa réalisation dans les deux fonctions de Product Designer senior et Architecte logiciel senior. Mandat de pilotage VALIDATED. Ce programme remplace les anciens index et consignes de reprise lorsqu'ils divergent ; les spécifications, décisions datées, preuves, références et protections des sections 1 à 16 sont conservées. Les choix détaillés encore PROPOSED ne deviennent pas VALIDATED par le seul dépôt. Le référentiel maître et DEV-002 restent applicables ; aucun changement silencieux du maître. Pas de modification applicative ni de build pour cette capitalisation.
+
+### A. Contrat produit et protections
+- Écho est une messagerie native Android, fork Element X, ouverte à tous, avec identité publique Écho / Réseau Le Fil. L'interface privilégie les actions usuelles, le vocabulaire simple et les informations utiles au bon moment.
+- L'accueil simplifié approuvé, « Votre messagerie Écho », utilise logo officiel et fond existants. Connexion, création de compte, QR secondaire, guide, À propos et Soutenir Le Fil. Aucun changement de logo ni nouvelle présentation éditoriale.
+- Fournisseur technique unique talk.le-fil.net : aucun choix utilisateur. Affichage « Écho » dans le parcours de connexion, sans domaine technique affiché inutilement ; identité publique « Réseau Le Fil » dans le profil selon proposition UXA-14/v0.8. Identifiants Matrix exacts disponibles lorsque nécessaires. Aucun renommage de server_name ou MXID.
+- YunoHost : identités adhérents et adresses techniques communes déjà établies, à réutiliser ; aucune redéfinition. Périmètre d'intégration exclusivement Écho. Préserver Agora et Atrium, les inscriptions externes, comptes, données, clés et sessions. Pas de changement LDAP/SSO/DNS ni de création en masse de comptes. Les correspondances non démontrées ne sont pas déclarées acquises.
+- Priorité aux mécanismes Compound, Compose, Appyx, ressources et flags natifs ; réutiliser études Tchap X et SchildiChat Next. Pas de PWA, TWA, WebView substitutive, surcouche ou nouvelle infrastructure injustifiée. Sécurité, avertissements utiles, licences et accessibilité préservés.
+- Le guide est un document HTML responsive, adapté de Tchap à la réalité Écho, accessible avant et après connexion. L'adresse de publication doit être vérifiée avant intégration du lien. Soutien : https://le-fil.net/soutenir.html.
+- Fabrication uniquement GitHub, distribution exclusivement GitHub Releases. Aucun Gradle, émulateur ou build Android sur VPS. Conserver les protections et signatures existantes. Aucune nouvelle fabrication avant contrôle indépendant d'un ensemble cohérent de corrections.
+
+### B. Ordonnancement opérationnel unique
+| Porte / lot | Références | Résultat et condition de passage |
+|---|---|---|
+| P0 — reprise documentaire | DOC-001/003/005, QA-002 | VPS maître et copie GitHub du plan identiques ; sauvegarde, empreintes et divergence contrôlées ; référence au plan dans le maître si absente, selon procédure bilingue. État de la recette et rapport 02 récupérés s'ils existent. |
+| E06 — référence fonctionnelle | AND-001, E06 | Confirmer APK effectivement installé et poursuivre uniquement les tests non démontrés de la matrice E06 : inscription, récupération, privés, groupes, notifications, pièces jointes, vocaux, audio/vidéo ; vérifier les parcours connexion et conservation de session. Distinguer FAIL/PENDING/PASS. Ne pas refaire la fabrication E06.01bis. |
+| Préparation UX/UI et architecture | UXA-01 à 16 | En parallèle documentaire seulement : spécifications des lots ci-dessous, analyse des points d'intégration existants, mesures visuelles et maquettes, conception du guide ; rapprochement Écho/YunoHost borné à la v0.8. Aucun diagnostic général à répéter. |
+| E07 — distribution | REL-001, DEV-002 | Circuit GitHub Releases éprouvé sur smartphone, signature, installation/mise à jour et conservation de session démontrées. Pas de lien d'artefact interne présenté comme lien de distribution. |
+| E08-A — socle visuel | UXA-02/03/09 | Proposition typographique par rôle, poids, espacement et contraste, sur tokens natifs. Validation visuelle avant changement de valeurs ; contrôles clair/sombre/noir et texte agrandi. Ne pas réduire globalement les tailles. |
+| E08-B — accueil et connexion | UXA-01/13/14/07 | Accueil validé, connexion directe Écho sans choix du fournisseur, logo proposé et textes simplifiés ; préserver parcours QR, inscription, récupération et vérification. Guide activé seulement après publication. Tests sécurité et accès direct aux conversations. |
+| E08-C — profil et paramètres | UXA-11/15/08 | Déconnexion non destructive visible, menu utile, fonctions de sécurité accessibles, identité Réseau Le Fil, options techniques hors interface publique, étude et désactivation de télémétrie facultative si validée. Ne pas confondre déconnexion et suppression. |
+| E08-D — contacts et invitations | UXA-10/12 | Annuaire Matrix natif et contacts locaux/invitations volontaires ; intégration aux identités existantes uniquement selon preuves du rapprochement, arbitrage confidentialité et contrat validé. Préserver inscription externe et périmètre Écho. Peut rester bloqué indépendamment des autres lots ; aucune migration improvisée. |
+| E08-E — conversations | UXA-04/16/08 | Navigation et proportions améliorées, bruit système replié ou masqué par défaut selon validation, événements et alertes nécessaires préservés ; vérifier création des salons et état du chiffrement, sans modifier des salons existants. |
+| E08-F — guide et soutien | UXA-05/06 | Guide final fondé sur écrans et parcours vérifiés, accès avant/après connexion, liens officiels testés et retour à Écho. Le brouillon peut être préparé dès maintenant. |
+| Clôture E08 | Tous IDs | Contrôle indépendant de chaque lot, recette E06 rejouée sur parcours affectés et recette globale de la version consolidée ; preuve sur smartphone, guide publié, distribution vérifiée, registre et rollback complets, validation finale du responsable. |
+
+Les lots E08 sont des sous-lots de la feuille de route existante et non un programme concurrent. L'ordre détaillé est une décision de pilotage proposée ; ne pas engager les réalisations E08 avant les portes prévues par DEV-002, sauf arbitrage explicite tracé. Les anomalies bloquant réellement E06 peuvent être corrigées dans E06 par contrat distinct. Un blocage dans UXA-12 ne suspend pas la préparation des autres lots.
+
+### C. Registre unique de couverture
+| ID | Besoin | État au dépôt v1.0 | Lot |
+|---|---|---|---|
+| UXA-01 | Accueil simplifié | Cible VALIDATED ; code PENDING | B |
+| UXA-02 | Poppins allégée par rôle | Objectif confirmé ; valeurs PROPOSED | A |
+| UXA-03 | Palette cohérente, états fonctionnels | PROPOSED | A |
+| UXA-04 | Navigation, proportions, ombre | PROPOSED | E |
+| UXA-05 | Guide adapté de Tchap | Besoin confirmé ; contenu/publication PENDING | F |
+| UXA-06 | Soutenir Le Fil | Besoin et URL confirmés ; intégration PENDING | F |
+| UXA-07 | Vérification/récupération compréhensible | Objectif confirmé ; textes PROPOSED | B |
+| UXA-08 | Écrans secondaires et informations légales | PROPOSED | C/E |
+| UXA-09 | Accessibilité transversale | Critères documentés ; tests PENDING | Tous |
+| UXA-10 | Contacts personnels, annuaire, invitations | Besoin confirmé ; solution PENDING | D |
+| UXA-11 | Paramètres simples et Se déconnecter | Besoin confirmé ; organisation PROPOSED | C |
+| UXA-12 | Réutilisation des identités YunoHost dans Écho seul | Périmètre VALIDATED ; rapprochement Matrix PENDING | D |
+| UXA-13 | Fournisseur fixe, pas de choix | Cible VALIDATED ; code PENDING | B |
+| UXA-14 | Connexion identifiée Écho, logo et identité réseau | Domaine masqué : VALIDATED ; graphisme détaillé PROPOSED | B/C |
+| UXA-15 | Élimination de la sollicitation statistique et collecte facultative | Proposition à vérifier et valider | C |
+| UXA-16 | Réduction du bruit système des conversations | Objectif confirmé ; filtrage précis PROPOSED | E |
+
+Pour chaque ligne, le journal permanent DOIT enregistrer : état, décision, référence de source, branche/commit, périmètre, test ATDD, preuve et rollback. Aucun statut de réalisation VERIFIED n'est attribué par cette consolidation. Les rapports Codex ne remplacent pas le contrôle indépendant.
+
+### D. Discipline de conduite
+ChatGPT exerce la direction Product Designer senior (parcours, ergonomie, contenus, accessibilité) et Architecte logiciel senior (intégration, identité, confidentialité, cohérence technique). Il fournit les solutions documentées, maquettes et contrats, contrôle les résultats et arrête les dérives. Codex exécute uniquement le lot autorisé. Le responsable conserve les validations définitives. Les compétences QA, développement et DevOps prévues par le maître restent nécessaires ; ces deux fonctions de direction ne suppriment pas les contrôles.
+Pour chaque prompt : objectif unique, acquis, état actuel/cible/différentiel, référence existante, fichiers/points d'injection démontrés, interdictions, sauvegarde/rollback, critères SDD/ATDD, auto-attaque, preuves et arrêt dès satisfaction. Ne pas redemander les informations déjà fournies ni relancer une étude validée. Ne pas fabriquer pour découvrir des erreurs déterministes.
+
+### E. Prochaine action contractuelle — P0
+Synchroniser ce fichier exact sur /home/philippea/lefil-echo-pilotage/ hors Web. Le VPS reste maître. Si copie antérieure locale identique à une version connue, sauvegarder hors Web puis actualiser ; si divergence inexpliquée, préserver et signaler sans écrasement. Vérifier SHA-256 des deux copies et les droits. Si nécessaire rattacher le plan au référentiel maître en conservant toutes ses décisions et en appliquant DOC-003/005 : changement minimal, français/anglais, historique, VPS puis miroir exact. Ne pas modifier le maître si la référence est déjà suffisante. Lire les résultats acquis E06 et UXA-12/prompt 02 s'ils existent ; indiquer la première preuve manquante, sans relancer prompt 01 ni refaire les identités YunoHost. Aucun changement de code, compte, configuration ni build dans P0.
+Historique v1.0 : consolidation des 16 exigences et de leurs dépendances, mandat de conduite confirmé. Publication GitHub et synchronisation VPS à tracer séparément. 
