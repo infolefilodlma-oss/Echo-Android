@@ -30,7 +30,7 @@ jobs:
         run: ./tools/echo/verify-compliance.sh
 
       - name: Assemble test APK
-        run: ./gradlew :app:assembleGplayDebug --no-configuration-cache --stacktrace
+        run: ./gradlew -Pecho.public-build=true :app:assembleGplayDebug --no-configuration-cache --stacktrace
 
       - name: Upload test APK
         uses: actions/upload-artifact@v4

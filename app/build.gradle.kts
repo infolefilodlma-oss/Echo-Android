@@ -44,6 +44,11 @@ android {
 
     defaultConfig {
         applicationId = BuildTimeConfig.APPLICATION_ID
+        buildConfigField(
+            "boolean",
+            "ECHO_PUBLIC_BUILD",
+            (providers.gradleProperty("echo.public-build").orNull == "true").toString(),
+        )
         targetSdk = Versions.TARGET_SDK
         versionCode = Versions.VERSION_CODE
         versionName = Versions.VERSION_NAME

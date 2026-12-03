@@ -185,6 +185,22 @@ class PreferencesRootPresenterTest {
     }
 
     @Test
+    fun `present - developer settings remain hidden in the distributed debug build`() = runTest {
+        createPreferencesRootPresenter(
+            showDeveloperSettingsProvider = ShowDeveloperSettingsProvider(
+                aBuildMeta(buildType = BuildType.DEBUG, isPublicBuild = true),
+            )
+        ).test {
+            val loadedState = awaitFirstItem()
+            assertThat(loadedState.showDeveloperSettings).isFalse()
+            repeat(times = ShowDeveloperSettingsProvider.DEVELOPER_SETTINGS_COUNTER) {
+                loadedState.eventSink(PreferencesRootEvent.OnVersionInfoClick)
+            }
+            expectNoEvents()
+        }
+    }
+
+    @Test
     fun `present - labs can be shown if any feature flag is in labs and not finished`() = runTest {
         createPreferencesRootPresenter(
             featureFlagService = FakeFeatureFlagService(

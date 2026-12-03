@@ -25,7 +25,7 @@ class ShowDeveloperSettingsProvider(
     }
 
     private val multipleTapToUnlock = MultipleTapToUnlock(DEVELOPER_SETTINGS_COUNTER)
-    private val isDeveloperBuild = buildMeta.buildType != BuildType.RELEASE
+    private val isDeveloperBuild = buildMeta.buildType != BuildType.RELEASE && !buildMeta.isPublicBuild
 
     fun isDeveloperBuild(): Boolean = isDeveloperBuild
 
