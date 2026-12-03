@@ -1,6 +1,6 @@
 # ÉCHO — RÉFÉRENTIEL MAÎTRE PERMANENT
 
-> Version 1.0.1 — 2026-12-03 — statut documentaire : VALIDATED / PROTECTED
+> Version 1.0.2 — 2026-12-03 — statut documentaire : VALIDATED / PROTECTED
 >
 > **Autorité linguistique :** la version française fait foi en cas de divergence avec la version anglaise.
 >
@@ -157,6 +157,10 @@ AC-001 contenu précédent préservé ; AC-002 français et anglais complets ; A
 
 Les dimensions et composants définitifs, la validation éditoriale des sources sur l’origine du nom, la recette fonctionnelle complète de la messagerie et les validations multiplateformes restent à arbitrer ou démontrer dans leurs chantiers respectifs.
 
+### DOC-008 — Contenus éditoriaux source — VALIDATED / PROTECTED
+
+Le fichier permanent `/home/philippea/lefil-echo-pilotage/ECHO-CONTENUS-EDITORIAUX.md` MUST conserver intégralement le contenu source fourni par le responsable du projet concernant l’origine du nom Écho et la charte de la messagerie ouverte à tous. La landing page de recette MUST reprendre ce contenu sans invention ni reformulation arbitraire. Le fichier MUST rester hors des arborescences Web publiques et être synchronisé avec le miroir documentaire GitHub.
+
 ## English part — normative requirements
 
 This English part is a complete semantic mirror of the French part. In case of discrepancy, the French part prevails. MUST, MUST NOT, SHOULD and MAY have the RFC 2119/RFC 8174 meaning.
@@ -280,9 +284,14 @@ AC-001 previous content preserved; AC-002 complete French and English; AC-003 ma
 
 Final dimensions and components, editorial validation of name-origin sources, complete messaging acceptance and multiplatform validations remain to be decided or demonstrated in their respective work packages.
 
+### DOC-008 — Source editorial content — VALIDATED / PROTECTED
+
+The permanent file `/home/philippea/lefil-echo-pilotage/ECHO-CONTENUS-EDITORIAUX.md` MUST preserve in full the source content supplied by the project owner concerning the origin of the name Écho and the charter of the open-to-all messenger. The recipe landing page MUST reproduce this content without invention or arbitrary rewriting. The file MUST remain outside publicly served Web trees and MUST be synchronized with the GitHub documentation mirror.
+
 ## Initial change log
 
 | Version | Date | Scope | Origin | Status |
 |---|---|---|---|---|
 | 1.0.0 | 2026-12-03 | Initial bilingual master; GOV, ARC, UX, UI, WEB, AND, DEV, QA, REL, SEC, DOC requirements | Project-owner creation request | VALIDATED / PROTECTED |
 | 1.0.1 | 2026-12-03 | Added QA-002 in French and English | Project-owner anti-waste protocol request | VALIDATED / PROTECTED |
+| 1.0.2 | 2026-12-03 | Added DOC-008 and supplied source editorial content reference in French and English | Project-owner E05.08 content-integration request | VALIDATED / PROTECTED |
