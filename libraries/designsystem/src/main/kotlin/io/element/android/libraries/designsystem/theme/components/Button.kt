@@ -325,7 +325,11 @@ internal enum class ButtonStyle {
         )
         Outlined -> ButtonDefaults.outlinedButtonColors(
             containerColor = Color.Transparent,
-            contentColor = getPrimaryColor(destructive),
+            contentColor = if (destructive) {
+                ElementTheme.colors.textCriticalPrimary
+            } else {
+                if (LocalContentColor.current.isSpecified) LocalContentColor.current else ElementTheme.colors.textSecondary
+            },
             disabledContainerColor = Color.Transparent,
             disabledContentColor = getDisabledContentColor(destructive),
         )
