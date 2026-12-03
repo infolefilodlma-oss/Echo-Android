@@ -16,7 +16,24 @@ internal fun SemanticColors.withEchoBranding(): SemanticColors = if (isLight) {
         bgAccentRest = Color(0xFF4A0050),
         textActionAccent = Color(0xFF4A0050),
         textOnSolidPrimary = Color(0xFFFFFFFF),
+        gradientActionStop1 = Color(0xFF4A0050),
+        gradientActionStop2 = Color(0xFF4A0050),
+        gradientActionStop3 = Color(0xFF4A0050),
+        gradientActionStop4 = Color(0xFF4A0050),
+        gradientSubtleStop1 = Color(0xFF4A0050).copy(alpha = 0.08f),
+        gradientSubtleStop2 = Color(0xFF4A0050).copy(alpha = 0.06f),
+        gradientSubtleStop3 = Color(0xFF4A0050).copy(alpha = 0.04f),
+        gradientSubtleStop4 = Color(0xFF4A0050).copy(alpha = 0.02f),
+        gradientSubtleStop5 = Color(0xFF4A0050).copy(alpha = 0.01f),
+        gradientSubtleStop6 = Color.Transparent,
     )
 } else {
-    this
+    copy(
+        gradientSubtleStop1 = Color.Transparent,
+        gradientSubtleStop2 = Color.Transparent,
+        gradientSubtleStop3 = Color.Transparent,
+        gradientSubtleStop4 = Color.Transparent,
+        gradientSubtleStop5 = Color.Transparent,
+        gradientSubtleStop6 = Color.Transparent,
+    )
 }

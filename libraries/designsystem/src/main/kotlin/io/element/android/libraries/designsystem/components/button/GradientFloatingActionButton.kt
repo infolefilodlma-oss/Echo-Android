@@ -53,7 +53,7 @@ fun GradientFloatingActionButton(
     content: @Composable () -> Unit,
 ) {
     val colors = gradientActionColors()
-    val linearShaderBrush = remember {
+    val linearShaderBrush = remember(colors) {
         object : ShaderBrush() {
             override fun createShader(size: Size): Shader {
                 return LinearGradientShader(
@@ -64,7 +64,7 @@ fun GradientFloatingActionButton(
             }
         }
     }
-    val radialShaderBrush = remember {
+    val radialShaderBrush = remember(colors) {
         object : ShaderBrush() {
             override fun createShader(size: Size): Shader {
                 return RadialGradientShader(
