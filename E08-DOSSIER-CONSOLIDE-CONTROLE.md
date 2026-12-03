@@ -8,10 +8,10 @@
 
 ### E08-A — Socle visuel
 
-- Cibles provisoires : XL `30/36`, LG `25/30`, MD `20/24`, SM `18/22 sp`.
+- Décisions de conception arrêtées : XL `30/36`, LG `25/30`, MD `20/24`, SM `18/22 sp`.
 - SemiBold pour les titres concernés, Medium localement pour les intitulés secondaires.
 - Poppins, corps, messages, noms, aperçus et horaires conservés.
-- Palette, composants et espacements Compound conservés ; validation clair/sombre/noir et texte à 200 % requise.
+- Palette, composants et espacements Compound conservés ; intégration et recette clair/sombre/noir, texte à 200 % et absence de troncature restent à effectuer.
 
 ### E08-B — Accueil et connexion
 
