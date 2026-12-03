@@ -34,7 +34,7 @@
   <string name="screen_login_error_unsupported_authentication">"Le fournisseur de compte sélectionné ne prend pas en charge la connexion avec mot de passe ni OAuth. Contactez votre administrateur ou choisissez un autre fournisseur de compte."</string>
   <string name="screen_login_form_header">"Saisissez vos identifiants"</string>
   <string name="screen_login_subtitle">"Matrix est un réseau ouvert pour une communication sécurisée et décentralisée."</string>
-  <string name="screen_login_title_with_homeserver">"Connectez-vous à %1$s"</string>
+  <string name="screen_login_title_with_homeserver">"Connexion à Écho"</string>
   <string name="screen_missing_key_backup_open_element_classic">"Ouvrir Element Classic"</string>
   <string name="screen_missing_key_backup_step_1">"Ouvrez Element Classic sur votre appareil"</string>
   <string name="screen_missing_key_backup_step_2_android">"Aller à Paramètres &gt; Sécurité et vie privée"</string>
@@ -47,12 +47,12 @@
   <string name="screen_onboarding_app_version">"Version %1$s"</string>
   <string name="screen_onboarding_checking_account">"Vérification du compte"</string>
   <string name="screen_onboarding_sign_in_manually">"Se connecter manuellement"</string>
-  <string name="screen_onboarding_sign_in_to">"Connectez-vous à %1$s"</string>
+  <string name="screen_onboarding_sign_in_to">"Se connecter"</string>
   <string name="screen_onboarding_sign_in_with_qr_code">"Se connecter avec un code QR"</string>
   <string name="screen_onboarding_sign_up">"Créer un compte"</string>
   <string name="screen_onboarding_welcome_back">"Bienvenue"</string>
   <string name="screen_onboarding_welcome_message">"Contrôlez vos conversations."</string>
-  <string name="screen_onboarding_welcome_title">"Échangez librement en toute confidentialité"</string>
+  <string name="screen_onboarding_welcome_title">"Votre messagerie Écho"</string>
   <string name="echo_information">"Informations"</string>
   <string name="echo_information_le_fil">"Le Fil"</string>
   <string name="echo_information_about">"À propos"</string>
