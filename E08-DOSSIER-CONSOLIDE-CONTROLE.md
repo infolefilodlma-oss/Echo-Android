@@ -30,14 +30,14 @@
 
 ### E08-D — Contacts, annuaire et invitations
 
-Depuis « Nouvelle discussion » : rechercher dans l’annuaire Matrix, ouvrir facultativement les contacts Android, ou inviter par e-mail sélectionné/saisi directement. Aucun carnet parallèle, transfert massif ou recréation d’identité. Les identités YunoHost ne sont réutilisées qu’avec correspondance Matrix démontrée.
+Depuis « Nouvelle discussion » : rechercher des utilisateurs via `POST /_matrix/client/v3/user_directory/search` par `MatrixClient.searchUsers`/`UserRepository`, ouvrir facultativement les contacts Android, ou inviter par e-mail sélectionné/saisi directement. `RoomDirectory`/`publicRooms` ne sert pas à rechercher des personnes. Distinguer invitation à rejoindre Écho par e-mail et invitation Matrix dans une conversation par MXID ; compatibilité Tchap/Synapse à vérifier sans nouveau service.
 
 ### E08-E — Conversations et navigation
 
 - Barre flottante : réduction visuelle de 10 %, élévation divisée par deux si définie, sans changer destinations, position, couleurs ou états ; cibles tactiles >=48 dp.
 - Événements création/nom/description/avatar : regroupement replié par défaut, consultable.
 - Arrivées/départs, permissions, messages, dates, appels, pièces jointes et sécurité conservés ; non-chiffré toujours visible.
-- Blocage restant : le groupement natif actuel agrège largement les événements d’état et doit classifier précisément les quatre catégories avant intégration.
+- Regroupement : conserver le mécanisme natif ; aucune nouvelle classification ou adaptation sans réalisation compatible démontrée.
 
 ### E08-E.02 — Bulles, décision finale
 
@@ -47,7 +47,7 @@ Acquis `VALIDATED`, sans changement : sortants à droite, entrants à gauche, DM
 
 - « Guide Écho » : `https://le-fil.net/guide-echo.html`.
 - « Soutenir Le Fil » : `https://le-fil.net/soutenir.html`.
-- Accès prévu depuis accueil et paramètres, ouverture Custom Tab/navigateur natif.
+- Accès prévu depuis l’accueil avant connexion, l’accueil authentifié et les paramètres, ouverture Custom Tab/navigateur natif.
 - Le guide sera publié ultérieurement sur LWS ; aucun lien guide ne doit être activé avant HTTP 200.
 
 ## 2. Différentiel technique et points d’intégration

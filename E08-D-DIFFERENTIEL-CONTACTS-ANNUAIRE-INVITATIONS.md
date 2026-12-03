@@ -7,7 +7,7 @@
 
 Depuis « Nouvelle discussion », exposer trois entrées distinctes :
 
-1. **Rechercher un correspondant dans l’annuaire Écho** — annuaire natif Matrix pour les utilisateurs inscrits.
+1. **Rechercher un correspondant dans l’annuaire Écho** — utilisateurs Matrix via `POST /_matrix/client/v3/user_directory/search`.
 2. **Mes contacts** — ouverture facultative du sélecteur natif Android, uniquement après action explicite.
 3. **Inviter à rejoindre Écho** — sélection d’adresses électroniques ou saisie directe, sans accès obligatoire au carnet d’adresses.
 
@@ -20,9 +20,12 @@ features/home/impl/.../HomeView.kt / HomeFlowNode.kt
 + entrée « Nouvelle discussion » présentant trois choix
 + conserver la navigation et le thème natifs de l’accueil
 
-features/roomdirectory/impl/.../RoomDirectoryView.kt
-+ réutiliser la recherche de l’annuaire Matrix existant
-+ conserver RoomDirectoryPresenter, RoomDirectoryService, pagination et états d’erreur
+libraries/matrix/api/.../MatrixClient.kt
+features/invitepeople/impl/.../DefaultInvitePeoplePresenter.kt
+features/startchat/impl/.../StartChatPresenter.kt
++ réutiliser `MatrixClient.searchUsers(...)` via `UserRepository` / `MatrixUserRepository`
++ cette voie correspond à `/_matrix/client/v3/user_directory/search`
++ ne pas utiliser `RoomDirectory`/`publicRooms` pour rechercher des personnes
 
 features/createroom/impl/.../addpeople/AddPeopleView.kt
 + réutiliser InvitePeopleRenderer / InvitePeoplePresenter pour les MXID sélectionnés
@@ -47,15 +50,15 @@ Le point « contacts Android » reste conditionnel : il doit employer le contrat
 | Création de discussion | `features/createroom/impl/src/main/kotlin/io/element/android/features/createroom/impl/CreateRoomFlowNode.kt` |
 | Ajout de personnes | `features/createroom/impl/src/main/kotlin/io/element/android/features/createroom/impl/addpeople/AddPeopleNode.kt`, `AddPeopleView.kt` |
 | Invitation Matrix | `features/invitepeople/api/` et `features/invitepeople/impl/` |
-| Annuaire natif | `features/roomdirectory/api/`, `features/roomdirectory/impl/root/RoomDirectoryPresenter.kt`, `RoomDirectoryView.kt` |
+| Annuaire utilisateurs | `libraries/matrix/api/.../MatrixClient.kt` (`searchUsers`), `libraries/matrix/impl/.../RustMatrixClient.kt`, `libraries/usersearch/impl/.../MatrixUserRepository.kt`, `features/invitepeople/impl/.../DefaultInvitePeoplePresenter.kt`, `features/startchat/impl/.../StartChatPresenter.kt` |
 | Création du salon | `features/createroom/impl/src/main/kotlin/io/element/android/features/createroom/impl/configureroom/ConfigureRoomPresenter.kt` |
 | Invitations déjà reçues | `features/home/impl/.../RoomListPresenter.kt`, `RoomSummaryRow.kt` |
 
-Les contributions Tchap X #118 et #150 restent des références d’adaptation ; leur comportement ne doit pas être copié sans vérifier l’API et la configuration Synapse d’Écho.
+Les contributions Tchap X #118 et #150 restent des références d’adaptation. Il faut distinguer l’invitation à rejoindre Écho par e-mail, qui ne crée pas nécessairement une conversation Matrix, de l’invitation Matrix dans une conversation, qui cible des MXID via `InvitePeoplePresenter` et la création de salon. La compatibilité Tchap/Synapse reste à vérifier sur ces mécanismes existants, sans service supplémentaire.
 
 ## Compatibilités à isoler
 
-- **Annuaire Matrix :** vérifier recherche d’utilisateurs inscrits, portée, pagination, erreurs et confidentialité avec Synapse actuel.
+- **Annuaire Matrix :** vérifier `POST /_matrix/client/v3/user_directory/search`, portée, pagination, erreurs et confidentialité avec Synapse actuel.
 - **Carnet Android :** vérifier disponibilité du Contact Picker/ACTION_PICK et le format des e-mails sur les versions supportées.
 - **Invitation externe :** vérifier que l’invitation par e-mail ne présuppose pas un compte Matrix et conserve l’inscription autonome.
 - **Identités YunoHost :** marquer `NON DÉMONTRÉE` toute correspondance sans MXID prouvé ; ne pas bloquer l’annuaire Matrix ni l’invitation externe.

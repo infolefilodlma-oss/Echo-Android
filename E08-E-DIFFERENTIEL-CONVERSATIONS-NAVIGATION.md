@@ -49,7 +49,7 @@ Les messages, dates, appels, pièces jointes, arrivées/départs, permissions et
 
 Le fork possède déjà un regroupement natif dans `features/messages/impl/.../timeline/groups/Groupability.kt`, mais `canBeGrouped()` regroupe actuellement de manière large les `TimelineItemProfileChangeContent`, `TimelineItemRoomMembershipContent` et `TimelineItemStateEventContent`. Ce mécanisme ne distingue pas encore précisément les quatre catégories demandées.
 
-Conclusion : le besoin E08-E n’est pas intégrable par simple changement de libellé ou de visibilité. Il faut d’abord confirmer dans le modèle de contenu le type exact des changements de nom, description et avatar, puis introduire une classification locale explicite et testée. Les arrivées/départs et permissions ne doivent pas être absorbés par ce regroupement. Aucun contournement n’est proposé.
+Décision : conserver intégralement le regroupement natif. Aucune nouvelle classification locale, aucun filtrage supplémentaire et aucune adaptation ne sont proposés tant qu’une réalisation compatible n’est pas démontrée. Les arrivées/départs et permissions restent soumis au comportement natif actuel.
 
 ## Points d’intégration natifs
 
@@ -81,4 +81,4 @@ Les références Element X #2216 et #7854 doivent être comparées au fork avant
 
 Sauvegarder uniquement les composants de toolbar, de groupement et leurs tests avant intégration ; enregistrer le SHA de base. Le rollback restaure ces fichiers et rétablit les élévations/paddings d’origine. Aucun rollback ne touche aux événements Matrix, salons, messages, serveur ou clés.
 
-**Conclusion :** navigation préparée ; regroupement des quatre catégories identifié comme dépendant d’une classification locale à démontrer. Intégration interdite avant les portes E06/E07 et la levée de cette incompatibilité.
+**Conclusion :** navigation préparée ; regroupement natif conservé sans nouvelle classification. Toute évolution ciblée reste `PENDING` jusqu’à démonstration d’une compatibilité native. Intégration interdite avant E06/E07.

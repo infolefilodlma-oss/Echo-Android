@@ -1,6 +1,6 @@
 # Écho — E08-A.02 — Comparatifs visuels typographiques
 
-**Statut :** validation hors application — cibles provisoires, sans modification Android  
+**Statut :** décisions de conception arrêtées — intégration et recette à effectuer, sans modification Android
 **Périmètre :** accueil, connexion, liste des conversations, conversation ouverte, paramètres  
 **Date :** 2026-12-03
 

@@ -10,7 +10,7 @@
 | Guide | `Guide Écho` | `https://le-fil.net/guide-echo.html` | intégration après publication LWS |
 | Soutien | `Soutenir Le Fil` | `https://le-fil.net/soutenir.html` | lien intégrable après contrôle d’accessibilité |
 
-Le guide sera créé et publié ultérieurement sur LWS. Ce lot ne crée ni ne modifie de page HTML.
+Le guide sera créé et publié ultérieurement sur LWS. Ce lot ne crée ni ne modifie de page HTML. Les points d’intégration sont distincts : l’accueil avant connexion relève du parcours signed-out/onboarding ; l’accueil authentifié relève de `features/home/impl` et les paramètres de `PreferencesRootView`.
 
 ## Différentiel technique prêt à intégrer — non appliqué
 
@@ -37,7 +37,9 @@ Aucune URL alternative, page locale, WebView ou contenu de guide n’est introdu
 | Ouverture Custom Tab | `libraries/androidutils/src/main/kotlin/io/element/android/libraries/androidutils/browser/ChromeCustomTab.kt` — `openUrlInChromeCustomTab` |
 | Repli externe | `libraries/androidutils/src/main/kotlin/io/element/android/libraries/androidutils/system/SystemUtils.kt` — `openUrlInExternalApp` |
 | Paramètres / À propos | `features/preferences/impl/src/main/kotlin/io/element/android/features/preferences/impl/root/PreferencesRootNode.kt`, `about/AboutNode.kt` |
-| Entrée accueil | `features/home/impl/src/main/kotlin/io/element/android/features/home/impl/HomeView.kt` / `HomeFlowNode.kt`, à raccorder sans modifier navigation ni session |
+| Accueil avant connexion | parcours signed-out/onboarding, point d’entrée à localiser dans le flux d’authentification ; sans modification de session |
+| Accueil authentifié | `features/home/impl/src/main/kotlin/io/element/android/features/home/impl/HomeView.kt` / `HomeFlowNode.kt` |
+| Paramètres authentifiés | `features/preferences/impl/src/main/kotlin/io/element/android/features/preferences/impl/root/PreferencesRootView.kt` / `PreferencesRootNode.kt` |
 | Ressources | module de ressources du point d’entrée retenu ; aucune chaîne HTML créée dans ce lot |
 
 ## ATDD et auto-attaque
