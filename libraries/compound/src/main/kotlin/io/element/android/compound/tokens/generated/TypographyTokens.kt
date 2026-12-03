@@ -99,36 +99,36 @@ object TypographyTokens {
     )
     val fontHeadingLgBold = TextStyle(
         fontFamily = echoPoppinsFontFamily,
-        fontWeight = FontWeight.W700,
-        lineHeight = 34.sp,
-        fontSize = 28.sp,
+        fontWeight = FontWeight.W600,
+        lineHeight = 30.sp,
+        fontSize = 25.sp,
         letterSpacing = 0.em,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
     val fontHeadingLgRegular = TextStyle(
         fontFamily = echoPoppinsFontFamily,
-        fontWeight = FontWeight.W400,
-        lineHeight = 34.sp,
-        fontSize = 28.sp,
+        fontWeight = FontWeight.W600,
+        lineHeight = 30.sp,
+        fontSize = 25.sp,
         letterSpacing = 0.em,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
     val fontHeadingMdBold = TextStyle(
         fontFamily = echoPoppinsFontFamily,
-        fontWeight = FontWeight.W700,
-        lineHeight = 27.sp,
-        fontSize = 22.sp,
+        fontWeight = FontWeight.W600,
+        lineHeight = 24.sp,
+        fontSize = 20.sp,
         letterSpacing = 0.em,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
     val fontHeadingMdRegular = TextStyle(
         fontFamily = echoPoppinsFontFamily,
-        fontWeight = FontWeight.W400,
-        lineHeight = 27.sp,
-        fontSize = 22.sp,
+        fontWeight = FontWeight.W600,
+        lineHeight = 24.sp,
+        fontSize = 20.sp,
         letterSpacing = 0.em,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
@@ -136,35 +136,35 @@ object TypographyTokens {
     val fontHeadingSmMedium = TextStyle(
         fontFamily = echoPoppinsFontFamily,
         fontWeight = FontWeight.W500,
-        lineHeight = 25.sp,
-        fontSize = 20.sp,
+        lineHeight = 22.sp,
+        fontSize = 18.sp,
         letterSpacing = 0.em,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
     val fontHeadingSmRegular = TextStyle(
         fontFamily = echoPoppinsFontFamily,
-        fontWeight = FontWeight.W400,
-        lineHeight = 25.sp,
-        fontSize = 20.sp,
+        fontWeight = FontWeight.W600,
+        lineHeight = 22.sp,
+        fontSize = 18.sp,
         letterSpacing = 0.em,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
     val fontHeadingXlBold = TextStyle(
         fontFamily = echoPoppinsFontFamily,
-        fontWeight = FontWeight.W700,
-        lineHeight = 41.sp,
-        fontSize = 34.sp,
+        fontWeight = FontWeight.W600,
+        lineHeight = 36.sp,
+        fontSize = 30.sp,
         letterSpacing = 0.em,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
     val fontHeadingXlRegular = TextStyle(
         fontFamily = echoPoppinsFontFamily,
-        fontWeight = FontWeight.W400,
-        lineHeight = 41.sp,
-        fontSize = 34.sp,
+        fontWeight = FontWeight.W600,
+        lineHeight = 36.sp,
+        fontSize = 30.sp,
         letterSpacing = 0.em,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
