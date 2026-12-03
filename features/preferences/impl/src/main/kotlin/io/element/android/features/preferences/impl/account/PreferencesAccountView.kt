@@ -65,7 +65,7 @@ private fun ManageAccountSection(
     onLinkNewDeviceClick: () -> Unit,
 ) {
     PreferenceCategory(
-        title = stringResource(CommonStrings.common_account_settings),
+        title = stringResource(R.string.echo_preferences_my_account),
         showTopDivider = false,
     ) {
         state.accountManagementUrl?.let { url ->
@@ -93,13 +93,13 @@ private fun ColumnScope.OtherSettingsSection(
     onSecureBackupClick: () -> Unit,
 ) {
     ListItem(
-        content = { Text(stringResource(id = R.string.screen_notification_settings_title)) },
+        content = { Text(stringResource(id = R.string.echo_preferences_notifications)) },
         leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Notifications())),
         onClick = onOpenNotificationSettings,
     )
     if (state.showSecureBackup) {
         ListItem(
-            content = { Text(stringResource(id = CommonStrings.common_encryption)) },
+            content = { Text(stringResource(id = R.string.echo_preferences_encryption_backup)) },
             leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Key())),
             trailingContent = ListItemContent.Badge.takeIf { state.showSecureBackupBadge },
             onClick = onSecureBackupClick,
@@ -115,7 +115,7 @@ private fun ColumnScope.GeneralSection(
 ) {
     HorizontalDivider()
     ListItem(
-        content = { Text(stringResource(id = CommonStrings.common_moderation_and_safety)) },
+        content = { Text(stringResource(id = R.string.echo_preferences_moderation_safety)) },
         leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Admin())),
         onClick = onModerationAndSafetyClick,
     )

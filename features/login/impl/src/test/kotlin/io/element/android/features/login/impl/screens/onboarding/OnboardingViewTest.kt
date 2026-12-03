@@ -83,7 +83,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
                 ),
                 onSignInWithQrCode = callback,
             )
-            clickOn(R.string.screen_onboarding_sign_in_with_qr_code)
+            clickOn(R.string.echo_sign_in_with_qr_code)
         }
     }
 

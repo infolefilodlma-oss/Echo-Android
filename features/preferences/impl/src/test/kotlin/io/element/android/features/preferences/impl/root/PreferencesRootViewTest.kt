@@ -220,7 +220,7 @@ class PreferencesRootViewTest : RobolectricTest() {
                 eventSink = eventsRecorder,
             ),
         )
-        val appearance = activity!!.getString(CommonStrings.common_appearance)
+        val appearance = activity!!.getString(R.string.echo_preferences_appearance)
         onNode(hasText(appearance) and hasClickAction()).performScrollTo().performClick()
         clickOn(R.string.theme_dark)
         eventsRecorder.assertSingle(PreferencesRootEvent.SetTheme(ThemeOption.Dark))
@@ -235,7 +235,7 @@ class PreferencesRootViewTest : RobolectricTest() {
                 eventSink = eventsRecorder,
             ),
         )
-        val appearance = activity!!.getString(CommonStrings.common_appearance)
+        val appearance = activity!!.getString(R.string.echo_preferences_appearance)
         onNode(hasText(appearance) and hasClickAction()).performScrollTo().performClick()
         assertNodeWithTextIsDisplayed(R.string.theme_black)
     }
@@ -249,7 +249,7 @@ class PreferencesRootViewTest : RobolectricTest() {
                 eventSink = eventsRecorder,
             ),
         )
-        val appearance = activity!!.getString(CommonStrings.common_appearance)
+        val appearance = activity!!.getString(R.string.echo_preferences_appearance)
         onNode(hasText(appearance) and hasClickAction()).performScrollTo().performClick()
         assertNoNodeWithText(R.string.theme_black)
     }
@@ -264,7 +264,7 @@ class PreferencesRootViewTest : RobolectricTest() {
                 ),
                 onOpenMediaSettings = callback,
             )
-            val text = activity!!.getString(CommonStrings.common_media_upload_quality)
+            val text = activity!!.getString(R.string.echo_preferences_media_quality)
             onNode(hasText(text) and hasClickAction()).performScrollTo().performClick()
         }
     }
@@ -279,7 +279,7 @@ class PreferencesRootViewTest : RobolectricTest() {
                 ),
                 onOpenLockScreenSettings = callback,
             )
-            val text = activity!!.getString(CommonStrings.common_screen_lock)
+            val text = activity!!.getString(R.string.echo_preferences_app_lock)
             onNode(hasText(text) and hasClickAction()).performScrollTo().performClick()
         }
     }
@@ -365,7 +365,7 @@ class PreferencesRootViewTest : RobolectricTest() {
                 ),
                 onOpenAbout = callback,
             )
-            val text = activity!!.getString(CommonStrings.common_about)
+            val text = activity!!.getString(R.string.echo_preferences_about_echo)
             onNode(hasText(text) and hasClickAction()).performScrollTo().performClick()
         }
     }

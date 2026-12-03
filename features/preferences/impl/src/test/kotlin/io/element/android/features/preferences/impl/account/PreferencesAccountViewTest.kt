@@ -80,7 +80,7 @@ class PreferencesAccountViewTest : RobolectricTest() {
                 aPreferencesAccountState(showSecureBackup = true),
                 onSecureBackupClick = callback,
             )
-            val text = activity!!.getString(CommonStrings.common_encryption)
+            val text = activity!!.getString(R.string.echo_preferences_encryption_backup)
             onNode(hasText(text) and hasClickAction()).performClick()
         }
     }
@@ -88,7 +88,7 @@ class PreferencesAccountViewTest : RobolectricTest() {
     @Test
     fun `when showSecureBackup is false, item is not shown`() = runAndroidComposeUiTest {
         setView(aPreferencesAccountState(showSecureBackup = false))
-        onNodeWithText(activity!!.getString(CommonStrings.common_encryption)).assertDoesNotExist()
+        onNodeWithText(activity!!.getString(R.string.echo_preferences_encryption_backup)).assertDoesNotExist()
     }
 
     @Test
@@ -98,7 +98,7 @@ class PreferencesAccountViewTest : RobolectricTest() {
                 aPreferencesAccountState(),
                 onModerationAndSafetyClick = callback,
             )
-            val text = activity!!.getString(CommonStrings.common_moderation_and_safety)
+            val text = activity!!.getString(R.string.echo_preferences_moderation_safety)
             onNode(hasText(text) and hasClickAction()).performClick()
         }
     }
@@ -106,13 +106,13 @@ class PreferencesAccountViewTest : RobolectricTest() {
     @Test
     fun `click on Report a problem invokes the expected callback`() = runAndroidComposeUiTest {
         setView(aPreferencesAccountState(canReportBug = true))
-        onNodeWithText(activity!!.getString(CommonStrings.common_report_a_problem)).assertDoesNotExist()
+        onNodeWithText(activity!!.getString(R.string.echo_preferences_report_problem)).assertDoesNotExist()
     }
 
     @Test
     fun `when canReportBug is false, item is not shown`() = runAndroidComposeUiTest {
         setView(aPreferencesAccountState(canReportBug = false))
-        onNodeWithText(activity!!.getString(CommonStrings.common_report_a_problem)).assertDoesNotExist()
+        onNodeWithText(activity!!.getString(R.string.echo_preferences_report_problem)).assertDoesNotExist()
     }
 
     @Test
@@ -130,19 +130,19 @@ class PreferencesAccountViewTest : RobolectricTest() {
     @Test
     fun `click on Deactivate invokes the expected callback`() = runAndroidComposeUiTest {
         setView(aPreferencesAccountState(canDeactivateAccount = true))
-        onNodeWithText(activity!!.getString(CommonStrings.action_delete_account)).assertDoesNotExist()
+        onNodeWithText(activity!!.getString(R.string.echo_preferences_delete_account)).assertDoesNotExist()
     }
 
     @Test
     fun `delete account is presented in advanced settings`() = runAndroidComposeUiTest {
         setView(aPreferencesAccountState(canDeactivateAccount = true))
-        onNodeWithText(activity!!.getString(CommonStrings.common_advanced_settings)).assertDoesNotExist()
+        onNodeWithText(activity!!.getString(R.string.echo_preferences_advanced_settings)).assertDoesNotExist()
     }
 
     @Test
     fun `when canDeactivateAccount is false, item is not shown`() = runAndroidComposeUiTest {
         setView(aPreferencesAccountState(canDeactivateAccount = false))
-        onNodeWithText(activity!!.getString(CommonStrings.action_delete_account)).assertDoesNotExist()
+        onNodeWithText(activity!!.getString(R.string.echo_preferences_delete_account)).assertDoesNotExist()
     }
 }
 

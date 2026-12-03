@@ -140,6 +140,7 @@ fun PreferencesRootView(
                 onOpenAnalytics = onOpenAnalytics,
                 onOpenDeveloperSettings = onOpenDeveloperSettings,
                 onOpenLabs = onOpenLabs,
+                onOpenAdvancedSettings = onOpenAdvancedSettings,
                 onOpenSupport = onOpenSupport,
             )
             // Version
@@ -214,12 +215,12 @@ private fun AppSettingsSection(
     onOpenMediaSettings: () -> Unit,
 ) {
     PreferenceCategory(
-        title = stringResource(CommonStrings.common_app_settings),
+        title = stringResource(R.string.echo_preferences_app_settings),
     ) {
         PreferenceDropdown(
             icon = CompoundIcons.DarkMode(),
             dropDownIcon = CompoundIcons.ChevronUpDown(),
-            title = stringResource(id = CommonStrings.common_appearance),
+            title = stringResource(id = R.string.echo_preferences_appearance),
             selectedOption = state.theme,
             options = state.availableThemeOptions,
             onSelectOption = { themeOption ->
@@ -227,12 +228,12 @@ private fun AppSettingsSection(
             }
         )
         ListItem(
-            content = { Text(stringResource(id = CommonStrings.common_media_upload_quality)) },
+            content = { Text(stringResource(id = R.string.echo_preferences_media_quality)) },
             leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Image())),
             onClick = onOpenMediaSettings,
         )
         ListItem(
-            content = { Text(stringResource(id = CommonStrings.common_screen_lock)) },
+            content = { Text(stringResource(id = R.string.echo_preferences_app_lock)) },
             leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Lock())),
             onClick = onOpenLockScreenSettings,
         )
@@ -274,21 +275,25 @@ private fun ColumnScope.GeneralSection(
             onClick = onOpenLabs,
         )
     }
-    ListItem(
-        content = { Text(stringResource(id = CommonStrings.common_about)) },
-        leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Info())),
-        onClick = onOpenAbout,
-    )
-    ListItem(
-        content = { Text(stringResource(id = R.string.echo_preferences_advanced_settings)) },
-        leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Settings())),
-        onClick = { onOpenAdvancedSettings(state.preferencesAccountState.canReportBug, state.preferencesAccountState.canDeactivateAccount) },
-    )
-    ListItem(
-        content = { Text(stringResource(id = R.string.echo_support_le_fil)) },
-        leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.PopOut())),
-        onClick = onOpenSupport,
-    )
+    PreferenceCategory(title = stringResource(R.string.echo_preferences_information)) {
+        ListItem(
+            content = { Text(stringResource(id = R.string.echo_preferences_about_echo)) },
+            leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Info())),
+            onClick = onOpenAbout,
+        )
+        ListItem(
+            content = { Text(stringResource(id = R.string.echo_support_le_fil)) },
+            leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.PopOut())),
+            onClick = onOpenSupport,
+        )
+        if (state.preferencesAccountState.canReportBug || state.preferencesAccountState.canDeactivateAccount) {
+            ListItem(
+                content = { Text(stringResource(id = R.string.echo_preferences_advanced_settings)) },
+                leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Settings())),
+                onClick = { onOpenAdvancedSettings(state.preferencesAccountState.canReportBug, state.preferencesAccountState.canDeactivateAccount) },
+            )
+        }
+    }
     // Put developer settings at the end, so nothing bad happens if the user clicks 8 times to enable the entry
     AnimatedVisibility(
         visible = state.showDeveloperSettings,

@@ -3,4 +3,16 @@
     <string name="echo_action_sign_out">Sign out</string>
     <string name="echo_preferences_advanced_settings">Advanced settings</string>
     <string name="echo_support_le_fil">Support Le Fil</string>
+    <string name="echo_preferences_information">Information</string>
+    <string name="echo_preferences_about_echo">About Écho</string>
+    <string name="echo_preferences_report_problem">Report a problem</string>
+    <string name="echo_preferences_delete_account">Delete account</string>
+    <string name="echo_preferences_my_account">My account</string>
+    <string name="echo_preferences_notifications">Notifications</string>
+    <string name="echo_preferences_encryption_backup">Message encryption and backup</string>
+    <string name="echo_preferences_moderation_safety">Moderation and safety</string>
+    <string name="echo_preferences_app_settings">App settings</string>
+    <string name="echo_preferences_appearance">Appearance</string>
+    <string name="echo_preferences_media_quality">Photo and video quality</string>
+    <string name="echo_preferences_app_lock">App lock</string>
 </resources>
