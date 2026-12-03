@@ -117,6 +117,14 @@ class OnBoardingPresenterTest {
                 assertThat(it.defaultAccountProvider).isEqualTo(
                     AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL)
                 )
+                assertThat(it.canLoginWithQrCode).isFalse()
+                assertThat(it.canCreateAccount).isEqualTo(OnBoardingConfig.CAN_CREATE_ACCOUNT)
+            }
+            awaitItem().also {
+                assertThat(it.defaultAccountProvider).isEqualTo(
+                    AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL)
+                )
+                assertThat(it.canLoginWithQrCode).isTrue()
                 assertThat(it.canCreateAccount).isEqualTo(OnBoardingConfig.CAN_CREATE_ACCOUNT)
             }
         }
@@ -199,7 +207,7 @@ class OnBoardingPresenterTest {
     }
 
     @Test
-    fun `present - opening the app using link with allowed account provider, and the app does not force account provider`() = runTest {
+    fun `present - external login link cannot override Echo provider with permissive access`() = runTest {
         val presenter = createPresenter(
             params = OnBoardingNode.Params(
                 accountProvider = ACCOUNT_PROVIDER_FROM_LINK,
@@ -216,8 +224,8 @@ class OnBoardingPresenterTest {
         presenter.test {
             skipItems(3)
             awaitItem().also {
-                assertThat(it.defaultAccountProvider).isEqualTo(AccountProvider.Generic(ACCOUNT_PROVIDER_FROM_LINK))
-                assertThat(it.canLoginWithQrCode).isFalse()
+                assertThat(it.defaultAccountProvider).isNull()
+                assertThat(it.canLoginWithQrCode).isTrue()
                 assertThat(it.canCreateAccount).isFalse()
             }
         }
@@ -341,7 +349,9 @@ class OnBoardingPresenterTest {
         presenter.test {
             skipItems(3)
             awaitItem().also {
-                assertThat(it.defaultAccountProvider).isEqualTo(AccountProvider.Generic(A_HOMESERVER_URL))
+                assertThat(it.defaultAccountProvider).isEqualTo(
+                    AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL)
+                )
                 assertThat(accountProviderDataSource.flow.first()).isEqualTo(matrixOrgAccountProvider)
                 it.eventSink(OnBoardingEvent.OnSignIn(AccountProvider.Generic(A_HOMESERVER_URL_2)))
                 skipItems(1) // Loading
