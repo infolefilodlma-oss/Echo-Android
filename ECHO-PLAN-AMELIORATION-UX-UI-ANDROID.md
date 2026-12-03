@@ -1,6 +1,6 @@
 # Écho Android — Plan directeur d’amélioration UX/UI
 
-Version 0.4 — 2026-12-03 — PROPOSED / PENDING (conception et dépôt demandés par le responsable du projet ; exécution applicative non autorisée par ce seul document).
+Version 0.5 — 2026-12-03 — PROPOSED / PENDING (conception et dépôt demandés par le responsable du projet ; exécution applicative non autorisée par ce seul document).
 
 ## 1. Autorité et périmètre
 Annexe de travail à ECHO-REFERENTIEL-MAITRE.md (GOV-001/002/003, ARC-002, UI-001, AND-001/002, DEV-001/002, QA-001/002, REL-001, SEC-001). La source de vérité reste le VPS, /home/philippea/lefil-echo-pilotage/. Ce dépôt initial GitHub est une proposition à synchroniser sur le VPS avant adoption ; il ne modifie pas le référentiel maître ni son miroir. En cas de divergence, le maître VPS prévaut.
@@ -131,3 +131,31 @@ Existence des identités YunoHost, Friendica, HumHub et Synapse confirmée ; per
 ### Ordre d'exécution
 Synchroniser v0.4 sur le VPS selon le protocole documentaire ; conserver les versions précédentes. Poursuivre le prompt 02 s'il n'est pas déjà réalisé. La conception d'accueil est désormais approuvée ; sa réalisation sera un micro-lot séparé selon les portes de DEV-002 et QA-001, avec validation indépendante avant fabrication. Préparer le guide en parallèle documentaire. Aucun build ni changement applicatif effectué par ce dépôt.
 Historique v0.4 : validation explicite de la simplification d'accueil et capitalisation du rapport 01 ; mise en œuvre PENDING.
+
+## 12. Complément v0.5 — UXA-13 : fournisseur de compte unique (2026-12-03)
+Décision explicite : l'utilisateur ne doit pas pouvoir changer de fournisseur de compte dans Écho. Capture de recette : écran « Saisissez votre fournisseur de compte », champ éditable prérempli talk.le-fil.net. Cible VALIDATED ; réalisation PENDING.
+Le clic « Se connecter » de l'accueil v0.4 doit conduire au parcours natif d'identifiants après résolution du fournisseur Écho configuré, sans écran intermédiaire de saisie du fournisseur. Conserver le serveur logique talk.le-fil.net et le mécanisme de découverte existant ; ne pas confondre nom Matrix et URL de base. Appliquer la même restriction aux nouvelles connexions, inscription, QR et liens profonds susceptibles d'initier une connexion ; traiter explicitement un fournisseur extérieur incompatible sans effacer une session existante. Ne pas modifier le serveur, LDAP, SSO, DNS, fédération ou les mécanismes de chiffrement. La fédération est indépendante du choix du serveur de connexion. Ne pas présenter la restriction client comme une politique de sécurité serveur.
+Référence effectivement vérifiée : Tchap X PR 105 https://github.com/tchapgouv/tchap-x-android/pull/105 (fusion 10 décembre 2025) et https://github.com/tchapgouv/tchap-x-android/blob/develop/CHANGES_TCHAP.md : sélection automatique du homeserver par LoginHint, associée à MAS dans Tchap. Retenir le principe de sélection automatique, pas importer MAS ni supposer la compatibilité du patch. Les points d'injection et flags exacts de la branche Écho restent à vérifier de manière ciblée ; la recherche sur le dépôt par mots-clés n'a pas donné de résultat exploitable. Favoriser le mécanisme natif de configuration et navigation de la version installée.
+ATDD : depuis une installation neuve ou une déconnexion, connexion manuelle directe sans choix de fournisseur ; inscription et récupération restent fonctionnelles ; QR Écho valide accepté et QR d'un autre fournisseur traité sans changement de compte ; aucun accès utilisateur à un sélecteur via les entrées de connexion ; session existante et accès aux conversations préservés ; gestion explicite de l'indisponibilité réseau ; pas d'impact sur les contacts fédérés déjà permis. Tests sur comptes fictifs, clair/sombre et texte agrandi. Contrôle indépendant avant fabrication GitHub.
+Rattacher UXA-13 au micro-lot accueil UXA-01 et à la matrice E06 pour les tests de connexion. Traiter le verrouillage de fournisseur comme une exigence fonctionnelle distincte de l'esthétique.
+
+## 13. Registre consolidé de reprise — v0.5
+Ce tableau est l'index opérationnel unique des ajouts ; les spécifications détaillées des sections précédentes demeurent applicables. VALIDATED désigne une décision de conception, jamais une réalisation ou recette.
+| ID | Résultat attendu | Décision / réalisation |
+|---|---|---|
+| UXA-01 | Accueil court « Votre messagerie Écho », connexion, création de compte, QR secondaire, guide, À propos, soutien | VALIDATED / PENDING |
+| UXA-02 | Poppins allégée par rôle, sans dégrader la lisibilité ou le réglage système | Objectif confirmé ; valeurs PROPOSED / PENDING |
+| UXA-03 | Palette et contrastes cohérents, distinguer autofill et couleurs fonctionnelles | PROPOSED / PENDING |
+| UXA-04 | Navigation, ombre, proportions et espacements | PROPOSED / PENDING |
+| UXA-05 | Guide HTML adapté de Tchap, accessible avant et après connexion | Besoin confirmé / PENDING |
+| UXA-06 | Soutenir Le Fil : https://le-fil.net/soutenir.html | URL et besoin confirmés / PENDING |
+| UXA-07 | Explications simples sur identité, chiffrement et récupération | PROPOSED / PENDING |
+| UXA-08 | Cohérence des écrans secondaires et informations légales | PROPOSED / PENDING |
+| UXA-09 | Accessibilité, contraste, cibles tactiles et texte agrandi | PROPOSED / PENDING |
+| UXA-10 | Contacts personnels, annuaire des personnes et invitations volontaires | Besoin confirmé ; architecture PROPOSED / PENDING |
+| UXA-11 | « Se déconnecter » distinct de la suppression du compte, paramètres usuels simplifiés, options techniques hors interface publique | Besoin confirmé ; organisation PROPOSED / PENDING |
+| UXA-12 | Accès aux trois services pour les adhérents YunoHost ; communauté initiale Écho et inscription externe préservée | Objectif confirmé ; rapprochement prompt 02 PENDING |
+| UXA-13 | Fournisseur Écho unique, non modifiable, sans écran de choix | VALIDATED / PENDING |
+
+Conduite : un seul programme, E06/E07/E08 selon DEV-002. Ne pas relancer le diagnostic architecture 01. Synchroniser la dernière version documentaire avec le maître VPS et vérifier les empreintes ; une copie antérieure identique à une version GitHub connue peut être archivée puis actualisée, tout écart local non expliqué doit être signalé. Préparer les contrats des micro-lots et le guide sans dériver vers une migration des identités. Le prochain prompt local déjà prescrit est le 02 ; l'actualiser uniquement pour viser v0.5. Aucun nouveau build, changement d'application ou de serveur pour ce dépôt.
+Historique v0.5 : ajout UXA-13 (décision du responsable du 03/12/2026), registre transversal de reprise, référence Tchap X vérifiée ; exécution et synchronisation VPS PENDING.
