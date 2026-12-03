@@ -59,7 +59,8 @@ fun StartChatView(
     onCloseClick: () -> Unit,
     onNewRoomClick: () -> Unit,
     onOpenDM: (RoomId) -> Unit,
-    onInviteFriendsClick: () -> Unit,
+    onMyContactsClick: () -> Unit,
+    onInviteByEmailClick: () -> Unit,
     onJoinByAddressClick: () -> Unit,
     onRoomDirectorySearchClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -103,7 +104,8 @@ fun StartChatView(
                 CreateRoomActionButtonsList(
                     state = state,
                     onNewRoomClick = onNewRoomClick,
-                    onInvitePeopleClick = onInviteFriendsClick,
+                    onMyContactsClick = onMyContactsClick,
+                    onInviteByEmailClick = onInviteByEmailClick,
                     onJoinByAddressClick = onJoinByAddressClick,
                     onRoomDirectorySearchClick = onRoomDirectorySearchClick,
                     onDmClick = onOpenDM,
@@ -164,7 +166,8 @@ private fun CreateRoomRootViewTopBar(
 private fun CreateRoomActionButtonsList(
     state: StartChatState,
     onNewRoomClick: () -> Unit,
-    onInvitePeopleClick: () -> Unit,
+    onMyContactsClick: () -> Unit,
+    onInviteByEmailClick: () -> Unit,
     onJoinByAddressClick: () -> Unit,
     onRoomDirectorySearchClick: () -> Unit,
     onDmClick: (RoomId) -> Unit,
@@ -189,8 +192,15 @@ private fun CreateRoomActionButtonsList(
         item {
             CreateRoomActionButton(
                 iconRes = CompoundDrawables.ic_compound_share_android,
-                text = stringResource(id = CommonStrings.action_invite_friends_to_app, state.applicationName),
-                onClick = onInvitePeopleClick,
+                text = stringResource(id = R.string.screen_start_chat_action_my_contacts),
+                onClick = onMyContactsClick,
+            )
+        }
+        item {
+            CreateRoomActionButton(
+                iconRes = CompoundDrawables.ic_compound_share_android,
+                text = stringResource(id = R.string.screen_start_chat_action_invite_by_email),
+                onClick = onInviteByEmailClick,
             )
         }
         item {
@@ -261,7 +271,8 @@ internal fun StartChatViewPreview(@PreviewParameter(StartChatStatePreviewParam::
             onNewRoomClick = {},
             onOpenDM = {},
             onJoinByAddressClick = {},
-            onInviteFriendsClick = {},
+            onMyContactsClick = {},
+            onInviteByEmailClick = {},
             onRoomDirectorySearchClick = {},
         )
     }
