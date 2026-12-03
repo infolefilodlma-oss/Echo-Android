@@ -57,16 +57,35 @@ class DefaultAnalyticsServiceTest {
     @Test
     fun `public build disables providers and consent even when previously enabled`() = runTest {
         val store = FakeAnalyticsStore(defaultUserConsent = true, defaultDidAskUserConsent = false)
+        val captureLambda = lambdaRecorder<VectorAnalyticsEvent, Unit>(ensureNeverCalled = true) { }
+        val updateSuperPropertiesLambda = lambdaRecorder<SuperProperties, Unit>(ensureNeverCalled = true) { }
+        val sdkAnalyticsEnabledLambda = lambdaRecorder<Boolean, Unit> { }
         val sut = createDefaultAnalyticsService(
             analyticsStore = store,
             buildMeta = aBuildMeta(isPublicBuild = true),
+            analyticsProviders = setOf(
+                FakeAnalyticsProvider(
+                    stopLambda = { },
+                    captureLambda = captureLambda,
+                    updateSuperPropertiesLambda = updateSuperPropertiesLambda,
+                )
+            ),
+            sdkAnalyticsManager = FakeAnalyticsSdkManager(sdkAnalyticsEnabledLambda),
         )
 
         assertThat(sut.getAvailableAnalyticsProviders()).isEmpty()
         assertThat(sut.userConsentFlow.first()).isFalse()
         assertThat(sut.didAskUserConsentFlow.first()).isTrue()
+        sut.capture(anEvent)
+        sut.updateSuperProperties(aSuperProperty)
         sut.setUserConsent(true)
         assertThat(store.userConsentFlow.first()).isFalse()
+        captureLambda.assertions().isNeverCalled()
+        updateSuperPropertiesLambda.assertions().isNeverCalled()
+        sdkAnalyticsEnabledLambda.assertions().isCalledExactly(2).withSequence(
+            listOf(value(false)),
+            listOf(value(false)),
+        )
     }
 
     @Test

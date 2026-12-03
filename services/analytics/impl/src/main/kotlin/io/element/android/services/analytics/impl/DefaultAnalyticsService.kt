@@ -74,7 +74,7 @@ class DefaultAnalyticsService(
     init {
         if (isPublicBuild) {
             coroutineScope.launch {
-                analyticsStore.setUserConsent(false)
+                setUserConsent(false)
                 analyticsStore.setDidAskUserConsent(true)
             }
         }
@@ -162,7 +162,9 @@ class DefaultAnalyticsService(
     }
 
     override fun updateSuperProperties(updatedProperties: SuperProperties) {
-        this.analyticsProviders.onEach { it.updateSuperProperties(updatedProperties) }
+        if (!isPublicBuild) {
+            analyticsProviders.onEach { it.updateSuperProperties(updatedProperties) }
+        }
     }
 
     override fun trackError(throwable: Throwable) {
