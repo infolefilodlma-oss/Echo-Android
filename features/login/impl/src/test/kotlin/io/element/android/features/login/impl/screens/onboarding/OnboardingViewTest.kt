@@ -15,7 +15,7 @@ import androidx.compose.ui.test.AndroidComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.fetchSemanticsNode
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runAndroidComposeUiTest
 import com.google.testing.junit.testparameterinjector.KotlinTestParameters.namedTestValues
@@ -42,43 +42,43 @@ class OnboardingViewTest : RobolectricTestParameter() {
     @Test
     fun `A01 first welcome renders the contract title and subtitle`() = runAndroidComposeUiTest {
         setOnboardingView(anOnBoardingState())
-        onNodeWithText(activity!!.getString(R.string.echo_welcome_title)).assertExists()
-        onNodeWithText(activity!!.getString(R.string.echo_welcome_subtitle)).assertExists()
+        onNodeWithText(activity!!.resources.getString(R.string.echo_welcome_title)).assertExists()
+        onNodeWithText(activity!!.resources.getString(R.string.echo_welcome_subtitle)).assertExists()
     }
 
     @Test
     fun `A02 to A05 first welcome renders ordered actions and support`() = runAndroidComposeUiTest {
         setOnboardingView(anOnBoardingState(canLoginWithQrCode = true, canCreateAccount = true))
-        val signIn = onNodeWithText(activity!!.getString(R.string.echo_sign_in)).fetchSemanticsNode()
-        val signUp = onNodeWithText(activity!!.getString(R.string.screen_onboarding_sign_up)).fetchSemanticsNode()
-        val qr = onNodeWithText(activity!!.getString(R.string.echo_sign_in_with_qr_code)).fetchSemanticsNode()
-        val about = onNodeWithText(activity!!.getString(R.string.echo_information_about_echo)).fetchSemanticsNode()
-        val support = onNodeWithText(activity!!.getString(R.string.echo_support_le_fil)).fetchSemanticsNode()
-        check(signIn.positionInRoot.y < signUp.positionInRoot.y)
-        check(signUp.positionInRoot.y < qr.positionInRoot.y)
-        check(qr.positionInRoot.y < about.positionInRoot.y)
-        check(about.positionInRoot.y < support.positionInRoot.y)
+        val signIn = onNodeWithText(activity!!.resources.getString(R.string.echo_sign_in)).getBoundsInRoot()
+        val signUp = onNodeWithText(activity!!.resources.getString(R.string.screen_onboarding_sign_up)).getBoundsInRoot()
+        val qr = onNodeWithText(activity!!.resources.getString(R.string.echo_sign_in_with_qr_code)).getBoundsInRoot()
+        val about = onNodeWithText(activity!!.resources.getString(R.string.echo_information_about_echo)).getBoundsInRoot()
+        val support = onNodeWithText(activity!!.resources.getString(R.string.echo_support_le_fil)).getBoundsInRoot()
+        check(signIn.top < signUp.top)
+        check(signUp.top < qr.top)
+        check(qr.top < about.top)
+        check(about.top < support.top)
     }
 
     @Test
     fun `A06 support callback is preserved on first welcome`() = runAndroidComposeUiTest {
         ensureCalledOnce { callback ->
             setOnboardingView(anOnBoardingState(), onOpenSupport = callback)
-            onNodeWithText(activity!!.getString(R.string.echo_support_le_fil)).performClick()
+            onNodeWithText(activity!!.resources.getString(R.string.echo_support_le_fil)).performClick()
         }
     }
 
     @Test
     fun `A07 add account keeps the established QR presentation`() = runAndroidComposeUiTest {
         setOnboardingView(anOnBoardingState(isAddingAccount = true, canLoginWithQrCode = true))
-        onNodeWithText(activity!!.getString(R.string.screen_onboarding_sign_in_with_qr_code)).assertExists()
-        onNodeWithText(activity!!.getString(R.string.echo_support_le_fil)).assertDoesNotExist()
+        onNodeWithText(activity!!.resources.getString(R.string.screen_onboarding_sign_in_with_qr_code)).assertExists()
+        onNodeWithText(activity!!.resources.getString(R.string.echo_support_le_fil)).assertDoesNotExist()
     }
 
     @Test
     fun `A08 first welcome keeps conditional sign in states`() = runAndroidComposeUiTest {
         setOnboardingView(anOnBoardingState(canLoginWithQrCode = false, canCreateAccount = false))
-        onNodeWithText(activity!!.getString(R.string.echo_sign_in)).assertExists()
+        onNodeWithText(activity!!.resources.getString(R.string.echo_sign_in)).assertExists()
     }
 
     @Test
@@ -95,7 +95,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
             )
             clickOn(R.string.screen_onboarding_sign_up)
             // Developer settings should not be shown
-            val developerSettingsText = activity!!.getString(CommonStrings.common_developer_options)
+            val developerSettingsText = activity!!.resources.getString(CommonStrings.common_developer_options)
             onNodeWithContentDescription(developerSettingsText).assertDoesNotExist()
         }
     }
@@ -182,7 +182,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
                 eventSink = eventSink,
             ),
         )
-        val buttonText = activity!!.getString(R.string.screen_onboarding_sign_in_to, "element.io")
+        val buttonText = activity!!.resources.getString(R.string.screen_onboarding_sign_in_to, "element.io")
         onNodeWithText(buttonText).performClick()
         eventSink.assertSingle(OnBoardingEvent.OnSignIn(AccountProvider.Generic("element.io")))
     }
@@ -212,7 +212,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
                 ),
                 onReportProblem = callback,
             )
-            val text = activity!!.getString(CommonStrings.common_report_a_problem)
+            val text = activity!!.resources.getString(CommonStrings.common_report_a_problem)
             onNodeWithText(text).assertExists()
             clickOn(CommonStrings.common_report_a_problem)
         }
@@ -227,7 +227,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
                 eventSink = eventSink,
             ),
         )
-        val text = activity!!.getString(CommonStrings.common_developer_options)
+        val text = activity!!.resources.getString(CommonStrings.common_developer_options)
         onNodeWithContentDescription(text).assertDoesNotExist()
     }
 
@@ -240,7 +240,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
                 eventSink = eventSink,
             ),
         )
-        val text = activity!!.getString(CommonStrings.common_report_a_problem)
+        val text = activity!!.resources.getString(CommonStrings.common_report_a_problem)
         onNodeWithText(text).assertDoesNotExist()
     }
 
