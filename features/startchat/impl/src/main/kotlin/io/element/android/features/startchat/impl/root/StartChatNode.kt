@@ -28,6 +28,7 @@ import dev.zacsweers.metro.AssistedInject
 import im.vector.app.features.analytics.plan.MobileScreen
 import io.element.android.annotations.ContributesNode
 import io.element.android.features.startchat.impl.StartChatNavigator
+import io.element.android.features.startchat.impl.R
 import io.element.android.libraries.androidutils.system.toast
 import io.element.android.libraries.deeplink.api.usecase.InviteFriendsUseCase
 import io.element.android.libraries.di.SessionScope
