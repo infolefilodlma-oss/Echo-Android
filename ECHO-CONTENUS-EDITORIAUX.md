@@ -37,3 +37,77 @@ Faire l’effort, le plus possible :
 - de pardonner les offenses à chaque fois que possible,
 - de chercher à faire la paix en toutes circonstances,
 - de réfléchir avec un cœur libre de tout préjugé.
+
+## E05.08 — Correction finale — rédaction validée
+
+### Présentation principale
+
+Une messagerie ouverte à tous
+
+Échangez librement en toute confidentialité.
+
+Écho est une messagerie mise à la disposition de tous par Le Fil, une initiative associative portée par quelques Pèlerins d’Arès de France.
+
+Le Fil développe un ensemble de services numériques indépendants — réseau social, messagerie, espaces de collaboration et webradio — dans un esprit d’universalité, de partage et de respect de la liberté de chacun.
+
+Quelles que soient vos convictions, Écho vous permet de communiquer librement avec les personnes de votre choix. Vos conversations vous appartiennent : notre démarche n’a aucune vocation de surveillance ni d’exploitation commerciale de vos échanges.
+
+Lien : Découvrir Le Fil et son esprit.
+
+### Communiquer librement
+
+- Échanger : messages privés et conversations de groupe.
+- Se retrouver : appels audio et vidéo, à deux ou à plusieurs.
+- Partager : photos, documents et messages vocaux.
+- Préserver son intimité : conversations protégées par le chiffrement de bout en bout.
+
+### S’émanciper des géants du numérique
+
+Les géants du numérique captent notre attention, exploitent nos données et réduisent notre autonomie.
+
+Nous avons choisi de proposer une alternative à ces services, de ne plus en dépendre et de reprendre peu à peu la maîtrise de nos usages numériques.
+
+Des alternatives libres, éthiques et respectueuses de la vie privée existent.
+
+Écho en est une.
+
+Nous avons choisi Matrix et Infomaniak parce que leurs engagements en faveur de l’indépendance numérique et de la protection de la vie privée rejoignent nos valeurs.
+
+Boutons exclusivement : Découvrir Matrix ; Découvrir Infomaniak.
+
+### Fenêtre Matrix
+
+Matrix : un protocole ouvert, protégé par sa fondation
+
+Nous avons choisi Matrix pour offrir une communication sécurisée, décentralisée et interopérable, sans enfermement dans un service propriétaire.
+
+La Fondation Matrix.org, organisation à but non lucratif, veille à l’indépendance du protocole et à sa gouvernance ouverte. Ses Gardiens protègent sa mission, tandis que son équipe de spécification encadre l’évolution du standard ouvert.
+
+Lien : En savoir plus sur Matrix et sa Fondation.
+
+### Fenêtre Infomaniak
+
+Infomaniak : un hébergeur suisse indépendant
+
+Nous avons choisi Infomaniak pour ses engagements en faveur de la protection des données, de l’indépendance numérique et de l’environnement.
+
+Son indépendance est protégée par la Fondation Infomaniak, une fondation suisse reconnue d’utilité publique qui détient la majorité des droits de vote de l’entreprise, sans intervenir dans sa gestion quotidienne. Ses infrastructures sont situées en Suisse et alimentées par des énergies renouvelables.
+
+Lien : Découvrir la Fondation Infomaniak.
+
+### Esprit d’Écho
+
+Une messagerie ouverte à tous avec une charte simple.
+
+Faire l’effort, le plus possible :
+
+- d’aimer son prochain, le mieux qu’on peut, en dehors des sentiments,
+- de pardonner les offenses à chaque fois que possible,
+- de chercher à faire la paix en toutes circonstances,
+- de réfléchir avec un cœur libre de tout préjugé.
+
+Aucune obligation de croyance. Aucun contrôle des convictions ni des conversations privées.
+
+### Installation
+
+Retrouvez Écho sur vos appareils. Quatre pictogrammes : ordinateur, portable, tablette, smartphone. Un seul bouton orange : Installer Écho. Ce bouton conduit à la page d’installation indépendante.
