@@ -9,7 +9,12 @@
 package io.element.android.features.startchat.impl.root
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
+import android.provider.ContactsContract
 import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.bumble.appyx.core.lifecycle.subscribe
@@ -22,7 +27,6 @@ import dev.zacsweers.metro.AssistedInject
 import im.vector.app.features.analytics.plan.MobileScreen
 import io.element.android.annotations.ContributesNode
 import io.element.android.features.startchat.impl.StartChatNavigator
-import io.element.android.libraries.deeplink.api.usecase.InviteFriendsUseCase
 import io.element.android.libraries.di.SessionScope
 import io.element.android.libraries.matrix.api.core.toRoomIdOrAlias
 import io.element.android.services.analytics.api.AnalyticsService
@@ -34,8 +38,10 @@ class StartChatNode(
     @Assisted plugins: List<Plugin>,
     private val presenter: StartChatPresenter,
     private val analyticsService: AnalyticsService,
-    private val inviteFriendsUseCase: InviteFriendsUseCase,
 ) : Node(buildContext, plugins = plugins) {
+    private companion object {
+        const val ECHO_ACCESS_URL = "https://echo.le-fil.net"
+    }
     private val navigator = plugins<StartChatNavigator>().first()
 
     init {
@@ -48,6 +54,26 @@ class StartChatNode(
     override fun View(modifier: Modifier) {
         val state = presenter.present()
         val activity = requireNotNull(LocalActivity.current)
+        val contactPicker = rememberLauncherForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.data?.let { emailUri ->
+                    activity.contentResolver.query(
+                        emailUri,
+                        arrayOf(ContactsContract.CommonDataKinds.Email.ADDRESS),
+                        null,
+                        null,
+                        null,
+                    )?.use { cursor ->
+                        if (cursor.moveToFirst()) {
+                            val email = cursor.getString(0)
+                            openInvitationEmail(activity, email)
+                        }
+                    }
+                }
+            }
+        }
         StartChatView(
             state = state,
             modifier = modifier,
@@ -57,12 +83,28 @@ class StartChatNode(
                 navigator.onRoomCreated(roomIdOrAlias = it.toRoomIdOrAlias(), serverNames = emptyList())
             },
             onJoinByAddressClick = navigator::onShowJoinRoomByAddress,
-            onInviteFriendsClick = { invitePeople(activity) },
+            onMyContactsClick = {
+                contactPicker.launch(
+                    Intent(
+                        Intent.ACTION_PICK,
+                        ContactsContract.CommonDataKinds.Email.CONTENT_URI,
+                    )
+                )
+            },
+            onInviteByEmailClick = { openInvitationEmail(activity, null) },
             onRoomDirectorySearchClick = navigator::onOpenRoomDirectory
         )
     }
 
-    private fun invitePeople(activity: Activity) {
-        inviteFriendsUseCase.execute(activity)
+    private fun openInvitationEmail(activity: Activity, email: String?) {
+        val mailto = email?.let { Uri.fromParts("mailto", it, null) } ?: Uri.parse("mailto:")
+        val intent = Intent(Intent.ACTION_SENDTO, mailto).apply {
+            putExtra(Intent.EXTRA_SUBJECT, activity.getString(R.string.screen_start_chat_invitation_subject))
+            putExtra(
+                Intent.EXTRA_TEXT,
+                activity.getString(R.string.screen_start_chat_invitation_body, ECHO_ACCESS_URL),
+            )
+        }
+        activity.startActivity(Intent.createChooser(intent, null))
     }
 }
