@@ -9,6 +9,10 @@ package io.element.android.compound.theme
 import androidx.compose.ui.graphics.Color
 import io.element.android.compound.tokens.generated.SemanticColors
 
+/** Contractual Écho colors for the active native send button. */
+val echoSendButtonBackground = Color(0xFF13016F)
+val echoSendButtonIcon = Color(0xFFFFFFFF)
+
 /** Preserves the validated general Echo branding used outside the authenticated conversation list. */
 fun SemanticColors.withEchoBranding(): SemanticColors = if (isLight) {
     copy(
@@ -43,7 +47,6 @@ fun SemanticColors.withEchoConversationBranding(): SemanticColors = if (isLight)
     )
 } else {
     copy(
-        bgActionPrimaryRest = Color(0xFF13016F),
         gradientActionStop1 = Color(0xFF13016F),
         gradientActionStop2 = Color(0xFF13016F),
         gradientActionStop3 = Color(0xFF13016F),

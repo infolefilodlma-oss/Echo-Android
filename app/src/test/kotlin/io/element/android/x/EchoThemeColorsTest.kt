@@ -45,6 +45,6 @@ class EchoThemeColorsTest {
         assertThat(result.gradientSubtleStop1).isEqualTo(Color.Transparent)
         assertThat(result.gradientSubtleStop6).isEqualTo(Color.Transparent)
         assertThat(result.gradientActionStop1).isEqualTo(Color(0xFF13016F))
-        assertThat(result.bgActionPrimaryRest).isEqualTo(Color(0xFF13016F))
+        assertThat(result.bgActionPrimaryRest).isEqualTo(dark.bgActionPrimaryRest)
     }
 }

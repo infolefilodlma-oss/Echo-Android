@@ -21,6 +21,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.element.android.compound.theme.ElementTheme
+import io.element.android.compound.theme.echoSendButtonBackground
+import io.element.android.compound.theme.echoSendButtonIcon
 import io.element.android.compound.tokens.generated.CompoundIcons
 import io.element.android.libraries.designsystem.preview.ElementPreview
 import io.element.android.libraries.designsystem.preview.PreviewsDayNight
@@ -46,7 +48,7 @@ internal fun SendButtonIcon(
         else -> 2.dp
     }
     val backgroundColor = if (canSendMessage) {
-        ElementTheme.colors.bgActionPrimaryRest
+        echoSendButtonBackground
     } else {
         Color.Transparent
     }
@@ -64,7 +66,7 @@ internal fun SendButtonIcon(
             // Note: accessibility is managed in TextComposer.
             contentDescription = null,
             tint = if (canSendMessage) {
-                ElementTheme.colors.textOnSolidPrimary
+                echoSendButtonIcon
             } else {
                 ElementTheme.colors.iconQuaternary
             }
