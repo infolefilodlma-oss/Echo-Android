@@ -3,8 +3,11 @@
     <string name="echo_information">Information</string>
     <string name="echo_information_le_fil">Le Fil</string>
     <string name="echo_information_about">About</string>
+    <string name="echo_information_about_echo">About Écho</string>
     <string name="echo_information_privacy">Privacy</string>
     <string name="echo_information_legal">Legal notices</string>
     <string name="echo_information_matrix">Discover Matrix</string>
     <string name="echo_information_infomaniak">Discover Infomaniak</string>
+    <string name="echo_welcome_title">An open messaging service for everyone</string>
+    <string name="echo_welcome_subtitle">Exchange freely with complete privacy</string>
 </resources>

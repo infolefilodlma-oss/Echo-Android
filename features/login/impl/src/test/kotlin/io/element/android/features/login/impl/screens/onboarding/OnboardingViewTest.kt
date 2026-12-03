@@ -176,19 +176,16 @@ class OnboardingViewTest : RobolectricTestParameter() {
     }
 
     @Test
-    fun `clicking on settings calls the developer settings callback`() = runAndroidComposeUiTest {
+    fun `developer settings remain hidden from the public onboarding screen`() = runAndroidComposeUiTest {
         val eventSink = EventsRecorder<OnBoardingEvent>(expectEvents = false)
-        ensureCalledOnce { callback ->
-            setOnboardingView(
-                state = anOnBoardingState(
-                    showDeveloperSettings = true,
-                    eventSink = eventSink,
-                ),
-                onDeveloperSettingsClick = callback,
-            )
-            val text = activity!!.getString(CommonStrings.common_developer_options)
-            onNodeWithContentDescription(text).performClick()
-        }
+        setOnboardingView(
+            state = anOnBoardingState(
+                showDeveloperSettings = true,
+                eventSink = eventSink,
+            ),
+        )
+        val text = activity!!.getString(CommonStrings.common_developer_options)
+        onNodeWithContentDescription(text).assertDoesNotExist()
     }
 
     @Test

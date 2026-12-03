@@ -41,10 +41,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.tokens.generated.CompoundIcons
 import io.element.android.features.login.impl.R
@@ -200,7 +198,7 @@ private fun EchoInformationSheet(onDismiss: () -> Unit) {
     val uriHandler = LocalUriHandler.current
     val entries = listOf(
         R.string.echo_information_le_fil to "https://le-fil.net/",
-        R.string.echo_information_about to "https://le-fil.net/a-propos-echo.html",
+        R.string.echo_information_about_echo to "https://echo.le-fil.net/accueil/",
         R.string.echo_information_privacy to "https://le-fil.net/VieNum/vie-privee.html",
         R.string.echo_information_legal to "https://le-fil.net/mentions/",
         R.string.echo_information_matrix to "https://matrix.org/",
@@ -343,14 +341,17 @@ private fun EchoWelcomeContent(onBoardingLogoResId: Int?) {
             }
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = stringResource(R.string.screen_onboarding_welcome_title),
+                text = stringResource(R.string.echo_welcome_title),
                 color = androidx.compose.ui.graphics.Color(0xFF1B1D1F),
                 textAlign = TextAlign.Center,
-                style = ElementTheme.typography.fontBodyLgRegular.copy(
-                    fontSize = 20.sp,
-                    lineHeight = 26.sp,
-                    fontWeight = FontWeight.SemiBold,
-                ),
+                style = ElementTheme.typography.fontHeadingSmMedium,
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.echo_welcome_subtitle),
+                color = androidx.compose.ui.graphics.Color(0xFF302536),
+                textAlign = TextAlign.Center,
+                style = ElementTheme.typography.fontBodyMdRegular,
             )
         }
     }
@@ -364,6 +365,7 @@ private fun OnBoardingButtons(
     onCreateAccount: () -> Unit,
     onReportProblem: () -> Unit,
 ) {
+    val uriHandler = LocalUriHandler.current
     val isLoading by remember(state.loginModeState.loginMode) {
         derivedStateOf {
             state.loginModeState.loginMode is AsyncData.Loading
@@ -415,6 +417,11 @@ private fun OnBoardingButtons(
                     .fillMaxWidth()
             )
         }
+        TextButton(
+            text = stringResource(id = R.string.echo_information_about_echo),
+            onClick = { uriHandler.openUri("https://echo.le-fil.net/accueil/") },
+            modifier = Modifier.fillMaxWidth(),
+        )
         if (state.isAddingAccount.not()) {
             if (state.canReportBug) {
                 // Add a report problem text button. Use a Text since we need a special theme here.
