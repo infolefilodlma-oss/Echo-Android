@@ -1,6 +1,6 @@
 # ÉCHO — RÉFÉRENTIEL MAÎTRE PERMANENT
 
-> Version 1.0.0 — 2026-12-03 — statut documentaire : VALIDATED / PROTECTED
+> Version 1.0.1 — 2026-12-03 — statut documentaire : VALIDATED / PROTECTED
 >
 > **Autorité linguistique :** la version française fait foi en cas de divergence avec la version anglaise.
 >
@@ -118,6 +118,19 @@ Pour chaque intervention, l’agent MUST : lire ce référentiel et `CLAUDE.md` 
 
 L’agent MUST NOT transformer GitHub Actions en boucle de découverte répétitive des erreurs et MUST NOT considérer son propre compte rendu comme une validation indépendante.
 
+### QA-002 — Protocole anti-moulinage — VALIDATED / PROTECTED
+
+- MUST exploiter prioritairement les informations, rapports, preuves et résultats déjà acquis.
+- MUST NOT recommencer une recherche ou un diagnostic déjà validé, sauf changement d’état démontré affectant le chantier.
+- MUST limiter les vérifications aux éléments indispensables à l’objectif autorisé.
+- MUST NOT engager d’exploration générale du code.
+- MUST identifier la cause d’un échec avant de changer de méthode.
+- MUST arrêter les opérations dès satisfaction des critères d’acceptation.
+- MUST produire uniquement les preuves nécessaires au contrôle du pilotage.
+- Le pilotage MUST fournir à Codex les solutions techniques et les informations déjà disponibles.
+- MUST NOT déléguer à Codex une recherche déjà effectuée par le pilotage.
+- MUST préserver la qualité des contrôles, la sécurité et les garanties anti-régression.
+
 ### REL-001 — Fabrication et distribution — PROTECTED
 
 Aucun Gradle, émulateur ou compilation Android ne doit être exécuté sur le VPS. La fabrication est contrôlée sur GitHub. Les APK ARM64 servent aux recettes du smartphone actuel ; la distribution Android de référence se fait via GitHub Releases. Atrium MUST NOT être utilisé comme hébergeur permanent des APK Écho. Signatures, identifiants et sessions MUST être préservés. Les liens et empreintes MUST être vérifiés. Les versions debug de recette MUST être distinguées des versions de production.
@@ -137,6 +150,8 @@ AC-001 contenu précédent préservé ; AC-002 français et anglais complets ; A
 ### DOC-006 — Historique initial — VERIFIED
 
 2026-12-03, version 1.0.0 : création du référentiel maître bilingue et de son miroir GitHub. Origine : décision explicite du responsable du projet dans la mission de création documentaire. Statut : VALIDATED pour les décisions fournies ; PROPOSED/PENDING conservé lorsque la validation n’était pas démontrée.
+
+2026-12-03, version 1.0.1 : ajout exclusif de QA-002 dans les deux langues, protocole anti-moulinage. Origine : décision explicite du responsable du projet. Statut : VALIDATED / PROTECTED.
 
 ### DOC-007 — Questions restant à arbitrer — PENDING
 
@@ -226,6 +241,19 @@ E05.07 design system and consolidated UX; E05.08 responsive public landing page;
 
 For every intervention, the agent MUST read this reference and `CLAUDE.md` completely; identify protected baselines and authorized work; inspect current state and injection points; use relevant documentation; define target state and minimal diff; apply non-interpretive specifications; prepare targeted backup and verified rollback; apply SDD and ATDD; inspect produced code; perform effective adversarial self-review; check regressions and acceptance criteria; submit changes to independent control before build/deployment; produce evidence; and capitalize results after approval. The agent MUST NOT turn GitHub Actions into a repetitive error-discovery loop and MUST NOT treat its own report as independent validation.
 
+### QA-002 — Anti-waste protocol — VALIDATED / PROTECTED
+
+- MUST prioritize previously acquired information, reports, evidence and results.
+- MUST NOT repeat validated research or diagnostics unless a demonstrated state change affects the authorized work.
+- MUST limit checks to those strictly necessary for the authorized objective.
+- MUST NOT perform broad codebase exploration.
+- MUST identify the cause of a failure before changing methods.
+- MUST stop operations once the acceptance criteria are satisfied.
+- MUST produce only the evidence required for project oversight.
+- Project oversight MUST provide Codex with available technical solutions and previously acquired information.
+- MUST NOT delegate research already completed by project oversight to Codex.
+- MUST preserve verification quality, security and regression prevention safeguards.
+
 ### REL-001 — Build and distribution — PROTECTED
 
 No Gradle, emulator or Android build may run on the VPS. Builds are controlled on GitHub. ARM64 APKs serve current-smartphone acceptance; reference Android distribution is through GitHub Releases. Atrium MUST NOT be the permanent host for Écho APKs. Signatures, identifiers and sessions MUST be preserved. Download links and hashes MUST be checked. Debug acceptance versions MUST be distinguished from production versions.
@@ -246,6 +274,8 @@ AC-001 previous content preserved; AC-002 complete French and English; AC-003 ma
 
 2026-12-03, version 1.0.0: creation of the bilingual master reference and its GitHub mirror. Origin: explicit project-owner decision in the documentation-creation mission. Status: VALIDATED for supplied decisions; PROPOSED/PENDING retained where validation was not demonstrated.
 
+2026-12-03, version 1.0.1: exclusive addition of QA-002 in French and English, the anti-waste protocol. Origin: explicit project-owner decision. Status: VALIDATED / PROTECTED.
+
 ### DOC-007 — Open questions — PENDING
 
 Final dimensions and components, editorial validation of name-origin sources, complete messaging acceptance and multiplatform validations remain to be decided or demonstrated in their respective work packages.
@@ -255,3 +285,4 @@ Final dimensions and components, editorial validation of name-origin sources, co
 | Version | Date | Scope | Origin | Status |
 |---|---|---|---|---|
 | 1.0.0 | 2026-12-03 | Initial bilingual master; GOV, ARC, UX, UI, WEB, AND, DEV, QA, REL, SEC, DOC requirements | Project-owner creation request | VALIDATED / PROTECTED |
+| 1.0.1 | 2026-12-03 | Added QA-002 in French and English | Project-owner anti-waste protocol request | VALIDATED / PROTECTED |
