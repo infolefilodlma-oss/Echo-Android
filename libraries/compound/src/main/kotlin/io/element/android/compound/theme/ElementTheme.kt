@@ -76,10 +76,17 @@ object ElementTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalCompoundColors.current.isLight
+
+    /** The application theme selected by the parent theme provider. */
+    val currentTheme: Theme
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalCompoundTheme.current
 }
 
 // Global variables (application level)
 internal val LocalCompoundColors = staticCompositionLocalOf { compoundColorsLight }
+internal val LocalCompoundTheme = staticCompositionLocalOf { Theme.Light }
 
 /**
  * Sets up the theme for the application, or a part of it.
@@ -169,6 +176,7 @@ fun ElementTheme(
     }
     CompositionLocalProvider(
         LocalCompoundColors provides currentCompoundColor,
+        LocalCompoundTheme provides theme,
         LocalContentColor provides colorScheme.onSurface,
         // Configure the keyboard focus style: Draw a blue inset ring around the focused component.
         // Ref: https://www.figma.com/design/hlbsmSekQorGRN1t2R9JEy/Accessibility-checks?node-id=271-42066
