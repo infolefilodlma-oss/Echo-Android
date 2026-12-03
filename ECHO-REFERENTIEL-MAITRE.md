@@ -112,6 +112,38 @@ Tchap X MUST être capitalisé pour les éléments déjà identifiés : PR #59, 
 
 Pour E05.11, chaque amélioration MUST être associée à une source vérifiable, un point d’intégration existant, une compatibilité démontrée et des critères anti-régression. Les études antérieures MUST être conservées. Les acquis démontrés MUST être distingués des pistes restant à étudier ; aucune référence manquante ne doit être inventée.
 
+### E05.09–E05.11 — Consolidation Android — VERIFIED / PENDING
+
+Programme Android publié sur `audit-e05-10-01` :
+
+| Lot | Résultat acquis | SHA de référence | Statut | Validation restante |
+|---|---|---|---|---|
+| E05.09 | Accueil et connexion Android préservés | `d78b100cc8d4d619f2e6bae39f6b160e7dd825b4` | VERIFIED | Inscription, connexion et récupération de compte |
+| E05.10 | Identité bleue/lavande localisée aux conversations authentifiées | `8b97d05d9409b0adcd860c5b26a4abb6e7a767b4` | VERIFIED | Recette clair, sombre, noir et anti-régression globale |
+| E05.11.01 | Boutons secondaires natifs préservés selon le contexte | `c4fbed10fd6bb9a945c9d7fbcfa87648830c2f70` | VERIFIED | Contrôle indépendant connexion/inscription |
+| E05.11.02 | Bouton d’envoi actif centralisé et indépendant du thème local | `0c6a77591ad9dd9f8497dd8fa06d86b3864b7cf8` | VERIFIED | Recette actif, édition, désactivation et trois modes |
+| E05.11.03 | Compteurs natifs de non-lus conservés par défaut | `0c6a77591ad9dd9f8497dd8fa06d86b3864b7cf8` | VERIFIED | Mentions, notifications, silencieux et non-lus |
+| E05.11.04 | Prévisualisations textes longs et caractères agrandis ajoutées | `9e5ff241473b4481bb24965f43606174a875d660` | VERIFIED | Recette visuelle, réponses citées et liens |
+| E05.11.05 | Intitulés français simplifiés et options développeur protégées en release | `e857378f4b3c29ea7dc1822d084b830b7ceeb857` | VERIFIED | Contrôle indépendant des ressources et variantes de build |
+
+Ces SHA sont des SHA Git Android et ne constituent pas une preuve de recette fonctionnelle. Les contrôles statiques ont été réalisés sans compilation ; les recettes E06 restent à exécuter.
+
+### E06 — Matrice de recette fonctionnelle — PENDING
+
+| Parcours AND-002 | Critère | État |
+|---|---|---|
+| Inscription | Création de compte, erreurs, retour et session | PENDING |
+| Récupération du compte | Récupération et retour à la connexion | PENDING |
+| Conversations privées | Création, chiffrement, envoi, réception et lecture | PENDING |
+| Groupes | Création, invitations, rôles et sortie | PENDING |
+| Notifications | Réception, compteurs, mentions et silencieux | PENDING |
+| Pièces jointes | Image, fichier, aperçu, envoi et erreur | PENDING |
+| Messages vocaux | Enregistrement, lecture, pause, envoi et erreur | PENDING |
+| Appels audio | Lancement, réception, autorisations et fin | PENDING |
+| Appels vidéo | Lancement, réception, caméra, autorisations et fin | PENDING |
+
+Cette matrice prépare E06 et n’autorise aucune modification fonctionnelle supplémentaire.
+
 ### DEV-002 — Feuille de route — VALIDATED
 
 E05.07 design system et conception ergonomique ; E05.08 landing responsive ; E05.09 accueil et connexion Android ; E05.10 harmonisation graphique ; E05.11 améliorations issues des références ; E06 recette fonctionnelle complète ; E07 installation, distribution et mises à jour multiplateformes ; E08 harmonisation finale. Cette feuille de route ne vaut pas autorisation d’exécution simultanée.
@@ -246,6 +278,14 @@ Mandatory references are Element X Android, Tchap X and PR #59, Twake Chat, Schi
 Tchap X MUST be capitalized for the elements already identified: PR #59, Compound, FeatureFlags, application customization, menus and build mechanisms. SchildiChat Next MUST be capitalized for existing studies on conversation customization and ergonomics. Twake Chat is a complementary reference for user journeys; its Flutter architecture MUST NOT be directly transposed without demonstrated study and compatibility. Signal is exclusively a visual and ergonomic reference, never a technical reference.
 
 For E05.11, every improvement MUST be linked to a verifiable source, an existing integration point, demonstrated compatibility and anti-regression criteria. Previous studies MUST be preserved. Demonstrated acquisitions MUST be distinguished from leads still requiring study; missing references MUST NOT be invented.
+
+### E05.09–E05.11 — Android consolidation — VERIFIED / PENDING
+
+The Android programme is published on `audit-e05-10-01` with the corresponding French register above. The listed SHAs are Git Android SHAs, not functional-recipe evidence. Static controls were performed without compilation; E06 recipes remain pending.
+
+### E06 — Functional acceptance matrix — PENDING
+
+The E06 matrix covers the AND-002 journeys: registration, account recovery, private conversations, groups, notifications, attachments, voice messages, audio calls and video calls. Each journey remains PENDING until independently tested and evidenced. This documentation entry authorizes no additional functional change.
 
 ### DEV-002 — Roadmap — VALIDATED
 
