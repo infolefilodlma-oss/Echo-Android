@@ -36,5 +36,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: echo-test-apk-${{ github.sha }}
-          path: app/build/outputs/apk/gplay/debug/*-universal-debug.apk
+          path: app/build/outputs/apk/gplay/debug/*-arm64-v8a-debug.apk
           if-no-files-found: error
