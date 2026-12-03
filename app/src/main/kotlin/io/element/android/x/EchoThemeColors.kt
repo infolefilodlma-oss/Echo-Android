@@ -9,26 +9,32 @@ package io.element.android.x
 import androidx.compose.ui.graphics.Color
 import io.element.android.compound.tokens.generated.SemanticColors
 
-/** Applies only the validated Echo light palette; all other tokens are preserved. */
+/** Applies the contractual Echo palette while preserving functional Compound roles. */
 internal fun SemanticColors.withEchoBranding(): SemanticColors = if (isLight) {
     copy(
-        bgActionPrimaryRest = Color(0xFF38306B),
-        bgAccentRest = Color(0xFF4A0050),
-        textActionAccent = Color(0xFF4A0050),
+        bgActionPrimaryRest = Color(0xFF13016F),
+        bgCanvasDefault = Color(0xFFFBF8FD),
+        bgCanvasDefaultLevel1 = Color(0xFFFFFFFF),
+        bgSubtlePrimary = Color(0xFFF3EFF8),
+        bgSubtleSecondary = Color(0xFFF3EFF8),
+        gradientActionStop1 = Color(0xFF13016F),
+        gradientActionStop2 = Color(0xFF13016F),
+        gradientActionStop3 = Color(0xFF13016F),
+        gradientActionStop4 = Color(0xFF13016F),
         textOnSolidPrimary = Color(0xFFFFFFFF),
-        gradientActionStop1 = Color(0xFF4A0050),
-        gradientActionStop2 = Color(0xFF4A0050),
-        gradientActionStop3 = Color(0xFF4A0050),
-        gradientActionStop4 = Color(0xFF4A0050),
-        gradientSubtleStop1 = Color(0xFF4A0050).copy(alpha = 0.08f),
-        gradientSubtleStop2 = Color(0xFF4A0050).copy(alpha = 0.06f),
-        gradientSubtleStop3 = Color(0xFF4A0050).copy(alpha = 0.04f),
-        gradientSubtleStop4 = Color(0xFF4A0050).copy(alpha = 0.02f),
-        gradientSubtleStop5 = Color(0xFF4A0050).copy(alpha = 0.01f),
-        gradientSubtleStop6 = Color.Transparent,
+        gradientSubtleStop1 = Color(0xFFE9E3F3),
+        gradientSubtleStop2 = Color(0xFFE9E3F3),
+        gradientSubtleStop3 = Color(0xFFFBF8FD),
+        gradientSubtleStop4 = Color(0xFFFBF8FD),
+        gradientSubtleStop5 = Color(0xFFFBF8FD),
+        gradientSubtleStop6 = Color(0xFFFBF8FD),
     )
 } else {
     copy(
+        gradientActionStop1 = Color(0xFF13016F),
+        gradientActionStop2 = Color(0xFF13016F),
+        gradientActionStop3 = Color(0xFF13016F),
+        gradientActionStop4 = Color(0xFF13016F),
         gradientSubtleStop1 = Color.Transparent,
         gradientSubtleStop2 = Color.Transparent,
         gradientSubtleStop3 = Color.Transparent,
