@@ -18,6 +18,7 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47386706576
           artifact-ids: 15867159092
+          merge-multiple: true
           path: candidate
       - name: Fetch the supported reference APK and verify both hashes
         run: |
