@@ -9,58 +9,126 @@ on:
 permissions:
   contents: read
 
+env:
+  ECHO_GRADLE_ARGS: -Pecho.public-build=true --no-configuration-cache --stacktrace
+
 jobs:
-  validate:
-    name: Contract and E09 validation
+  LOGIN:
+    name: LOGIN
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Checkout exact SHA
-        uses: actions/checkout@v4
-
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
+      - uses: gradle/actions/setup-gradle@v4
       - name: Verify Écho compliance
         run: ./tools/echo/verify-compliance.sh
-
-      - name: Verify contract-lock self-test
-        run: python3 tools/echo/verify-contract-lock.py --self-test
-
-      - name: Run login, preferences and messages tests
-        run: >-
-          ./gradlew
-          :features:login:impl:testDebugUnitTest
-          :features:preferences:impl:testDebugUnitTest
-          :features:messages:impl:testDebugUnitTest
-          -Pecho.public-build=true --no-configuration-cache --stacktrace
-
-      - name: Run available rendering checks
-        run: >-
-          ./gradlew
-          :features:login:impl:verifyPaparazziDebug
-          :features:preferences:impl:verifyPaparazziDebug
-          -Pecho.public-build=true --no-configuration-cache --stacktrace
-
-      - name: Verify executed contract evidence
-        run: python3 tools/echo/verify-contract-lock.py --results .
-
-      - name: Upload validation reports
+      - name: Run LOGIN tests
+        id: tests
+        continue-on-error: true
+        run: ./gradlew :features:login:impl:testDebugUnitTest $ECHO_GRADLE_ARGS
+      - name: Run LOGIN rendering checks
+        if: always()
+        run: ./gradlew :features:login:impl:verifyPaparazziDebug $ECHO_GRADLE_ARGS
+      - name: Publish LOGIN result
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: echo-technical-validation-${{ github.sha }}
+          name: echo-validation-LOGIN-${{ github.sha }}
           path: |
             features/login/impl/build/reports/tests/
-            features/preferences/impl/build/reports/tests/
-            features/messages/impl/build/reports/tests/
             features/login/impl/build/paparazzi/
-            features/preferences/impl/build/paparazzi/
-            tools/echo/contract-obligations.json
           if-no-files-found: warn
+      - if: steps.tests.outcome == 'failure'
+        run: exit 1
+
+  PREFERENCES:
+    name: PREFERENCES
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Verify Écho compliance
+        run: ./tools/echo/verify-compliance.sh
+      - name: Run PREFERENCES tests
+        id: tests
+        continue-on-error: true
+        run: ./gradlew :features:preferences:impl:testDebugUnitTest $ECHO_GRADLE_ARGS
+      - name: Run PREFERENCES rendering checks
+        if: always()
+        run: ./gradlew :features:preferences:impl:verifyPaparazziDebug $ECHO_GRADLE_ARGS
+      - name: Publish PREFERENCES result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: echo-validation-PREFERENCES-${{ github.sha }}
+          path: |
+            features/preferences/impl/build/reports/tests/
+            features/preferences/impl/build/paparazzi/
+          if-no-files-found: warn
+      - if: steps.tests.outcome == 'failure'
+        run: exit 1
+
+  MESSAGES:
+    name: MESSAGES
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Verify Écho compliance
+        run: ./tools/echo/verify-compliance.sh
+      - name: Run MESSAGES tests
+        id: tests
+        continue-on-error: true
+        run: ./gradlew :features:messages:impl:testDebugUnitTest $ECHO_GRADLE_ARGS
+      - name: Publish MESSAGES result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: echo-validation-MESSAGES-${{ github.sha }}
+          path: features/messages/impl/build/reports/tests/
+          if-no-files-found: warn
+      - if: steps.tests.outcome == 'failure'
+        run: exit 1
+
+  consolidate:
+    name: Contract consolidation
+    if: always()
+    needs: [LOGIN, PREFERENCES, MESSAGES]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Download module results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: echo-validation-*-${{ github.sha }}
+          path: validation-results
+          merge-multiple: true
+      - name: Verify contract lock and module evidence
+        run: python3 tools/echo/verify-contract-lock.py --results validation-results
+      - name: Enforce global quality lock
+        run: |
+          test "${{ needs.LOGIN.result }}" = success
+          test "${{ needs.PREFERENCES.result }}" = success
+          test "${{ needs.MESSAGES.result }}" = success

@@ -19,6 +19,6 @@ class DefaultOnBoardingLogoResIdProviderTest : RobolectricTest() {
         val context = InstrumentationRegistry.getInstrumentation().context
         val sut = DefaultOnBoardingLogoResIdProvider(context)
         val result = sut.get()
-        assertThat(result).isNull()
+        assertThat(result).isNotNull()
     }
 }

@@ -352,7 +352,7 @@ class OnBoardingPresenterTest {
                 assertThat(it.defaultAccountProvider).isEqualTo(
                     AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL)
                 )
-                assertThat(accountProviderDataSource.flow.first()).isEqualTo(matrixOrgAccountProvider)
+                assertThat(accountProviderDataSource.flow.first()).isEqualTo(AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL))
                 it.eventSink(OnBoardingEvent.OnSignIn(AccountProvider.Generic(A_HOMESERVER_URL_2)))
                 skipItems(1) // Loading
                 // Account data source has been updated

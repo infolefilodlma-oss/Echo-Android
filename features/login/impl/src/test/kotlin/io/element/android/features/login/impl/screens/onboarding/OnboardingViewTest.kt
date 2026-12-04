@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runAndroidComposeUiTest
 import com.google.testing.junit.testparameterinjector.KotlinTestParameters.namedTestValues
 import com.google.testing.junit.testparameterinjector.TestParameter
@@ -55,7 +56,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
         val signUp = onNodeWithText(context.getString(R.string.screen_onboarding_sign_up)).getBoundsInRoot()
         val qr = onNodeWithText(context.getString(R.string.echo_sign_in_with_qr_code)).getBoundsInRoot()
         val about = onNodeWithText(context.getString(R.string.echo_information_about_echo)).getBoundsInRoot()
-        val support = onNodeWithText(context.getString(R.string.echo_support_le_fil)).getBoundsInRoot()
+        val support = onNodeWithText(context.getString(R.string.echo_support_le_fil)).performScrollTo().getBoundsInRoot()
         check(signIn.top < signUp.top)
         check(signUp.top < qr.top)
         check(qr.top < about.top)
@@ -132,7 +133,7 @@ class OnboardingViewTest : RobolectricTestParameter() {
                 ),
                 onSignInWithQrCode = callback,
             )
-            clickOn(R.string.echo_sign_in_with_qr_code)
+            clickOn(R.string.screen_onboarding_sign_in_with_qr_code)
         }
     }
 
@@ -186,13 +187,13 @@ class OnboardingViewTest : RobolectricTestParameter() {
         val eventSink = EventsRecorder<OnBoardingEvent>()
         setOnboardingView(
             state = anOnBoardingState(
-                defaultAccountProvider = AccountProvider.Generic("element.io"),
+                defaultAccountProvider = AccountProvider.Generic("talk.le-fil.net"),
                 eventSink = eventSink,
             ),
         )
-        val buttonText = activity!!.resources.getString(R.string.screen_onboarding_sign_in_to, "element.io")
+        val buttonText = activity!!.resources.getString(R.string.echo_sign_in)
         onNodeWithText(buttonText).performClick()
-        eventSink.assertSingle(OnBoardingEvent.OnSignIn(AccountProvider.Generic("element.io")))
+        eventSink.assertSingle(OnBoardingEvent.OnSignIn(AccountProvider.Generic("talk.le-fil.net")))
     }
 
     @Test
