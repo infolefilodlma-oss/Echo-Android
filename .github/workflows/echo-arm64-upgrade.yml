@@ -2,7 +2,9 @@ name: Écho ARM64 upgrade in Android Emulator
 on:
   push:
     branches: [qa/echo-registration-20261204]
-    paths: ['.github/workflows/echo-arm64-upgrade.yml']
+    paths:
+      - '.github/workflows/echo-arm64-upgrade.yml'
+      - '.github/workflows/scripts/echo-registration-smoke.py'
 permissions:
   actions: read
   contents: read
