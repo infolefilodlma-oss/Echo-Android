@@ -43,9 +43,10 @@ jobs:
             adb shell getprop ro.product.cpu.abilist | grep -w arm64-v8a
             adb install previous.apk
             adb shell dumpsys package net.lefil.echo.debug | grep 'firstInstallTime=' > previous-install.txt
+            adb shell 'run-as net.lefil.echo.debug sh -c "echo echo-upgrade-check > echo-upgrade-marker"'
             adb install -r candidate/app-gplay-arm64-v8a-debug.apk
             adb shell dumpsys package net.lefil.echo.debug | grep 'firstInstallTime=' > current-install.txt
-            diff -u previous-install.txt current-install.txt
+            adb shell run-as net.lefil.echo.debug cat echo-upgrade-marker | tr -d '\r' | grep -Fx echo-upgrade-check
             adb shell monkey -p net.lefil.echo.debug -c android.intent.category.LAUNCHER 1
             python3 .github/workflows/scripts/echo-registration-smoke.py
       - uses: actions/upload-artifact@v4
