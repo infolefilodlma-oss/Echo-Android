@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
+import io.element.android.appconfig.MatrixConfiguration
 import io.element.android.features.enterprise.api.EnterpriseService
 import io.element.android.features.login.impl.accountprovider.AccountProviderDataSource
 import io.element.android.features.login.impl.changeserver.ChangeServerEvent
@@ -104,13 +105,24 @@ class ConfirmAccountProviderPresenter(
                 loginModeState.eventSink(
                     LoginModeEvent.Submit(
                         isAccountCreation = params.isAccountCreation,
-                        homeserverUrl = latestSubmittedAccountProvider.orEmpty().trim(),
+                        homeserverUrl = latestSubmittedAccountProvider.orEmpty().trim()
+                            .ifEmpty { MatrixConfiguration.ECHO_HOMESERVER_URL },
                         resolvedHomeserverUrl = null,
                         loginHint = latestSubmittedLoginHint,
                         preConfiguredDetails = homeServerDetails,
                     )
                 )
             }
+        }
+
+        // Écho has one approved homeserver. Validate it through the native change-server
+        // mechanism, while keeping the native Matrix authentication flow unchanged.
+        LaunchedEffect(Unit) {
+            changeServerState.eventSink(
+                ChangeServerEvent.ChangeServer(
+                    AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL)
+                )
+            )
         }
 
         fun handleEvent(event: ConfirmAccountProviderEvent) {
