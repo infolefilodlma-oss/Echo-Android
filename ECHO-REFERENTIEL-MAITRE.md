@@ -370,6 +370,14 @@ The v1.1 director programme is the single operational roadmap. Its complete read
 
 2026-12-04: GitHub build `47305196521`, source SHA `451b8a00551e24771c9633160896cb2f95979b3b`. APK `net.lefil.echo.debug`, version `26.11.1`, versionCode `202611012`, ABI `arm64-v8a`, size `178602866` bytes, SHA-256 `515da005d322a7d2026f6b5a17858d3d4d7a400d42a1223297531685e34f7e72`. Official Build Tools r35 `apksigner`: v2 valid, signer certificate SHA-256 `b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`, compatible with E09.01ter. GitHub Releases download was verified with the same SHA. Release: `https://github.com/infolefilodlma-oss/Echo-Android/releases/tag/e09.03-recette`; direct link: `https://github.com/infolefilodlma-oss/Echo-Android/releases/download/e09.03-recette/app-gplay-arm64-v8a-debug.apk`. This evidence is not the E06/E07/E08 functional recipe nor final distribution approval.
 
+### DOC-010 — Référence sanctuarisée E09.03 — VERIFIED / PROTECTED
+
+E09.03 est la base Android acceptée de maintenance évolutive : source `451b8a00551e24771c9633160896cb2f95979b3b`, validation `47304245102`, fabrication `47305196521`, APK ARM64 `net.lefil.echo.debug` version `26.11.1` / versionCode `202611012`, SHA-256 `515da005d322a7d2026f6b5a17858d3d4d7a400d42a1223297531685e34f7e72`, certificat `b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`. Les corrections UXA-02/UXA-14 acceptées, la signature et la procédure complète de fabrication, vérification Build Tools r35/apksigner, publication et téléchargement sont protégées. Les recettes fonctionnelles E06/E07/E08 non exécutées, UXA-05, UXA-09, UXA-10, UXA-12, UXA-15 et UXA-16 restent distinctes et ouvertes selon la RTM. Toute intervention future doit démontrer un différentiel minimal depuis E09.03 ; aucune recette technique ne clôt une recette fonctionnelle.
+
+### DOC-010 — Sanctuarized E09.03 reference — VERIFIED / PROTECTED
+
+E09.03 is the accepted Android maintenance baseline: source `451b8a00551e24771c9633160896cb2f95979b3b`, validation `47304245102`, build `47305196521`, ARM64 APK `net.lefil.echo.debug` version `26.11.1` / versionCode `202611012`, SHA-256 `515da005d322a7d2026f6b5a17858d3d4d7a400d42a1223297531685e34f7e72`, certificate `b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`. Accepted UXA-02/UXA-14 corrections, signing, and the complete Build Tools r35/apksigner build, verification, publication and download procedure are protected. Unexecuted E06/E07/E08 functional recipes, UXA-05, UXA-09, UXA-10, UXA-12, UXA-15 and UXA-16 remain separate and open under the RTM. Future work must prove a minimal differential from E09.03; technical evidence does not close a functional recipe.
+
 ## Initial change log
 
 ### E05.08 — Déploiement public — VERIFIED / PARTIAL
@@ -390,6 +398,7 @@ The v1.1 director programme is the single operational roadmap. Its complete read
 | 1.0.7 | 2026-12-04 | Programme directeur v1.1: permanent governance, incremental maintenance, technical prechecks, sixteen-UXA exhaustiveness, product decisions, anti-looping and single delivery path; bilingual capitalization | Project-owner v1.1 capitalization request | VALIDATED / PROTECTED |
 | 1.0.8 | 2026-12-04 | E09.02 ARM64 test APK delivery, cryptographic verification against E09.01ter, GitHub Release and direct-download evidence | Project-owner E09 delivery request | VERIFIED / PENDING |
 | 1.0.9 | 2026-12-04 | E09.03 UXA-02/UXA-14 ARM64 test APK delivery, cryptographic verification, GitHub Release and direct-download evidence | Project-owner E09.03 delivery request | VERIFIED / PENDING |
+| 1.1.0 | 2026-12-04 | E09.03 accepted as the sanctuarized Android maintenance baseline; source, APK, signature, procedure and accepted UXA-02/UXA-14 corrections protected; pending functional recipes explicitly separated | Project-owner E09.03 sanctuarization request | VERIFIED / PROTECTED |
 
 ### E08 — Contrôle de clôture contractuel (2026-12-03)
 

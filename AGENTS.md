@@ -8,6 +8,10 @@ Le programme commande l’ordre des travaux, leur périmètre et leurs condition
 doit identifier le lot, l’exigence UXA, les acquis protégés, le différentiel minimal et les critères de clôture.
 La maintenance évolutive est incrémentale ; aucune extension de périmètre sans autorisation explicite.
 
+## Référence sanctuarisée E09.03
+
+La dernière base Android acceptée est E09.03, commit `451b8a00551e24771c9633160896cb2f95979b3b`. L’APK, le certificat, la procédure de fabrication/vérification/livraison et les corrections UXA-02/UXA-14 acceptées sont protégés par les preuves du programme et du référentiel maître. Toute mission doit repartir de cette base, sans reconstruction ni redécouverte des acquis, et distinguer les recettes fonctionnelles encore PENDING.
+
 > **Repo:** `element-hq/element-x-android` — Android Matrix client (Compose UI + `matrix-rust-sdk`).
 
 ---

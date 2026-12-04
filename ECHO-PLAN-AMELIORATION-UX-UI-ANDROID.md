@@ -301,6 +301,18 @@ L’obligation de lecture préalable du programme directeur est inscrite dans `C
 
 Historique v1.1 : ajout de la gouvernance permanente, des responsabilités Build Engineer/Direction technique, de la maintenance incrémentale, du contrôle préalable des symboles et tâches, de l’exhaustivité RTM, des décisions produit capitalisées, de l’anti-moulinage et du parcours unique de livraison. Origine : décision explicite du responsable du projet. Statut : VALIDATED / PROTECTED.
 
+### 18.10 Référence sanctuarisée E09.03 — 2026-12-04
+
+E09.03 est la nouvelle base de maintenance évolutive acceptée par le responsable. Code source : commit `451b8a00551e24771c9633160896cb2f95979b3b`, branche `e08-integration-consolidated`. APK de recette : package `net.lefil.echo.debug`, version `26.11.1`, versionCode `202611012`, ABI `arm64-v8a`, SHA-256 `515da005d322a7d2026f6b5a17858d3d4d7a400d42a1223297531685e34f7e72`. Certificat signataire SHA-256 `b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`, compatible avec E09.01ter. La validation `47304245102`, la fabrication `47305196521`, la vérification Build Tools r35/apksigner, la release GitHub et le téléchargement direct sont les preuves de référence.
+
+Sont acceptés et protégés : les corrections UXA-02/UXA-14 de typographie locale, d’identité Écho, de suppression du sous-titre Matrix et de réutilisation du logo officiel, ainsi que les comptes, sessions, données, destinations réseau, identifiants Matrix, mécanismes techniques, signature et procédure de fabrication/livraison. Toute intervention future repart de cette référence et n’en reconstruit ni les mécanismes ni les preuves.
+
+Restent à démontrer séparément : les recettes fonctionnelles E06/E07/E08 non exécutées, UXA-05 (guide à finaliser/publier), UXA-09, UXA-10, UXA-12, UXA-15 et UXA-16 selon la RTM. La validation technique et la fabrication ne valent pas recette fonctionnelle complète ni autorisation de distribution définitive aux adhérents.
+
+### 18.11 Règle de reprise E09.03
+
+Toute mission ultérieure doit identifier explicitement son écart par rapport à E09.03, préserver cette base et ses preuves, et éviter toute reconstruction ou redécouverte des acquis. Toute divergence de SHA, signature, APK ou documentation doit être signalée avant écriture. Aucun Gradle, émulateur ou APK n’est exécuté sur le VPS.
+
 ### Addendum E08-A — préparation du différentiel typographique (2026-12-03)
 Les quatre cibles provisoires UXA-02 sont retenues pour comparaison hors application : Heading XL `30/36 sp`, LG `25/30 sp`, MD `20/24 sp`, SM `18/22 sp`. SemiBold est privilégié pour les titres concernés et Medium pour les intitulés secondaires concernés, sans modification globale des graisses. Les tailles des messages, textes courants, noms, aperçus et horaires restent inchangées. Les points d'intégration sont les tokens Compound générés et leur mapping `CompoundTypography`; aucune valeur applicative n'est modifiée à ce stade. UXA-03 et UXA-09 restent soumis aux contrôles clair/sombre/noir, contraste, texte à 200 %, petits écrans, zones tactiles et absence de troncature. Référence de préparation : `E08-A-02-COMPARATIFS-VISUELS.md`; état : PROPOSED/PENDING, intégration conditionnée aux portes E06/E07 et au contrôle indépendant.
 
