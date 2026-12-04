@@ -394,6 +394,14 @@ La présentation publique de la release stable actuelle est « Le Fil Écho — 
 
 The current stable release is publicly presented as “Le Fil Écho — Version 1.0.0”. E09.03 remains its internal technical reference; the technical tag, APK, signature, filename and permanent URL remain unchanged. The public convention is permanent: `1.0.1` for a correction, `1.1.0` for a functional evolution and `2.0.0` for a major evolution. This convention does not change internal technical identifiers.
 
+### DOC-013 — Page officielle d’installation Écho — VERIFIED / PROTECTED
+
+La page indépendante d’installation est publiée à `https://echo.le-fil.net/installation-echo.html`. Elle reprend la structure d’accompagnement Atrium sans modifier Atrium ; le bouton orange « Installer Écho » de la landing effectivement servie (`/accueil/`) est le seul raccordement modifié et pointe vers cette page. Les quatre parcours sont Windows, Mac, Android et iPhone/iPad. Windows et Mac décrivent uniquement l’installation Web réellement disponible ; iPhone/iPad décrit l’ajout à l’écran d’accueil depuis Safari ; Android utilise exclusivement le lien officiel permanent `https://github.com/infolefilodlma-oss/Echo-Android/releases/latest/download/app-gplay-arm64-v8a-debug.apk`, contrôlé publiquement avec le fichier `app-gplay-arm64-v8a-debug.apk`. La recette Chromium a été exécutée aux largeurs 390, 768 et 1280 px ; les captures sont conservées dans `/home/philippea/backups/echo-e07-installation-20261204T1025/`. SHA-256 de la page servie : `385726024cd5809f092d4f8a494d11ae77702ea21d94b16421ed3e441a0b9d5d`. Atrium est resté strictement inchangé, SHA-256 `aa83555522961e01b9d9fda0970114dd71bc39f5d00f3b6816d33a14963c1edd`.
+
+### DOC-013 — Official Écho installation page — VERIFIED / PROTECTED
+
+The independent installation page is published at `https://echo.le-fil.net/installation-echo.html`. It reuses the Atrium guidance structure without modifying Atrium; the orange “Installer Écho” button in the effectively served landing page (`/accueil/`) is the only changed connection and points to this page. The four paths are Windows, Mac, Android and iPhone/iPad. Windows and Mac describe only the available Web installation; iPhone/iPad describes adding the Web access to the Safari home screen; Android uses exclusively the permanent official link `https://github.com/infolefilodlma-oss/Echo-Android/releases/latest/download/app-gplay-arm64-v8a-debug.apk`, publicly checked with the filename `app-gplay-arm64-v8a-debug.apk`. Chromium checks ran at widths 390, 768 and 1280 px; screenshots are stored in `/home/philippea/backups/echo-e07-installation-20261204T1025/`. Served-page SHA-256: `385726024cd5809f092d4f8a494d11ae77702ea21d94b16421ed3e441a0b9d5d`. Atrium remained strictly unchanged, SHA-256 `aa83555522961e01b9d9fda0970114dd71bc39f5d00f3b6816d33a14963c1edd`.
+
 ## Initial change log
 
 ### E05.08 — Déploiement public — VERIFIED / PARTIAL
@@ -417,6 +425,7 @@ The current stable release is publicly presented as “Le Fil Écho — Version 
 | 1.1.0 | 2026-12-04 | E09.03 accepted as the sanctuarized Android maintenance baseline; source, APK, signature, procedure and accepted UXA-02/UXA-14 corrections protected; pending functional recipes explicitly separated | Project-owner E09.03 sanctuarization request | VERIFIED / PROTECTED |
 | 1.1.1 | 2026-12-04 | E09.03 promoted to official stable Latest release; permanent APK filename and public latest-download URL verified by SHA-256 | Project-owner permanent official distribution request | VERIFIED / PROTECTED |
 | 1.1.2 | 2026-12-04 | Official release presentation renamed to Le Fil Écho — Version 1.0.0; public semantic versioning convention capitalized without changing technical identifiers or APK | Project-owner public versioning request | VERIFIED / PROTECTED |
+| 1.1.3 | 2026-12-04 | E07 official independent installation page published; landing button connected; Android permanent link and responsive checks at 390/768/1280 documented; Atrium protected unchanged | Project-owner E07 installation-page request | VERIFIED / PROTECTED |
 
 ### E08 — Contrôle de clôture contractuel (2026-12-03)
 
