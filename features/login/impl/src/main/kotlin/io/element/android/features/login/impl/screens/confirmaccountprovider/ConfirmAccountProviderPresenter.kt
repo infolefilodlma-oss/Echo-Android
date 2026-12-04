@@ -46,6 +46,7 @@ class ConfirmAccountProviderPresenter(
 ) : Presenter<ConfirmAccountProviderState> {
     data class Params(
         val isAccountCreation: Boolean,
+        val useFixedEchoProvider: Boolean = false,
     )
 
     @AssistedFactory
@@ -117,12 +118,14 @@ class ConfirmAccountProviderPresenter(
 
         // Écho has one approved homeserver. Validate it through the native change-server
         // mechanism, while keeping the native Matrix authentication flow unchanged.
-        LaunchedEffect(Unit) {
-            changeServerState.eventSink(
-                ChangeServerEvent.ChangeServer(
-                    AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL)
+        if (params.useFixedEchoProvider) {
+            LaunchedEffect(Unit) {
+                changeServerState.eventSink(
+                    ChangeServerEvent.ChangeServer(
+                        AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL)
+                    )
                 )
-            )
+            }
         }
 
         fun handleEvent(event: ConfirmAccountProviderEvent) {

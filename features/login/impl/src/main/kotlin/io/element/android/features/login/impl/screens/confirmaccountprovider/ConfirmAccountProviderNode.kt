@@ -39,6 +39,7 @@ class ConfirmAccountProviderNode(
     private val presenter = presenterFactory.create(
         ConfirmAccountProviderPresenter.Params(
             isAccountCreation = inputs.isAccountCreation,
+            useFixedEchoProvider = true,
         )
     )
 
