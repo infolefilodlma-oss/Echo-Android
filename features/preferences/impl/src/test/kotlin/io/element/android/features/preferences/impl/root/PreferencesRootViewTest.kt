@@ -437,7 +437,7 @@ class PreferencesRootViewTest : RobolectricTest() {
                     callback()
                 },
             )
-        onNodeWithText(activity!!.resources.getString(R.string.echo_preferences_advanced_settings)).performScrollTo().performClick()
+        onNodeWithText(activity!!.getString(R.string.echo_preferences_advanced_settings)).performScrollTo().performClick()
         }
     }
 }

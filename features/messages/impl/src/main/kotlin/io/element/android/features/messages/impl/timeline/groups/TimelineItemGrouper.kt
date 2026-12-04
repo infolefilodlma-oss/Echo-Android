@@ -39,7 +39,7 @@ class TimelineItemGrouper {
         from.forEach { timelineItem ->
             if (timelineItem is TimelineItem.Event && timelineItem.canBeGrouped()) {
                 val category = timelineItem.groupableStateEventOrNull()
-                if (currentGroup.isNotEmpty() && currentGroupCategory != category && (currentGroupCategory != null || category != null)) {
+                if (currentGroup.isNotEmpty() && (currentGroupCategory == null) != (category == null)) {
                     result.addGroup(groupIds, currentGroup)
                     currentGroup.clear()
                 }
