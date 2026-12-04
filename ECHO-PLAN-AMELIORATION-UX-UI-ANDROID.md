@@ -250,3 +250,53 @@ Pour chaque prompt : objectif unique, acquis, état actuel/cible/différentiel, 
 ### E. Prochaine action contractuelle — P0
 Synchroniser ce fichier exact sur /home/philippea/lefil-echo-pilotage/ hors Web. Le VPS reste maître. Si copie antérieure locale identique à une version connue, sauvegarder hors Web puis actualiser ; si divergence inexpliquée, préserver et signaler sans écrasement. Vérifier SHA-256 des deux copies et les droits. Si nécessaire rattacher le plan au référentiel maître en conservant toutes ses décisions et en appliquant DOC-003/005 : changement minimal, français/anglais, historique, VPS puis miroir exact. Ne pas modifier le maître si la référence est déjà suffisante. Lire les résultats acquis E06 et UXA-12/prompt 02 s'ils existent ; indiquer la première preuve manquante, sans relancer prompt 01 ni refaire les identités YunoHost. Aucun changement de code, compte, configuration ni build dans P0.
 Historique v1.0 : consolidation des 16 exigences et de leurs dépendances, mandat de conduite confirmé. Publication GitHub et synchronisation VPS à tracer séparément. 
+
+## 18. Programme directeur v1.1 — gouvernance permanente et maintenance évolutive — 2026-12-04
+
+### 18.1 Gouvernance permanente
+
+Ce programme directeur constitue la feuille de route opérationnelle unique. Sa lecture intégrale est obligatoire avant toute intervention, avec le référentiel maître, la RTM, `CLAUDE.md` et `AGENTS.md`. Chaque mission identifie le lot existant, l’exigence UXA, les acquis protégés, le différentiel strictement nécessaire et les critères de clôture. Aucun programme concurrent ni aucune extension de périmètre sans autorisation explicite.
+
+### 18.2 Compétences mobilisées et responsabilités
+
+ChatGPT assume les fonctions de Product Designer senior, Architecte logiciel senior, Ingénieur senior des exigences, Ingénieur QA senior, Build Engineer senior Android/Kotlin/Gradle et Directeur technique de livraison. ChatGPT définit les solutions et contrôle indépendamment leur réalisation. Codex exécute les contrats autorisés. Le responsable du projet conserve les arbitrages et la validation finale.
+
+### 18.3 Maintenance évolutive
+
+La dernière base fonctionnelle et toutes les améliorations acquises sont préservées. Les interventions sont des différentiels minimaux. Il est interdit de reconstruire, restructurer ou remplacer un mécanisme fonctionnel sans nécessité démontrée et autorisation. Aucune remise à niveau générale des tests historiques Element X : seules les anomalies liées au périmètre Écho et à sa validation sont corrigées.
+
+### 18.4 Contrôle technique préalable
+
+Avant publication, contrôler les imports, références, types, signatures, ressources, constructeurs, dépendances, appelants et tâches Gradle réellement disponibles. Réutiliser les mécanismes natifs vérifiés ; ne jamais inventer de symbole ni de tâche de compilation. Regrouper les corrections connues avant toute nouvelle validation.
+
+### 18.5 Exhaustivité et qualité
+
+La RTM des seize exigences UXA et ses obligations élémentaires sont maintenues. Chaque obligation est distinguée entre conception validée, code intégré, test préparé, test exécuté et recette réussie. Le verrou qualité est préservé. Aucune mission n’est déclarée terminée avec une obligation manquante ou une non-conformité non traitée ; aucun report n’est décidé autonomement.
+
+### 18.6 Décisions produit capitalisées
+
+`Soutenir Le Fil` n’a que deux emplacements : avant connexion sur l’accueil, sous À propos d’Écho ; après connexion dans les paramètres personnels, section Informations. URL unique : `https://le-fil.net/soutenir.html`. Aucun lien supplémentaire dans le menu des conversations. Les décisions validées sur la typographie, les bulles, le fournisseur unique, les paramètres, les contacts, les invitations, les événements système et la désactivation des statistiques facultatives sont préservées. UXA-05 reste à finaliser et publier selon le programme ; UXA-12 réutilise les identités existantes sans recréation de comptes ni migration. Les reports autorisés et leurs conditions de reprise restent inchangés.
+
+### 18.7 Anti-moulinage
+
+Aucune relance identique ni compilation destinée à découvrir une erreur déterministe évitable. Tous les résultats disponibles sont exploités avant correction et les validations redondantes sont évitées. Si une même cause persiste après deux corrections ciblées, le blocage est isolé et transmis à ChatGPT pour arbitrage technique. Les travaux indépendants sont poursuivis séparément.
+
+### 18.8 Parcours unique jusqu’à la livraison
+
+1. Stabiliser les corrections engagées.
+2. Contrôler la couverture des seize exigences.
+3. Achever les obligations résiduelles autorisées.
+4. Valider techniquement le SHA consolidé sur GitHub.
+5. Obtenir l’autorisation de fabrication.
+6. Fabriquer un APK consolidé et contrôler sa compatibilité de mise à jour.
+7. Réaliser les recettes E06/E07/E08 restantes.
+8. Finaliser le guide et les accès prévus.
+9. Obtenir la validation définitive du responsable.
+
+Les preuves suffisantes ne sont pas refaites sauf risque de régression. Comptes, sessions, données, clés et signatures sont préservés. Aucun Gradle ni émulateur sur le VPS ; la distribution est exclusivement GitHub Releases.
+
+### 18.9 Capitalisation obligatoire
+
+L’obligation de lecture préalable du programme directeur est inscrite dans `CLAUDE.md` et `AGENTS.md`. Le référentiel maître est actualisé selon le protocole bilingue existant ; les documents antérieurs sont sauvegardés. VPS et GitHub sont synchronisés avec contrôle des empreintes SHA-256. Toute divergence inexpliquée est préservée et signalée, jamais écrasée. La mission engagée se poursuit sans recommencer les travaux acquis.
+
+Historique v1.1 : ajout de la gouvernance permanente, des responsabilités Build Engineer/Direction technique, de la maintenance incrémentale, du contrôle préalable des symboles et tâches, de l’exhaustivité RTM, des décisions produit capitalisées, de l’anti-moulinage et du parcours unique de livraison. Origine : décision explicite du responsable du projet. Statut : VALIDATED / PROTECTED.

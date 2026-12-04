@@ -1,5 +1,13 @@
 # AGENTS.md — Element X Android
 
+## Priorité documentaire Écho
+
+Avant toute intervention dans le périmètre Écho, lire intégralement le programme directeur
+`ECHO-PLAN-AMELIORATION-UX-UI-ANDROID.md`, puis le référentiel maître, la RTM, `CLAUDE.md` et `AGENTS.md`.
+Le programme commande l’ordre des travaux, leur périmètre et leurs conditions de clôture. Toute intervention
+doit identifier le lot, l’exigence UXA, les acquis protégés, le différentiel minimal et les critères de clôture.
+La maintenance évolutive est incrémentale ; aucune extension de périmètre sans autorisation explicite.
+
 > **Repo:** `element-hq/element-x-android` — Android Matrix client (Compose UI + `matrix-rust-sdk`).
 
 ---
