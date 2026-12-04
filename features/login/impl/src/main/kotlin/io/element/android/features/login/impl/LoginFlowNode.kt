@@ -73,6 +73,10 @@ class LoginFlowNode(
     buildContext = buildContext,
     plugins = plugins,
 ) {
+    private companion object {
+        const val ECHO_REGISTRATION_URL = "https://echo.le-fil.net/#/register"
+    }
+
     data class Params(
         val accountProvider: String?,
         val loginHint: String?,
@@ -157,9 +161,10 @@ class LoginFlowNode(
             is NavTarget.OnBoarding -> {
                 val callback = object : OnBoardingNode.Callback {
                     override fun navigateToSignUpFlow() {
-                        backstack.push(
-                            NavTarget.ConfirmAccountProvider(isAccountCreation = true)
-                        )
+                        // Account creation is handled by the official Écho Web UIA flow.
+                        // Returning to this activity leaves the native sign-in action available;
+                        // no provider-selection screen or Matrix session import is involved.
+                        activity?.openUrlInChromeCustomTab(null, darkTheme, ECHO_REGISTRATION_URL)
                     }
 
                     override fun navigateToSignInFlow(mustChooseAccountProvider: Boolean) {
