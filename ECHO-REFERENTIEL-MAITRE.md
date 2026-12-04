@@ -386,6 +386,14 @@ La release stable officielle GitHub `e09.03` est désignée Latest et réutilise
 
 The official stable GitHub release `e09.03` is marked Latest and reuses the validated E09.03 APK without recompilation, with the permanent filename `app-gplay-arm64-v8a-debug.apk`. The permanent public URL for this baseline is `https://github.com/infolefilodlma-oss/Echo-Android/releases/latest/download/app-gplay-arm64-v8a-debug.apk`. Public download was verified; size is `178602866` bytes and SHA-256 is `515da005d322a7d2026f6b5a17858d3d4d7a400d42a1223297531685e34f7e72`, identical to the local E09.03 APK. Test releases must not automatically replace this official release; every future validated version must explicitly publish the same filename and verify the permanent alias.
 
+### DOC-012 — Versionnement public — VERIFIED / PROTECTED
+
+La présentation publique de la release stable actuelle est « Le Fil Écho — Version 1.0.0 ». E09.03 demeure sa référence technique interne ; le tag technique, l’APK, la signature, le nom de fichier et l’URL permanente restent inchangés. La convention publique est définitive : `1.0.1` pour une correction, `1.1.0` pour une évolution fonctionnelle et `2.0.0` pour une évolution majeure. Cette convention ne modifie pas les identifiants techniques internes.
+
+### DOC-012 — Public versioning — VERIFIED / PROTECTED
+
+The current stable release is publicly presented as “Le Fil Écho — Version 1.0.0”. E09.03 remains its internal technical reference; the technical tag, APK, signature, filename and permanent URL remain unchanged. The public convention is permanent: `1.0.1` for a correction, `1.1.0` for a functional evolution and `2.0.0` for a major evolution. This convention does not change internal technical identifiers.
+
 ## Initial change log
 
 ### E05.08 — Déploiement public — VERIFIED / PARTIAL
@@ -408,6 +416,7 @@ The official stable GitHub release `e09.03` is marked Latest and reuses the vali
 | 1.0.9 | 2026-12-04 | E09.03 UXA-02/UXA-14 ARM64 test APK delivery, cryptographic verification, GitHub Release and direct-download evidence | Project-owner E09.03 delivery request | VERIFIED / PENDING |
 | 1.1.0 | 2026-12-04 | E09.03 accepted as the sanctuarized Android maintenance baseline; source, APK, signature, procedure and accepted UXA-02/UXA-14 corrections protected; pending functional recipes explicitly separated | Project-owner E09.03 sanctuarization request | VERIFIED / PROTECTED |
 | 1.1.1 | 2026-12-04 | E09.03 promoted to official stable Latest release; permanent APK filename and public latest-download URL verified by SHA-256 | Project-owner permanent official distribution request | VERIFIED / PROTECTED |
+| 1.1.2 | 2026-12-04 | Official release presentation renamed to Le Fil Écho — Version 1.0.0; public semantic versioning convention capitalized without changing technical identifiers or APK | Project-owner public versioning request | VERIFIED / PROTECTED |
 
 ### E08 — Contrôle de clôture contractuel (2026-12-03)
 
