@@ -362,6 +362,14 @@ The v1.1 director programme is the single operational roadmap. Its complete read
 
 2026-12-04: GitHub build `47297464876`, source SHA `44d4217236b543a8449aad2d07d2966328fe4ae0`. APK `net.lefil.echo.debug`, version `26.11.1`, versionCode `202611012`, ABI `arm64-v8a`, size `178602866` bytes, SHA-256 `caa8abca25268eed442317049196aa1caf5fd07359d3f8d67a10c3fd6bde3bcb`. Official Build Tools r35 `apksigner`: v2 valid, signer certificate SHA-256 `b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`, identical to E09.01ter. GitHub Releases download was verified with the same SHA. Test release: `https://github.com/infolefilodlma-oss/Echo-Android/releases/tag/e09.02-recette`; direct link: `https://github.com/infolefilodlma-oss/Echo-Android/releases/download/e09.02-recette/app-gplay-arm64-v8a-debug.apk`. This evidence is not the E06/E07/E08 functional recipe nor final distribution approval.
 
+### REL-003 — E09.03 recette Android ARM64 — VERIFIED / FUNCTIONAL RECIPE PENDING
+
+2026-12-04 : fabrication GitHub `47305196521`, SHA source `451b8a00551e24771c9633160896cb2f95979b3b`. APK `net.lefil.echo.debug`, version `26.11.1`, versionCode `202611012`, ABI `arm64-v8a`, taille `178602866` octets, SHA-256 `515da005d322a7d2026f6b5a17858d3d4d7a400d42a1223297531685e34f7e72`. Build Tools officiels r35 `apksigner` : v2 valide, certificat signataire SHA-256 `b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`, compatible avec E09.01ter. Téléchargement GitHub Releases vérifié avec le même SHA. Release : `https://github.com/infolefilodlma-oss/Echo-Android/releases/tag/e09.03-recette`; lien direct : `https://github.com/infolefilodlma-oss/Echo-Android/releases/download/e09.03-recette/app-gplay-arm64-v8a-debug.apk`. Cette preuve ne vaut pas recette fonctionnelle E06/E07/E08 ni validation définitive aux adhérents.
+
+### REL-003 — E09.03 Android ARM64 test delivery — VERIFIED / FUNCTIONAL RECIPE PENDING
+
+2026-12-04: GitHub build `47305196521`, source SHA `451b8a00551e24771c9633160896cb2f95979b3b`. APK `net.lefil.echo.debug`, version `26.11.1`, versionCode `202611012`, ABI `arm64-v8a`, size `178602866` bytes, SHA-256 `515da005d322a7d2026f6b5a17858d3d4d7a400d42a1223297531685e34f7e72`. Official Build Tools r35 `apksigner`: v2 valid, signer certificate SHA-256 `b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`, compatible with E09.01ter. GitHub Releases download was verified with the same SHA. Release: `https://github.com/infolefilodlma-oss/Echo-Android/releases/tag/e09.03-recette`; direct link: `https://github.com/infolefilodlma-oss/Echo-Android/releases/download/e09.03-recette/app-gplay-arm64-v8a-debug.apk`. This evidence is not the E06/E07/E08 functional recipe nor final distribution approval.
+
 ## Initial change log
 
 ### E05.08 — Déploiement public — VERIFIED / PARTIAL
@@ -381,6 +389,7 @@ The v1.1 director programme is the single operational roadmap. Its complete read
 | 1.0.6 | 2026-12-03 | E09.03bis: Soutenir Le Fil restricted to the pre-login welcome and authenticated Preferences/Informations locations; RTM decomposed by elementary obligation; UXA-16 specific event grouping remains NON CONFORME because `Groupability.kt` is unchanged and no demonstration exists | Project-owner E09.03bis rectification request | VALIDATED / PENDING |
 | 1.0.7 | 2026-12-04 | Programme directeur v1.1: permanent governance, incremental maintenance, technical prechecks, sixteen-UXA exhaustiveness, product decisions, anti-looping and single delivery path; bilingual capitalization | Project-owner v1.1 capitalization request | VALIDATED / PROTECTED |
 | 1.0.8 | 2026-12-04 | E09.02 ARM64 test APK delivery, cryptographic verification against E09.01ter, GitHub Release and direct-download evidence | Project-owner E09 delivery request | VERIFIED / PENDING |
+| 1.0.9 | 2026-12-04 | E09.03 UXA-02/UXA-14 ARM64 test APK delivery, cryptographic verification, GitHub Release and direct-download evidence | Project-owner E09.03 delivery request | VERIFIED / PENDING |
 
 ### E08 — Contrôle de clôture contractuel (2026-12-03)
 
