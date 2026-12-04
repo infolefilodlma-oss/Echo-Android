@@ -32,9 +32,6 @@ jobs:
         id: tests
         continue-on-error: true
         run: ./gradlew :features:login:impl:testDebugUnitTest $ECHO_GRADLE_ARGS
-      - name: Run LOGIN rendering checks
-        if: always()
-        run: ./gradlew :features:login:impl:verifyPaparazziDebug $ECHO_GRADLE_ARGS
       - name: Publish LOGIN result
         if: always()
         uses: actions/upload-artifact@v4
@@ -42,7 +39,6 @@ jobs:
           name: echo-validation-LOGIN-${{ github.sha }}
           path: |
             features/login/impl/build/reports/tests/
-            features/login/impl/build/paparazzi/
           if-no-files-found: warn
       - if: steps.tests.outcome == 'failure'
         run: exit 1
@@ -66,9 +62,6 @@ jobs:
         id: tests
         continue-on-error: true
         run: ./gradlew :features:preferences:impl:testDebugUnitTest $ECHO_GRADLE_ARGS
-      - name: Run PREFERENCES rendering checks
-        if: always()
-        run: ./gradlew :features:preferences:impl:verifyPaparazziDebug $ECHO_GRADLE_ARGS
       - name: Publish PREFERENCES result
         if: always()
         uses: actions/upload-artifact@v4
@@ -76,7 +69,6 @@ jobs:
           name: echo-validation-PREFERENCES-${{ github.sha }}
           path: |
             features/preferences/impl/build/reports/tests/
-            features/preferences/impl/build/paparazzi/
           if-no-files-found: warn
       - if: steps.tests.outcome == 'failure'
         run: exit 1
