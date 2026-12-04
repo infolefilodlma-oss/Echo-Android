@@ -1,5 +1,12 @@
 # AGENTS.md — Element X Android
 
+## Priorité contractuelle Écho
+
+Pour toute intervention Écho, lire en priorité le programme directeur
+`/home/philippea/lefil-echo-pilotage/ECHO-PLAN-AMELIORATION-UX-UI-ANDROID.md`, version 1.0, section 17.
+Il commande l’ordre des travaux, leur périmètre et leurs conditions de clôture. Toute modification doit être rattachée à une exigence identifiée de ce programme.
+La maintenance évolutive est obligatoirement incrémentale ; aucune extension de périmètre n’est autorisée sans autorisation explicite.
+
 > **Repo:** `element-hq/element-x-android` — Android Matrix client (Compose UI + `matrix-rust-sdk`).
 
 ---
