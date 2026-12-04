@@ -38,7 +38,7 @@ def wait_for(predicate, description):
         except (ET.ParseError, subprocess.SubprocessError):
             continue
         match = predicate(nodes)
-        if match:
+        if match is not None and match is not False:
             return match
         time.sleep(2)
     raise AssertionError(description)
