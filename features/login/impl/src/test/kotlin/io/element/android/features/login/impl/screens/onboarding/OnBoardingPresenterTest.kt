@@ -29,8 +29,6 @@ import io.element.android.libraries.matrix.test.AN_ACCOUNT_PROVIDER
 import io.element.android.libraries.matrix.test.AN_ACCOUNT_PROVIDER_2
 import io.element.android.libraries.matrix.test.AN_ACCOUNT_PROVIDER_3
 import io.element.android.libraries.matrix.test.AN_EXCEPTION
-import io.element.android.libraries.matrix.test.A_HOMESERVER_URL
-import io.element.android.libraries.matrix.test.A_HOMESERVER_URL_2
 import io.element.android.libraries.matrix.test.A_LOGIN_HINT
 import io.element.android.libraries.matrix.test.accountprovider.anAccountProviderManaged
 import io.element.android.libraries.matrix.test.auth.FakeMatrixAuthenticationService
@@ -95,7 +93,7 @@ class OnBoardingPresenterTest {
             assertThat(initialState.defaultAccountProvider).isNull()
             assertThat(initialState.canLoginWithQrCode).isFalse()
             assertThat(initialState.productionApplicationName).isEqualTo("B")
-            assertThat(initialState.canCreateAccount).isEqualTo(OnBoardingConfig.CAN_CREATE_ACCOUNT)
+            assertThat(initialState.canCreateAccount).isFalse()
             assertThat(initialState.canReportBug).isFalse()
             assertThat(initialState.isAddingAccount).isFalse()
             val finalState = awaitItem()
@@ -222,7 +220,7 @@ class OnBoardingPresenterTest {
             ),
         )
         presenter.test {
-            skipItems(3)
+            skipItems(1)
             awaitItem().also {
                 assertThat(it.defaultAccountProvider).isNull()
                 assertThat(it.canLoginWithQrCode).isTrue()
@@ -333,7 +331,7 @@ class OnBoardingPresenterTest {
         val accountProviderDataSource = anAccountProviderDataSource()
         val presenter = createPresenter(
             params = OnBoardingNode.Params(
-                accountProvider = A_HOMESERVER_URL,
+                accountProvider = null,
                 loginHint = A_LOGIN_HINT,
                 showBackButton = false,
             ),
@@ -347,16 +345,16 @@ class OnBoardingPresenterTest {
             accountProviderDataSource = accountProviderDataSource,
         )
         presenter.test {
-            skipItems(3)
+            skipItems(1)
             awaitItem().also {
                 assertThat(it.defaultAccountProvider).isEqualTo(
                     AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL)
                 )
                 assertThat(accountProviderDataSource.flow.first()).isEqualTo(AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL))
-                it.eventSink(OnBoardingEvent.OnSignIn(AccountProvider.Generic(A_HOMESERVER_URL_2)))
+                it.eventSink(OnBoardingEvent.OnSignIn(AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL)))
                 skipItems(1) // Loading
                 // Account data source has been updated
-                assertThat(accountProviderDataSource.flow.first()).isEqualTo(AccountProvider.Generic(A_HOMESERVER_URL_2))
+                assertThat(accountProviderDataSource.flow.first()).isEqualTo(AccountProvider.Generic(MatrixConfiguration.ECHO_HOMESERVER_URL))
                 // Check an error was returned
                 val submittedState = awaitItem()
                 assertThat(submittedState.loginModeState.loginMode).isInstanceOf(AsyncData.Failure::class.java)
