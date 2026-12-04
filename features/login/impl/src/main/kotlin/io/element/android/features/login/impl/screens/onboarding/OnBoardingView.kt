@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.tokens.generated.CompoundIcons
 import io.element.android.features.login.impl.R
@@ -242,7 +243,7 @@ private fun OnBoardingContent(state: OnBoardingState) {
                 Text(
                     text = stringResource(id = R.string.screen_onboarding_welcome_title),
                     color = ElementTheme.colors.textPrimary,
-                    style = ElementTheme.typography.fontHeadingLgBold,
+                    style = ElementTheme.typography.fontHeadingLgBold.copy(fontSize = 24.sp),
                     textAlign = TextAlign.Center,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
@@ -409,7 +410,7 @@ private fun OnBoardingButtons(
                 )
             } else {
                 Button(
-                    text = stringResource(id = R.string.screen_onboarding_sign_in_to, defaultAccountProvider.friendlyServerName()),
+                    text = stringResource(id = R.string.echo_sign_in),
                     showProgress = isLoading,
                     onClick = { state.eventSink(OnBoardingEvent.OnSignIn(defaultAccountProvider)) },
                     size = buttonSize,
@@ -445,7 +446,7 @@ private fun OnBoardingButtons(
                         .clickable(onClick = onReportProblem)
                         .padding(16.dp),
                     text = stringResource(id = CommonStrings.common_report_a_problem),
-                    style = ElementTheme.typography.fontBodySmRegular,
+                    style = ElementTheme.typography.fontBodyMdRegular.copy(fontSize = 14.sp),
                     color = ElementTheme.colors.textSecondary,
                 )
             } else {
@@ -456,7 +457,7 @@ private fun OnBoardingButtons(
                         }
                         .padding(16.dp),
                     text = stringResource(id = R.string.screen_onboarding_app_version, state.version),
-                    style = ElementTheme.typography.fontBodySmRegular,
+                    style = ElementTheme.typography.fontBodySmRegular.copy(fontSize = 13.sp),
                     color = ElementTheme.colors.textSecondary,
                 )
             }
