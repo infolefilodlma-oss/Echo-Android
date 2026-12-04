@@ -1,0 +1,55 @@
+name: Écho ARM64 upgrade in Android Emulator
+on:
+  push:
+    branches: [qa/echo-registration-20261204]
+    paths: ['.github/workflows/echo-arm64-upgrade.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify-upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the exact corrective APK
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47386706576
+          artifact-ids: 15867159092
+          path: candidate
+      - name: Fetch the supported reference APK and verify both hashes
+        run: |
+          curl --fail --location --retry 2 --output previous.apk https://github.com/infolefilodlma-oss/Echo-Android/releases/download/e06.01bis/echo-e06-01bis-arm64.apk
+          sha256sum --check <<'HASHES'
+          94a88760a778775cc31597636e3c7749678d4dc2b8a3281ec91d77e64dbeee4f  previous.apk
+          be13f83c6b6a40d81a46a8b6223a42e2a9f0e2a2658e0722b85fabbf6384f0b5  candidate/app-gplay-arm64-v8a-debug.apk
+          HASHES
+      - name: Allow access to the runner emulator
+        run: sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+      - name: Install, update and launch the original ARM64 artifacts
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis_playstore
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb shell getprop ro.product.cpu.abilist | grep -w arm64-v8a
+            adb install previous.apk
+            adb shell dumpsys package net.lefil.echo.debug | grep 'firstInstallTime=' > previous-install.txt
+            adb install -r candidate/app-gplay-arm64-v8a-debug.apk
+            adb shell dumpsys package net.lefil.echo.debug | grep 'firstInstallTime=' > current-install.txt
+            diff -u previous-install.txt current-install.txt
+            adb shell monkey -p net.lefil.echo.debug -c android.intent.category.LAUNCHER 1
+            python3 .github/workflows/scripts/echo-registration-smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: echo-arm64-upgrade-evidence
+          path: |
+            echo-registration-evidence/
+            previous-install.txt
+            current-install.txt
