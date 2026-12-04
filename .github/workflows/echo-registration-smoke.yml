@@ -1,0 +1,39 @@
+name: Écho Android registration smoke
+on:
+  push:
+    branches: [qa/echo-registration-20261204]
+    paths: ['.github/workflows/scripts/echo-registration-smoke.py']
+permissions:
+  contents: read
+jobs:
+  registration-entry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build Écho debug for x86_64
+        run: ./gradlew -Pecho.public-build=true :app:assembleGplayDebug --no-configuration-cache
+      - name: Allow access to the runner emulator
+        run: sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+      - name: Open registration from native Écho
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb install app/build/outputs/apk/gplay/debug/app-gplay-x86_64-debug.apk
+            adb shell monkey -p net.lefil.echo.debug -c android.intent.category.LAUNCHER 1
+            python3 .github/workflows/scripts/echo-registration-smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: echo-registration-smoke-${{ github.sha }}
+          path: echo-registration-evidence/
