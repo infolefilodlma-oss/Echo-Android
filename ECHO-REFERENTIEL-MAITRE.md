@@ -378,6 +378,14 @@ E09.03 est la base Android acceptée de maintenance évolutive : source `451b8a0
 
 E09.03 is the accepted Android maintenance baseline: source `451b8a00551e24771c9633160896cb2f95979b3b`, validation `47304245102`, build `47305196521`, ARM64 APK `net.lefil.echo.debug` version `26.11.1` / versionCode `202611012`, SHA-256 `515da005d322a7d2026f6b5a17858d3d4d7a400d42a1223297531685e34f7e72`, certificate `b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`. Accepted UXA-02/UXA-14 corrections, signing, and the complete Build Tools r35/apksigner build, verification, publication and download procedure are protected. Unexecuted E06/E07/E08 functional recipes, UXA-05, UXA-09, UXA-10, UXA-12, UXA-15 and UXA-16 remain separate and open under the RTM. Future work must prove a minimal differential from E09.03; technical evidence does not close a functional recipe.
 
+### DOC-011 — Distribution officielle permanente E09.03 — VERIFIED / PROTECTED
+
+La release stable officielle GitHub `e09.03` est désignée Latest et réutilise sans recompilation l’APK E09.03 validée, avec le nom de fichier permanent `app-gplay-arm64-v8a-debug.apk`. L’URL publique permanente à utiliser pour cette référence est : `https://github.com/infolefilodlma-oss/Echo-Android/releases/latest/download/app-gplay-arm64-v8a-debug.apk`. Le téléchargement public a été vérifié ; sa taille est `178602866` octets et son SHA-256 est `515da005d322a7d2026f6b5a17858d3d4d7a400d42a1223297531685e34f7e72`, identique à l’APK locale E09.03. Les releases de recette ne remplacent pas automatiquement cette release officielle ; toute future version validée doit publier explicitement ce même nom de fichier et contrôler l’alias permanent.
+
+### DOC-011 — E09.03 permanent official distribution — VERIFIED / PROTECTED
+
+The official stable GitHub release `e09.03` is marked Latest and reuses the validated E09.03 APK without recompilation, with the permanent filename `app-gplay-arm64-v8a-debug.apk`. The permanent public URL for this baseline is `https://github.com/infolefilodlma-oss/Echo-Android/releases/latest/download/app-gplay-arm64-v8a-debug.apk`. Public download was verified; size is `178602866` bytes and SHA-256 is `515da005d322a7d2026f6b5a17858d3d4d7a400d42a1223297531685e34f7e72`, identical to the local E09.03 APK. Test releases must not automatically replace this official release; every future validated version must explicitly publish the same filename and verify the permanent alias.
+
 ## Initial change log
 
 ### E05.08 — Déploiement public — VERIFIED / PARTIAL
@@ -399,6 +407,7 @@ E09.03 is the accepted Android maintenance baseline: source `451b8a00551e24771c9
 | 1.0.8 | 2026-12-04 | E09.02 ARM64 test APK delivery, cryptographic verification against E09.01ter, GitHub Release and direct-download evidence | Project-owner E09 delivery request | VERIFIED / PENDING |
 | 1.0.9 | 2026-12-04 | E09.03 UXA-02/UXA-14 ARM64 test APK delivery, cryptographic verification, GitHub Release and direct-download evidence | Project-owner E09.03 delivery request | VERIFIED / PENDING |
 | 1.1.0 | 2026-12-04 | E09.03 accepted as the sanctuarized Android maintenance baseline; source, APK, signature, procedure and accepted UXA-02/UXA-14 corrections protected; pending functional recipes explicitly separated | Project-owner E09.03 sanctuarization request | VERIFIED / PROTECTED |
+| 1.1.1 | 2026-12-04 | E09.03 promoted to official stable Latest release; permanent APK filename and public latest-download URL verified by SHA-256 | Project-owner permanent official distribution request | VERIFIED / PROTECTED |
 
 ### E08 — Contrôle de clôture contractuel (2026-12-03)
 
