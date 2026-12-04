@@ -354,6 +354,14 @@ Le programme directeur v1.1 est la feuille de route opérationnelle unique. Sa l
 
 The v1.1 director programme is the single operational roadmap. Its complete reading, together with this master reference, the RTM, `CLAUDE.md` and `AGENTS.md`, is mandatory before any intervention. Each mission must identify the lot, UXA requirement, protected acquisitions, minimal differential and closure criteria. Maintenance is incremental; no scope extension, functional reconstruction or general upgrade of historical Element X tests is authorized without an explicit decision. Preliminary controls cover actual symbols, signatures, resources, dependencies, callers and available tasks. The sixteen-UXA RTM, quality lock, the two exclusive “Support Le Fil” locations, UXA-05, UXA-12 and anti-looping rules are protected. No Gradle or emulator runs on the VPS. Previous copies are backed up and every VPS/GitHub synchronization is evidenced by SHA-256.
 
+### REL-002 — E09.02 recette Android ARM64 — VERIFIED / PENDING FUNCTIONAL RECIPE
+
+2026-12-04 : fabrication GitHub `47297464876`, SHA source `44d4217236b543a8449aad2d07d2966328fe4ae0`. APK `net.lefil.echo.debug`, version `26.11.1`, versionCode `202611012`, ABI `arm64-v8a`, taille `178602866` octets, SHA-256 `caa8abca25268eed442317049196aa1caf5fd07359d3f8d67a10c3fd6bde3bcb`. `apksigner` officiel Build Tools r35 : v2 valide, certificat signataire SHA-256 `b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`, identique à E09.01ter. Téléchargement depuis GitHub Releases vérifié avec le même SHA. Release de recette : `https://github.com/infolefilodlma-oss/Echo-Android/releases/tag/e09.02-recette`; lien direct : `https://github.com/infolefilodlma-oss/Echo-Android/releases/download/e09.02-recette/app-gplay-arm64-v8a-debug.apk`. Cette preuve ne vaut pas recette fonctionnelle E06/E07/E08 ni validation définitive aux adhérents.
+
+### REL-002 — E09.02 Android ARM64 test delivery — VERIFIED / FUNCTIONAL RECIPE PENDING
+
+2026-12-04: GitHub build `47297464876`, source SHA `44d4217236b543a8449aad2d07d2966328fe4ae0`. APK `net.lefil.echo.debug`, version `26.11.1`, versionCode `202611012`, ABI `arm64-v8a`, size `178602866` bytes, SHA-256 `caa8abca25268eed442317049196aa1caf5fd07359d3f8d67a10c3fd6bde3bcb`. Official Build Tools r35 `apksigner`: v2 valid, signer certificate SHA-256 `b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`, identical to E09.01ter. GitHub Releases download was verified with the same SHA. Test release: `https://github.com/infolefilodlma-oss/Echo-Android/releases/tag/e09.02-recette`; direct link: `https://github.com/infolefilodlma-oss/Echo-Android/releases/download/e09.02-recette/app-gplay-arm64-v8a-debug.apk`. This evidence is not the E06/E07/E08 functional recipe nor final distribution approval.
+
 ## Initial change log
 
 ### E05.08 — Déploiement public — VERIFIED / PARTIAL
@@ -372,6 +380,7 @@ The v1.1 director programme is the single operational roadmap. Its complete read
 | 1.0.5 | 2026-12-03 | Permanent governance reaffirmed; E09 smartphone discrepancies and exhaustive implementation differential recorded; no application correction authorized | Project-owner E09 quality-control request | VALIDATED / PENDING |
 | 1.0.6 | 2026-12-03 | E09.03bis: Soutenir Le Fil restricted to the pre-login welcome and authenticated Preferences/Informations locations; RTM decomposed by elementary obligation; UXA-16 specific event grouping remains NON CONFORME because `Groupability.kt` is unchanged and no demonstration exists | Project-owner E09.03bis rectification request | VALIDATED / PENDING |
 | 1.0.7 | 2026-12-04 | Programme directeur v1.1: permanent governance, incremental maintenance, technical prechecks, sixteen-UXA exhaustiveness, product decisions, anti-looping and single delivery path; bilingual capitalization | Project-owner v1.1 capitalization request | VALIDATED / PROTECTED |
+| 1.0.8 | 2026-12-04 | E09.02 ARM64 test APK delivery, cryptographic verification against E09.01ter, GitHub Release and direct-download evidence | Project-owner E09 delivery request | VERIFIED / PENDING |
 
 ### E08 — Contrôle de clôture contractuel (2026-12-03)
 
