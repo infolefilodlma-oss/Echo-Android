@@ -39,6 +39,7 @@ jobs:
           name: echo-validation-LOGIN-${{ github.sha }}
           path: |
             features/login/impl/build/reports/tests/
+            features/login/impl/build/test-results/
           if-no-files-found: warn
       - if: steps.tests.outcome == 'failure'
         run: exit 1
@@ -69,6 +70,7 @@ jobs:
           name: echo-validation-PREFERENCES-${{ github.sha }}
           path: |
             features/preferences/impl/build/reports/tests/
+            features/preferences/impl/build/test-results/
           if-no-files-found: warn
       - if: steps.tests.outcome == 'failure'
         run: exit 1
@@ -97,7 +99,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: echo-validation-MESSAGES-${{ github.sha }}
-          path: features/messages/impl/build/reports/tests/
+          path: |
+            features/messages/impl/build/reports/tests/
+            features/messages/impl/build/test-results/
           if-no-files-found: warn
       - if: steps.tests.outcome == 'failure'
         run: exit 1
