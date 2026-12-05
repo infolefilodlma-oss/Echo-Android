@@ -40,6 +40,7 @@ import io.element.android.services.analytics.api.AnalyticsService
 class StartChatNode(
     @Assisted buildContext: BuildContext,
     @Assisted plugins: List<Plugin>,
+    @Assisted private val contactsOnly: Boolean = false,
     private val presenter: StartChatPresenter,
     private val analyticsService: AnalyticsService,
     private val inviteFriendsUseCase: InviteFriendsUseCase,
@@ -112,7 +113,8 @@ class StartChatNode(
                 }
             },
             onInviteByEmailClick = { openInvitationEmail(activity, null) },
-            onRoomDirectorySearchClick = navigator::onOpenRoomDirectory
+            onRoomDirectorySearchClick = navigator::onOpenRoomDirectory,
+            contactsOnly = contactsOnly,
         )
     }
 

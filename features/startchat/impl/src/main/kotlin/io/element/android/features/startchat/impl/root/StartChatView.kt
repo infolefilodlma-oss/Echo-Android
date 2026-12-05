@@ -64,6 +64,7 @@ fun StartChatView(
     onInviteByEmailClick: () -> Unit,
     onJoinByAddressClick: () -> Unit,
     onRoomDirectorySearchClick: () -> Unit,
+    contactsOnly: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val coroutineScope = rememberCoroutineScope()
@@ -111,6 +112,7 @@ fun StartChatView(
                     onJoinByAddressClick = onJoinByAddressClick,
                     onRoomDirectorySearchClick = onRoomDirectorySearchClick,
                     onDmClick = onOpenDM,
+                    contactsOnly = contactsOnly,
                 )
             }
         }
@@ -174,25 +176,26 @@ private fun CreateRoomActionButtonsList(
     onJoinByAddressClick: () -> Unit,
     onRoomDirectorySearchClick: () -> Unit,
     onDmClick: (RoomId) -> Unit,
+    contactsOnly: Boolean,
 ) {
     LazyColumn(
         contentPadding = lazyColumnContentPadding,
     ) {
-        item {
+        if (!contactsOnly) item {
             CreateRoomActionButton(
                 iconRes = CompoundDrawables.ic_compound_share_android,
                 text = stringResource(id = CommonStrings.action_invite_friends_to_app, state.applicationName),
                 onClick = onInviteFriendsClick,
             )
         }
-        item {
+        if (!contactsOnly) item {
             CreateRoomActionButton(
                 iconRes = CompoundDrawables.ic_compound_plus,
                 text = stringResource(id = R.string.screen_create_room_action_create_room),
                 onClick = onNewRoomClick,
             )
         }
-        item {
+        if (!contactsOnly) item {
             CreateRoomActionButton(
                 iconRes = CompoundDrawables.ic_compound_list_bulleted,
                 text = stringResource(id = R.string.screen_room_directory_search_title),
@@ -206,7 +209,7 @@ private fun CreateRoomActionButtonsList(
                 onClick = onMyContactsClick,
             )
         }
-        item {
+        if (!contactsOnly) item {
             CreateRoomActionButton(
                 iconRes = CompoundDrawables.ic_compound_share_android,
                 text = stringResource(id = R.string.screen_start_chat_action_invite_by_email),

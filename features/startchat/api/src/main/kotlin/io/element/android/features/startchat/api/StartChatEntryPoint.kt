@@ -19,6 +19,7 @@ interface StartChatEntryPoint : FeatureEntryPoint {
         parentNode: Node,
         buildContext: BuildContext,
         callback: Callback,
+        contactsOnly: Boolean = false,
     ): Node
 
     interface Callback : Plugin {
