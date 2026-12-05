@@ -21,7 +21,7 @@ class DefaultStartChatEntryPoint : StartChatEntryPoint {
         parentNode: Node,
         buildContext: BuildContext,
         callback: StartChatEntryPoint.Callback,
-        contactsOnly: Boolean = false,
+        contactsOnly: Boolean,
     ): Node {
         val contactsCallback = object : StartChatEntryPoint.Callback by callback {
             override val contactsOnly = contactsOnly
