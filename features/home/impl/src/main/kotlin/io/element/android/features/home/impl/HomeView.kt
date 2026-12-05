@@ -388,7 +388,7 @@ private fun HomeBottomBar(
             if (item == HomeNavigationBarItem.Chats) {
                 HorizontalFloatingToolbarSeparator()
                 HorizontalFloatingToolbarItem(
-                    icon = CompoundIcons.Person(),
+                    icon = CompoundIcons.UserProfileSolid(),
                     tooltipLabel = stringResource(R.string.screen_home_tab_contacts),
                     isSelected = false,
                     onClick = onContactsClick,
