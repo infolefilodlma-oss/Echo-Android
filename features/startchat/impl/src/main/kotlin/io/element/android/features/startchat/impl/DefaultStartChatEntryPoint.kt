@@ -23,6 +23,9 @@ class DefaultStartChatEntryPoint : StartChatEntryPoint {
         callback: StartChatEntryPoint.Callback,
         contactsOnly: Boolean = false,
     ): Node {
-        return parentNode.createNode<StartChatFlowNode>(buildContext, listOf(callback), contactsOnly = contactsOnly)
+        val contactsCallback = object : StartChatEntryPoint.Callback by callback {
+            override val contactsOnly = contactsOnly
+        }
+        return parentNode.createNode<StartChatFlowNode>(buildContext, listOf(contactsCallback))
     }
 }

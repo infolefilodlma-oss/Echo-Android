@@ -40,7 +40,6 @@ import kotlinx.parcelize.Parcelize
 class StartChatFlowNode(
     @Assisted buildContext: BuildContext,
     @Assisted plugins: List<Plugin>,
-    @Assisted private val contactsOnly: Boolean = false,
     private val createRoomEntryPoint: CreateRoomEntryPoint,
 ) : BaseFlowNode<StartChatFlowNode.NavTarget>(
     backstack = BackStack(
@@ -62,6 +61,7 @@ class StartChatFlowNode(
     }
 
     private val callback: StartChatEntryPoint.Callback = callback()
+    private val contactsOnly = callback.contactsOnly
     private val navigator = DefaultStartChatNavigator(
         backstack = backstack,
         overlay = overlay,

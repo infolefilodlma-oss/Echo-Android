@@ -23,6 +23,7 @@ interface StartChatEntryPoint : FeatureEntryPoint {
     ): Node
 
     interface Callback : Plugin {
+        val contactsOnly: Boolean get() = false
         fun onRoomCreated(roomIdOrAlias: RoomIdOrAlias, serverNames: List<String>)
         fun navigateToRoomDirectory()
     }
