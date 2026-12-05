@@ -40,7 +40,6 @@ import io.element.android.services.analytics.api.AnalyticsService
 class StartChatNode(
     @Assisted buildContext: BuildContext,
     @Assisted plugins: List<Plugin>,
-    @Assisted private val contactsOnly: Boolean = false,
     private val presenter: StartChatPresenter,
     private val analyticsService: AnalyticsService,
     private val inviteFriendsUseCase: InviteFriendsUseCase,
@@ -49,6 +48,7 @@ class StartChatNode(
         const val ECHO_ACCESS_URL = "https://echo.le-fil.net"
     }
     private val navigator = plugins<StartChatNavigator>().first()
+    private val contactsOnly = navigator.contactsOnly
 
     init {
         lifecycle.subscribe(

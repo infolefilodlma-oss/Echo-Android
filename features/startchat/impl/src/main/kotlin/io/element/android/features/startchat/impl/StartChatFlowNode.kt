@@ -67,12 +67,13 @@ class StartChatFlowNode(
         overlay = overlay,
         openRoom = callback::onRoomCreated,
         openRoomDirectory = callback::navigateToRoomDirectory,
+        contactsOnly = contactsOnly,
     )
 
     override fun resolve(navTarget: NavTarget, buildContext: BuildContext): Node {
         return when (navTarget) {
             NavTarget.Root -> {
-                createNode<StartChatNode>(buildContext = buildContext, plugins = listOf(navigator), contactsOnly = contactsOnly)
+                createNode<StartChatNode>(buildContext = buildContext, plugins = listOf(navigator))
             }
             NavTarget.NewRoom -> {
                 val callback = object : CreateRoomEntryPoint.Callback {
