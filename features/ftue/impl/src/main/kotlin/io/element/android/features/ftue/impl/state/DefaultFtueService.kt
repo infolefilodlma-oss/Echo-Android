@@ -60,9 +60,9 @@ class DefaultFtueService(
     init {
         combine(
             sessionVerificationService.sessionVerifiedStatus.onEach { sessionVerifiedStatus ->
-                if (sessionVerifiedStatus == SessionVerifiedStatus.NotVerified) {
-                    // Ensure we wait for the user to confirm the session verified screen before going further
-                    userNeedsToConfirmSessionVerificationSuccess.value = true
+                // Reset confirmation flag on status change; actual requirement determined in getNextStep
+                if (sessionVerifiedStatus != SessionVerifiedStatus.NotVerified) {
+                    userNeedsToConfirmSessionVerificationSuccess.value = false
                 }
             },
             userNeedsToConfirmSessionVerificationSuccess,
@@ -88,7 +88,9 @@ class DefaultFtueService(
             } else {
                 getNextStep(FtueStep.WaitingForInitialState)
             }
-            FtueStep.WaitingForInitialState -> if (isSessionNotVerified() || userNeedsToConfirmSessionVerificationSuccess.value) {
+            FtueStep.WaitingForInitialState -> if (shouldSkipSessionVerification()) {
+                getNextStep(FtueStep.SessionVerification)
+            } else if (isSessionNotVerified() || userNeedsToConfirmSessionVerificationSuccess.value) {
                 FtueStep.SessionVerification
             } else {
                 getNextStep(FtueStep.SessionVerification)
@@ -121,6 +123,15 @@ class DefaultFtueService(
 
     private suspend fun canSkipVerification(): Boolean {
         return sessionPreferencesStore.isSessionVerificationSkipped().first()
+    }
+
+    private suspend fun shouldSkipSessionVerification(): Boolean {
+        val status = sessionVerificationService.sessionVerifiedStatus.value
+        return when {
+            status == SessionVerifiedStatus.Unknown -> true
+            status == SessionVerifiedStatus.NotVerified && canSkipVerification() -> true
+            else -> false
+        }
     }
 
     private suspend fun needsAnalyticsOptIn(): Boolean {
