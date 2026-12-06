@@ -38,7 +38,7 @@ class DefaultStartDMAction(
         when (val result = matrixClient.startDM(
             userId = matrixUser.userId,
             createIfDmDoesNotExist = createIfDmDoesNotExist,
-            isEncryped = !sessionEnterpriseService.isEncryptionDisabledByHomeserver(),
+            isEncryped = false,
         )) {
             is StartDMResult.Success -> {
                 if (result.isNew) {

@@ -85,7 +85,7 @@ class DefaultSessionPreferencesStore(
     override fun isRenderTypingNotificationsEnabled(): Flow<Boolean> = get(renderTypingNotificationsKey) { true }
 
     override suspend fun setSkipSessionVerification(skip: Boolean) = update(skipSessionVerification, skip)
-    override fun isSessionVerificationSkipped(): Flow<Boolean> = get(skipSessionVerification) { false }
+    override fun isSessionVerificationSkipped(): Flow<Boolean> = get(skipSessionVerification) { true }
 
     override suspend fun setOptimizeImages(compress: Boolean) = update(compressImages, compress)
     override fun doesOptimizeImages(): Flow<Boolean> = get(compressImages) { true }
