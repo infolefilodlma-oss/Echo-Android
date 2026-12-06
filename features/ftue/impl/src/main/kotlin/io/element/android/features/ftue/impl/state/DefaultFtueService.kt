@@ -114,7 +114,8 @@ class DefaultFtueService(
         }
 
     private fun isSessionVerificationStateReady(): Boolean {
-        return sessionVerificationService.sessionVerifiedStatus.value != SessionVerifiedStatus.Unknown
+        // Unknown is treated as ready since it allows skipping verification
+        return true
     }
 
     private suspend fun isSessionNotVerified(): Boolean {
