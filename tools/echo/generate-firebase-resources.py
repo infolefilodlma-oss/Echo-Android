@@ -4,7 +4,7 @@ import argparse, json, pathlib, re, sys, xml.etree.ElementTree as ET
 
 EXPECTED_PROJECT = "humhub-lefil"
 EXPECTED_SENDER = "914666467884"
-EXPECTED_PACKAGE = "net.lefil.echo"
+EXPECTED_PACKAGE = "net.lefil.echo.debug"
 
 def read_config(path):
     try:
@@ -23,7 +23,7 @@ def read_config(path):
     app_id = client.get("client_info", {}).get("mobilesdk_app_id")
     keys = client.get("api_key", [])
     api_key = keys[0].get("current_key") if len(keys) == 1 else None
-    if not re.fullmatch(r"1:\d+:android:[0-9a-f]+", str(app_id)):
+    if not re.fullmatch(rf"1:{re.escape(EXPECTED_SENDER)}:android:[0-9a-f]+", str(app_id)):
         raise ValueError("missing or invalid Firebase app ID")
     if not api_key or not isinstance(api_key, str):
         raise ValueError("missing Firebase API key")
@@ -32,10 +32,9 @@ def read_config(path):
 def render(values, output):
     project_id, sender, app_id, api_key = values
     root = ET.Element("resources", {"xmlns:tools": "http://schemas.android.com/tools"})
-    entries = {"google_app_id": app_id, "gcm_defaultSenderId": sender, "google_api_key": api_key,
-               "google_crash_reporting_api_key": api_key, "project_id": project_id,
-               "firebase_database_url": f"https://{project_id}.firebaseio.com",
-               "google_storage_bucket": f"{project_id}.appspot.com"}
+    entries = {"google_app_id": app_id, "gcm_defaultSenderId": sender,
+               "google_api_key": api_key, "google_crash_reporting_api_key": api_key,
+               "project_id": project_id}
     for name, value in entries.items():
         attrs = {"name": name, "translatable": "false"}
         if name == "project_id": attrs["tools:ignore"] = "UnusedResources"

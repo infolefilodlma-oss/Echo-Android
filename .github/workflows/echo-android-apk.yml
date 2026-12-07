@@ -39,8 +39,10 @@ jobs:
           tmp_json="$(mktemp)"
           trap 'rm -f "$tmp_json"' EXIT
           printf '%s' "$FIREBASE_JSON_B64" | base64 --decode > "$tmp_json"
-          python3 tools/echo/generate-firebase-resources.py --input "$tmp_json" --output libraries/pushproviders/firebase/src/main/res/values/firebase.xml
-          cp libraries/pushproviders/firebase/src/main/res/values/firebase.xml libraries/pushproviders/firebase/src/debug/res/values/firebase.xml
+          for variant in main debug nightly release; do
+            python3 tools/echo/generate-firebase-resources.py --input "$tmp_json" --output "libraries/pushproviders/firebase/src/$variant/res/values/firebase.xml"
+          done
+          test "$(grep -RIl 'vector-alpha\|912726360885' libraries/pushproviders/firebase/src | wc -l)" = 0
 
       - name: Assemble test APK
         run: ./gradlew -Pecho.public-build=true :app:assembleGplayDebug --no-configuration-cache --stacktrace
