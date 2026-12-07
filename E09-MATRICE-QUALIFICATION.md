@@ -18,7 +18,7 @@ Candidat qualifié : `codex/e09-p0-graphics-20261207` — commit `7284542eef4dda
 | Menus / paramètres / ergonomie | À VÉRIFIER | Aucun changement supplémentaire autorisé avant inventaire et recette. |
 | Authentification / inscription | À VÉRIFIER | Inscription, récupération e-mail, fournisseur Écho et session persistante à tester. |
 | Communications générales | À VÉRIFIER | DM, groupes, invitations, médias, vocaux et appels à tester. |
-| Livraison | NON CONFORME | Run d’inspection `47905827731` : artefact `16094962543` et signature/package valides, mais `versionCode=202611012` contre `202611022` pour `e09.10.02-firebase-20261207-r2`; porte de compatibilité bloquante avant publication. Le run initial `47900488533` était un `startup_failure` sans job, résolu par la relance après correction CI paramétrant `candidate_sha`. |
+| Livraison | VALIDÉ | Artefact `16098593288` du run `47906491640`, commit `ec483b8300ff3b0ed3951b072d8bc503d13868ed`; run d’inspection `47913940543` réussi. Package `net.lefil.echo.debug`, signature identique, ABI `arm64-v8a`, `versionCode=202611032 > 202611022`. Préversion r3 publiée et GET public comparé intégralement ; SHA-256 `7f56e2f8b6e7a37702812bcd092ef165925b09c1d27e39ed8f75aa22faefda22`. |
 | Guide / confidentialité | À RÉALISER | Actualiser après recette P0 et confirmation de la politique E2EE. |
 
 La divergence réelle avec le dernier candidat est `80` commits en retard / `5` en avance. Aucun retour global vers une branche ancienne et aucune promotion stable ne sont autorisés.
