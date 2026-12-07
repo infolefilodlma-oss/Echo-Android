@@ -91,3 +91,17 @@ Le clone amont Element X a été inspecté à la référence `8ef70888aeb5ca8eb9
 
 E09.09 reste techniquement présent : les créations DM et salons passent `isEncryped = false`/`isEncrypted = false` par défaut, tandis que les salons chiffrés existants et les mécanismes de clés ne sont pas effacés. La recette PC/Android, la réception de notifications sur appareil réel et l'anomalie de salons doublés restent NON VÉRIFIÉES. Aucune suppression, purge, réinitialisation de session ou nouvelle fabrication n'a été effectuée.
 
+### E09.09 — consolidation serveur et API Matrix
+
+Le VPS charge Synapse depuis `/etc/matrix-synapse/homeserver.yaml` et `/etc/matrix-synapse/conf.d/*.yaml`. Le drop-in `/etc/matrix-synapse/conf.d/e2ee_default_off.yaml` contient désormais `encryption_enabled_by_default_for_room_type: "off"` et `extra_well_known_client_content` avec `io.element.e2ee.default: false`. La sauvegarde est `/etc/matrix-synapse/conf.d/e2ee_default_off.yaml.backup-20261207-e09-09`. Synapse a été redémarré et reste `active`.
+
+La réponse `.well-known` est effectivement servie par Nginx via `/etc/nginx/conf.d/talk.le-fil.net.d/synapse.conf.inc`, sauvegardé sous `/etc/nginx/conf.d/talk.le-fil.net.d/synapse.conf.inc.backup-20261207-e09-09`. Après `nginx -t` PASS et rechargement, la réponse conserve les propriétés existantes et expose `io.element.e2ee: {"default": false}` ; l'ancienne clé `im.vector.riot.e2ee` est absente.
+
+Tests API réalisés avec deux comptes de recette existants, sans consigner de secret :
+
+- groupe privé non chiffré créé : PASS ; `m.room.encryption` absent (HTTP 404) ;
+- échange A→B et B→A : PASS ; deux messages retrouvés via l'API `/messages` ;
+- salon dédié de chiffrement volontaire : PASS ; état absent avant activation (HTTP 404), puis événement `m.room.encryption` volontaire avec `m.megolm.v1.aes-sha2`, confirmé par lecture API.
+
+Ces preuves sont des tests API, pas une recette d'interface PC/Android. La recette réelle des applications, des redémarrages et de la conservation d'affichage reste à exécuter séparément. Aucun salon, message, compte ou clé existant n'a été supprimé et aucun APK n'a été fabriqué.
+
