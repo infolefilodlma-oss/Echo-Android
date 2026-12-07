@@ -18,7 +18,6 @@ import io.element.android.libraries.architecture.overlay.operation.show
 import io.element.android.libraries.matrix.api.core.RoomIdOrAlias
 
 interface StartChatNavigator : Plugin {
-    val contactsOnly: Boolean get() = false
     fun onRoomCreated(roomIdOrAlias: RoomIdOrAlias, serverNames: List<String>)
     fun onCreateNewRoom()
     fun onShowJoinRoomByAddress()
@@ -31,7 +30,6 @@ class DefaultStartChatNavigator(
     private val overlay: Overlay<NavTarget>,
     private val openRoom: (RoomIdOrAlias, List<String>) -> Unit,
     private val openRoomDirectory: () -> Unit,
-    override val contactsOnly: Boolean = false,
 ) : StartChatNavigator {
     override fun onRoomCreated(roomIdOrAlias: RoomIdOrAlias, serverNames: List<String>) =
         openRoom(roomIdOrAlias, serverNames)

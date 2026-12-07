@@ -60,7 +60,6 @@ fun StartChatView(
     onNewRoomClick: () -> Unit,
     onOpenDM: (RoomId) -> Unit,
     onInviteFriendsClick: () -> Unit,
-    onMyContactsClick: () -> Unit,
     onInviteByEmailClick: () -> Unit,
     onJoinByAddressClick: () -> Unit,
     onRoomDirectorySearchClick: () -> Unit,
@@ -106,7 +105,6 @@ fun StartChatView(
                     state = state,
                     onNewRoomClick = onNewRoomClick,
                     onInviteFriendsClick = onInviteFriendsClick,
-                    onMyContactsClick = onMyContactsClick,
                     onInviteByEmailClick = onInviteByEmailClick,
                     onJoinByAddressClick = onJoinByAddressClick,
                     onRoomDirectorySearchClick = onRoomDirectorySearchClick,
@@ -169,7 +167,6 @@ private fun CreateRoomActionButtonsList(
     state: StartChatState,
     onNewRoomClick: () -> Unit,
     onInviteFriendsClick: () -> Unit,
-    onMyContactsClick: () -> Unit,
     onInviteByEmailClick: () -> Unit,
     onJoinByAddressClick: () -> Unit,
     onRoomDirectorySearchClick: () -> Unit,
@@ -197,13 +194,6 @@ private fun CreateRoomActionButtonsList(
                 iconRes = CompoundDrawables.ic_compound_list_bulleted,
                 text = stringResource(id = R.string.screen_room_directory_search_title),
                 onClick = onRoomDirectorySearchClick,
-            )
-        }
-        item {
-            CreateRoomActionButton(
-                iconRes = CompoundDrawables.ic_compound_share_android,
-                text = stringResource(id = R.string.screen_start_chat_action_my_contacts),
-                onClick = onMyContactsClick,
             )
         }
         item {
@@ -282,7 +272,6 @@ internal fun StartChatViewPreview(@PreviewParameter(StartChatStatePreviewParam::
             onOpenDM = {},
             onInviteFriendsClick = {},
             onJoinByAddressClick = {},
-            onMyContactsClick = {},
             onInviteByEmailClick = {},
             onRoomDirectorySearchClick = {},
         )
