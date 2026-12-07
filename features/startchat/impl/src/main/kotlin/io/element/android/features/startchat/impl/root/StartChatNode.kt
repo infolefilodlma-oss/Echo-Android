@@ -113,8 +113,7 @@ class StartChatNode(
                 }
             },
             onInviteByEmailClick = { openInvitationEmail(activity, null) },
-            onRoomDirectorySearchClick = navigator::onOpenRoomDirectory,
-            contactsOnly = contactsOnly,
+            onRoomDirectorySearchClick = navigator::onOpenRoomDirectory
         )
     }
 
