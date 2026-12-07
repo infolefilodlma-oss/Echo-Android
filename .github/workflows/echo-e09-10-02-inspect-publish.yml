@@ -94,8 +94,15 @@ jobs:
           fi
           "$aapt" dump badging "$apk" | tee work/current-badging.txt
           "$aapt" dump badging "$previous" | tee work/previous-badging.txt
-          grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'" work/current-badging.txt || { echo 'FAIL: current package/versionCode'; exit 1; }
-          grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'" work/previous-badging.txt || { echo 'FAIL: previous package/versionCode'; exit 1; }
+          current_package="$(sed -n "s/^package: name='\([^']*\)' versionCode='\([^']*\)'.*/\1/p" work/current-badging.txt)"
+          current_version="$(sed -n "s/^package: name='\([^']*\)' versionCode='\([^']*\)'.*/\2/p" work/current-badging.txt)"
+          previous_package="$(sed -n "s/^package: name='\([^']*\)' versionCode='\([^']*\)'.*/\1/p" work/previous-badging.txt)"
+          previous_version="$(sed -n "s/^package: name='\([^']*\)' versionCode='\([^']*\)'.*/\2/p" work/previous-badging.txt)"
+          test "$current_package" = "net.lefil.echo.debug" || { echo 'FAIL: current package'; exit 1; }
+          test "$previous_package" = "$current_package" || { echo 'FAIL: package changed'; exit 1; }
+          test "$current_version" -gt "$previous_version" || { echo "FAIL: versionCode $current_version is not greater than $previous_version"; exit 1; }
+          grep -q "native-code: 'arm64-v8a'" work/current-badging.txt || { echo 'FAIL: current ABI'; exit 1; }
+          grep -q "native-code: 'arm64-v8a'" work/previous-badging.txt || { echo 'FAIL: previous ABI'; exit 1; }
           sha256sum "$apk" | tee work/current.sha256
           sha256sum "$previous" | tee work/previous.sha256
 
