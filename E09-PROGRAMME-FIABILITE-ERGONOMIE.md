@@ -59,3 +59,6 @@ Suspendre toute obligation utilisateur de vérification cryptographique, de cré
 
 ## Ordonnancement impératif P0 — décision de Philippe
 Exécution séquentielle avec portes de validation : P0.1 désactiver toute activation E2EE des nouveaux échanges et toute vérification cryptographique obligatoire sur Web et Android, préserver les clés historiques ; valider la connexion sans clé. P0.2 seulement après validation P0.1 : rétablir les échanges dans les salons non chiffrés et vérifier envoi/réception/lecture. P0.3 seulement après validation P0.2 : récupération des anciens messages par les mécanismes natifs, sans réinitialisation destructive. Aucun chantier périphérique. Cet ordre prévaut sur les instructions antérieures de parallélisation.
+
+## Décision impérative — abandon de la recherche des clés historiques
+Philippe retire du périmètre la recherche des anciennes clés et les procédures de récupération cryptographique. P0.1 : supprimer toute obligation de vérification cryptographique et désactiver l'E2EE des nouveaux échanges. P0.2 après validation : rétablir les communications non chiffrées. P0.3 antérieur annulé. Ne pas solliciter Philippe pour des clés. Préserver les historiques sans opération destructive ; les anciens messages indéchiffrables peuvent rester illisibles. Cette décision prévaut sur les instructions antérieures de récupération.
