@@ -62,6 +62,8 @@ jobs:
             apksigner="$ANDROID_HOME/build-tools/35.0.0/apksigner"
           fi
           test -x "$apksigner"
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1 || true)"
+          test -x "$aapt"
           set +e
           "$apksigner" verify --verbose --print-certs "$apk" 2>&1 | tee work/current-signature.txt
           current_status=${PIPESTATUS[0]}
@@ -85,8 +87,8 @@ jobs:
             diff -u work/previous-cert.txt work/current-cert.txt || true
             exit 1
           fi
-          aapt dump badging "$apk" | tee work/current-badging.txt
-          aapt dump badging "$previous" | tee work/previous-badging.txt
+          "$aapt" dump badging "$apk" | tee work/current-badging.txt
+          "$aapt" dump badging "$previous" | tee work/previous-badging.txt
           grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'" work/current-badging.txt || { echo 'FAIL: current package/versionCode'; exit 1; }
           grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'" work/previous-badging.txt || { echo 'FAIL: previous package/versionCode'; exit 1; }
           sha256sum "$apk" | tee work/current.sha256
