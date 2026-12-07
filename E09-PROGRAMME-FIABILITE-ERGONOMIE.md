@@ -65,3 +65,15 @@ Philippe retire du périmètre la recherche des anciennes clés et les procédur
 
 ## Rectification impérative du périmètre fonctionnel
 La décision précédente annulant P0.3 résultait d'une interprétation erronée de ChatGPT et est annulée. Philippe exige successivement : P0.1 suppression de l'E2EE des nouveaux échanges et de la vérification cryptographique obligatoire ; P0.2 rétablissement et validation de la messagerie ; P0.3 récupération des messages précédemment chiffrés. Ne pas imposer à Philippe la gestion ou la recherche de clés. Les moyens techniques de récupération relèvent de l'équipe technique, sans destruction ni réinitialisation. La récupération intégrale reste conditionnée aux données cryptographiques disponibles ; ne pas promettre un déchiffrement impossible. Cette rectification prévaut sur la section précédente.
+
+
+## Feuille de route consolidée — 7 décembre 2026
+Référence normative obligatoire : protocole v2.5, sections 1 à 16, révision bfd2e232aebba4d06ea94bd57432e52562cff00b. Tchap prioritaire, Element complémentaire. Cette feuille de route organise les acquis et objectifs existants sans annuler les critères détaillés précédents ni modifier les autorisations.
+1. P0 séquentiel : supprimer E2EE des nouveaux échanges et vérification obligatoire PC/Android ; rétablir les échanges lisibles ; récupérer les anciens messages chiffrés sans solliciter Philippe pour les clés. Configuration serveur acquise selon les preuves précédentes ; compilation Android 47866913990 réussie, commit 1c88287558fbb4573f12a4b702ce67e3f1c0ab1d ; livraison et recette fonctionnelle non encore vérifiées.
+2. Fiabilité : notifications, sessions persistantes, doublons, cohérence PC/Android, inscription et récupération par e-mail, messages individuels et groupes, invitations, photos, documents, vocaux et appels.
+3. Contacts et identité : accès natif Contacts PC/Android, recherche autorisée, noms/pseudonymes, suppression des affichages techniques inutiles, cohérence Réseau Le Fil sans migration non autorisée.
+4. Ergonomie : logo rond, suppression du vert résiduel, Poppins, titres, bulles, marges, accessibilité, paramètres simplifiés et déconnexion clairement identifiable.
+5. Mises à jour : installation par-dessus, conservation des sessions et données, alerte de version stable, bouton Mettre à jour Écho, lien permanent officiel.
+6. Guide PC/Android et présentation publique : installation, mise à jour, inscription, connexion, récupération du mot de passe, contacts, conversations, groupes, médias, appels, notifications et confidentialité conforme à la politique E2EE décidée.
+7. Recette complète, non-régression, publication stable après autorisation explicite, téléchargement public vérifié et guide définitif.
+Intégration Atrium et unification des identités : chantiers distincts ultérieurs. Aucun chantier périphérique avant validation P0. Appliquer le protocole à chaque intervention ; distinguer preuves acquises, échecs et non-vérifié.
