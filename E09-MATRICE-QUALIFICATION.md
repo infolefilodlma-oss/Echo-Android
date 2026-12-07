@@ -18,7 +18,7 @@ Candidat qualifié : `codex/e09-p0-graphics-20261207` — commit `7284542eef4dda
 | Menus / paramètres / ergonomie | À VÉRIFIER | Aucun changement supplémentaire autorisé avant inventaire et recette. |
 | Authentification / inscription | À VÉRIFIER | Inscription, récupération e-mail, fournisseur Écho et session persistante à tester. |
 | Communications générales | À VÉRIFIER | DM, groupes, invitations, médias, vocaux et appels à tester. |
-| Livraison | À VÉRIFIER | Build et artefact validés ; inspection APK, signature, package, versionCode, ABI, SHA-256, publication recette et GET public restent à produire. |
+| Livraison | NON CONFORME | Run d’inspection `47905827731` : artefact `16094962543` et signature/package valides, mais `versionCode=202611012` contre `202611022` pour `e09.10.02-firebase-20261207-r2`; porte de compatibilité bloquante avant publication. Le run initial `47900488533` était un `startup_failure` sans job, résolu par la relance après correction CI paramétrant `candidate_sha`. |
 | Guide / confidentialité | À RÉALISER | Actualiser après recette P0 et confirmation de la politique E2EE. |
 
 La divergence réelle avec le dernier candidat est `80` commits en retard / `5` en avance. Aucun retour global vers une branche ancienne et aucune promotion stable ne sont autorisés.
