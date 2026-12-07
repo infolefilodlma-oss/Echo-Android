@@ -9,12 +9,15 @@
 package io.element.android.features.startchat.impl.root
 
 import android.app.Activity
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.ContactsContract
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.bumble.appyx.core.lifecycle.subscribe
@@ -74,6 +77,13 @@ class StartChatNode(
                 }
             }
         }
+        val contactsPermission = rememberLauncherForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { granted ->
+            if (granted) {
+                contactPicker.launch(Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Email.CONTENT_URI))
+            }
+        }
         StartChatView(
             state = state,
             modifier = modifier,
@@ -84,12 +94,11 @@ class StartChatNode(
             },
             onJoinByAddressClick = navigator::onShowJoinRoomByAddress,
             onMyContactsClick = {
-                contactPicker.launch(
-                    Intent(
-                        Intent.ACTION_PICK,
-                        ContactsContract.CommonDataKinds.Email.CONTENT_URI,
-                    )
-                )
+                if (ContextCompat.checkSelfPermission(activity, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) {
+                    contactPicker.launch(Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Email.CONTENT_URI))
+                } else {
+                    contactsPermission.launch(Manifest.permission.READ_CONTACTS)
+                }
             },
             onInviteByEmailClick = { openInvitationEmail(activity, null) },
             onRoomDirectorySearchClick = navigator::onOpenRoomDirectory

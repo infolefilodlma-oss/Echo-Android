@@ -286,7 +286,10 @@ class DefaultInvitePeoplePresenter(
                 CreateRoomParameters(
                     name = null,
                     topic = null,
-                    isEncrypted = true,
+                    // New group conversations start unencrypted; encryption remains
+                    // available as a voluntary room setting and existing rooms are
+                    // not modified.
+                    isEncrypted = false,
                     isDirect = false,
                     visibility = RoomVisibility.Private,
                     preset = RoomPreset.PRIVATE_CHAT,

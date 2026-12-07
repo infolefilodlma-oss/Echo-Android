@@ -88,11 +88,11 @@ class DefaultFtueService(
             } else {
                 getNextStep(FtueStep.WaitingForInitialState)
             }
-            FtueStep.WaitingForInitialState -> if (isSessionNotVerified() || userNeedsToConfirmSessionVerificationSuccess.value) {
-                FtueStep.SessionVerification
-            } else {
-                getNextStep(FtueStep.SessionVerification)
-            }
+            // Ordinary login must not be blocked on cryptographic identity
+            // verification. The voluntary verification flow remains available
+            // through its dedicated entry point; key storage and recovery are
+            // deliberately left untouched.
+            FtueStep.WaitingForInitialState -> getNextStep(FtueStep.SessionVerification)
             FtueStep.SessionVerification -> if (shouldAskNotificationPermissions()) {
                 FtueStep.NotificationsOptIn
             } else {
