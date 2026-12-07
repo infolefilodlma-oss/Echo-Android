@@ -78,8 +78,8 @@ jobs:
           } | tee work/signature-summary.txt
           test "$current_status" = 0 || { echo 'FAIL: current APK signature verification'; exit 1; }
           test "$previous_status" = 0 || { echo 'FAIL: previous APK signature verification'; exit 1; }
-          grep 'Signer #1 certificate SHA-256 digest:' work/current-signature.txt | sort > work/current-cert.txt
-          grep 'Signer #1 certificate SHA-256 digest:' work/previous-signature.txt | sort > work/previous-cert.txt
+          grep 'certificate SHA-256 digest:' work/current-signature.txt | sort > work/current-cert.txt
+          grep 'certificate SHA-256 digest:' work/previous-signature.txt | sort > work/previous-cert.txt
           if ! cmp -s work/current-cert.txt work/previous-cert.txt; then
             echo 'FAIL: signing certificate mismatch'
             diff -u work/previous-cert.txt work/current-cert.txt || true
