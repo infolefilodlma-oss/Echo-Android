@@ -22,6 +22,13 @@ enum class FeatureFlags(
     override val isFinished: Boolean,
     override val isInLabs: Boolean = false,
 ) : Feature {
+    ShowMatrixId(
+        key = "feature.show_matrix_id",
+        title = "Show Matrix identifiers",
+        description = "Show technical Matrix identifiers alongside person names.",
+        defaultValue = { false },
+        isFinished = true,
+    ),
     ShowBlockedUsersDetails(
         key = "feature.showBlockedUsersDetails",
         title = "Show blocked users details",

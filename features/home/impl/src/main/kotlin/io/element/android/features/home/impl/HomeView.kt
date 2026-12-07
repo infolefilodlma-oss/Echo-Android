@@ -260,7 +260,7 @@ private fun HomeScaffold(
                 floatingActionButton = {
                     when (state.currentHomeNavigationBarItem) {
                         HomeNavigationBarItem.Chats -> {
-                            HomeFloatingActionButton(onStartChatClick, CommonStrings.action_create_room)
+                            HomeFloatingActionButton(onStartChatClick, R.string.screen_home_tab_contacts)
                         }
                         HomeNavigationBarItem.Spaces -> {
                             HomeFloatingActionButton(onCreateSpaceClick, CommonStrings.action_create_space)

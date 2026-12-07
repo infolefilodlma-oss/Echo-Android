@@ -571,13 +571,15 @@ private fun DmHeaderSection(
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
-        Text(
-            modifier = Modifier.niceClickable { onSubtitleClick(otherMember.userId.value) },
-            text = otherMember.userId.value,
-            style = ElementTheme.typography.fontBodyLgRegular,
-            color = ElementTheme.colors.textSecondary,
-            textAlign = TextAlign.Center,
-        )
+        if (otherMember.displayName.isNullOrBlank()) {
+            Text(
+                modifier = Modifier.niceClickable { onSubtitleClick(otherMember.userId.value) },
+                text = otherMember.userId.value,
+                style = ElementTheme.typography.fontBodyLgRegular,
+                color = ElementTheme.colors.textSecondary,
+                textAlign = TextAlign.Center,
+            )
+        }
         Spacer(modifier = Modifier.height(12.dp))
     }
 }

@@ -134,6 +134,7 @@ class RoomListPresenter(
         val showAllActivity by produceState(initialValue = false) {
             featureFlagService.isFeatureEnabledFlow(ShowAllActivityInRoomListFeature).collect { value = it }
         }
+        val showMatrixId by featureFlagService.isFeatureEnabledFlow(FeatureFlags.ShowMatrixId).collectAsState(false)
 
         fun handleEvent(event: RoomListEvent) {
             when (event) {
@@ -280,6 +281,7 @@ class RoomListPresenter(
                 coldStartWatcher.onRoomListVisible()
 
                 RoomListContentState.Rooms(
+                    showMatrixId = showMatrixId,
                     securityBannerState = securityBannerState,
                     showNewNotificationSoundBanner = showNewNotificationSoundBanner,
                     showSwipeAvatarBanner = showSwipeAvatarBanner,

@@ -69,6 +69,7 @@ sealed interface RoomListContentState {
     ) : RoomListContentState
 
     data class Rooms(
+        val showMatrixId: Boolean,
         val securityBannerState: SecurityBannerState,
         val fullScreenIntentPermissionsState: FullScreenIntentPermissionsState,
         val batteryOptimizationState: BatteryOptimizationState,

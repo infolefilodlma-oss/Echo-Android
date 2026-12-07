@@ -20,12 +20,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import dev.zacsweers.metro.Inject
 import io.element.android.libraries.architecture.Presenter
+import io.element.android.libraries.featureflag.api.FeatureFlagService
+import io.element.android.libraries.featureflag.api.FeatureFlags
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 
 @Inject
 class RoomListSearchPresenter(
     private val dataSourceFactory: RoomListSearchDataSource.Factory,
+    private val featureFlagService: FeatureFlagService,
 ) : Presenter<RoomListSearchState> {
     @Composable
     override fun present(): RoomListSearchState {
@@ -58,8 +61,10 @@ class RoomListSearchPresenter(
         }
 
         val searchResults by dataSource.roomSummaries.collectAsState(initial = persistentListOf())
+        val showMatrixId by featureFlagService.isFeatureEnabledFlow(FeatureFlags.ShowMatrixId).collectAsState(false)
 
         return RoomListSearchState(
+            showMatrixId = showMatrixId,
             isSearchActive = isSearchActive,
             query = searchQuery,
             results = searchResults,

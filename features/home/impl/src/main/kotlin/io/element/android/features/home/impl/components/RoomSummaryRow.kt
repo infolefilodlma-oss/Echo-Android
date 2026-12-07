@@ -73,6 +73,7 @@ internal val minHeight = 84.dp
 
 @Composable
 internal fun RoomSummaryRow(
+    showMatrixId: Boolean,
     room: RoomListRoomSummary,
     hideInviteAvatars: Boolean,
     isInviteSeen: Boolean,
@@ -97,7 +98,7 @@ internal fun RoomSummaryRow(
                     },
                 ) {
                     InviteNameAndIndicatorRow(name = room.name, isInviteSeen = isInviteSeen)
-                    InviteSubtitle(isDm = room.isDm, inviteSender = room.inviteSender)
+                    InviteSubtitle(showMatrixId = showMatrixId, isDm = room.isDm, inviteSender = room.inviteSender)
                     if (!room.isDm && room.inviteSender != null) {
                         Spacer(modifier = Modifier.height(4.dp))
                         InviteSenderView(
@@ -253,11 +254,12 @@ private fun NameAndTimestampRow(
 
 @Composable
 private fun InviteSubtitle(
+    showMatrixId: Boolean,
     isDm: Boolean,
     inviteSender: InviteSender?,
     modifier: Modifier = Modifier
 ) {
-    val subtitle = if (isDm) {
+    val subtitle = if (isDm && showMatrixId) {
         inviteSender?.userId?.value
     } else {
         null
@@ -462,6 +464,7 @@ private fun MentionIndicatorAtom() {
 @Composable
 internal fun RoomSummaryRowPreview(@PreviewParameter(RoomListRoomSummaryPreviewParam::class) data: RoomListRoomSummary) = ElementPreview {
     RoomSummaryRow(
+        showMatrixId = false,
         room = data,
         hideInviteAvatars = false,
         // Set isInviteSeen to true for the preview when the room has name "Bob"

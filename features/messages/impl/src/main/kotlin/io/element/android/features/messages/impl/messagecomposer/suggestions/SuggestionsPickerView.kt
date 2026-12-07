@@ -66,7 +66,7 @@ fun SuggestionsPickerView(
             key = { suggestion ->
                 when (suggestion) {
                     is ResolvedSuggestion.AtRoom -> "@room"
-                    is ResolvedSuggestion.Member -> suggestion.roomMember.userId.value
+                    is ResolvedSuggestion.Member -> suggestion.roomMember.getBestName()
                     is ResolvedSuggestion.Alias -> suggestion.roomId.value
                     is ResolvedSuggestion.Command -> suggestion.command.command
                 }
@@ -132,7 +132,7 @@ private fun SuggestionItemView(
         }
         val subtitle = when (suggestion) {
             is ResolvedSuggestion.AtRoom -> "@room"
-            is ResolvedSuggestion.Member -> suggestion.roomMember.userId.value
+            is ResolvedSuggestion.Member -> null
             is ResolvedSuggestion.Alias -> suggestion.roomAlias.value
             is ResolvedSuggestion.Command -> suggestion.command.description
         }

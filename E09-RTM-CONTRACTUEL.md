@@ -113,3 +113,15 @@ La source Android est `features/home/impl/datasource/RoomListDataSource.kt`. Ell
 
 Résultat : cohérence API `PASS`; garde-fou et tests source `PASS` (preuve statique); reproduction interface Android et comparaison visuelle PC/Android `NON VÉRIFIÉES`. Une recette appareil est requise avant toute correction supplémentaire afin de distinguer un même `room_id` répété de deux salons légitimes portant le même nom.
 
+### E09.05 / E09.08 — accès Contacts natif et noms
+
+La décision du programme au commit `dade2e7d026aeb9f3d348af0f801768de0dbc7fe` confirme l'accès Contacts natif, sans réintroduire l'ancien module personnalisé. Android possède déjà le parcours `StartChatNode` → `StartChatPresenter` → `UserListView` → `UserRepository`/`/_matrix/client/v3/user_directory/search`; les lignes de résultat utilisent `MatrixUserRow`, qui conserve le nom Matrix et l'identifiant technique pour distinguer les homonymes. `DefaultStartDMAction` conserve la création DM sans chiffrement imposé.
+
+Le bouton d'accès permanent existant qui ouvrait ce parcours est désormais libellé `Contacts` dans `HomeView.kt`, sans changement de callback, de stockage ou de navigation. La recherche native Web Element reste inchangée et ses mécanismes d'annuaire/recherche natifs sont conservés. Aucun carnet parallèle ni module Contacts personnalisé n'a été ajouté.
+
+Le contrôle de présence du libellé et le diff source sont PASS. Le test Gradle ciblé `:features:home:impl:testDebugUnitTest` a été lancé, mais aucun rapport exploitable n'a été produit par l'environnement local : résultat `NON VÉRIFIÉ`. Aucun APK intermédiaire n'a été fabriqué. La recherche par nom, la sélection et la recette PC/Android réelle restent à valider sur interfaces.
+
+La PR Tchap #103 consultée remplace le test de build par `showMatrixId`; Écho reprend ce mécanisme avec `FeatureFlags.ShowMatrixId`, désactivé par défaut, propagé au room list et à sa recherche. Les suggestions affichent le nom enregistré ; `RoomDetailsView` conserve l'identifiant uniquement en recours lorsque le nom est absent. Les identifiants restent internes aux objets Matrix et callbacks. La source Tchap Web consultée confirme `searchUserDirectory` et la protection contre les résultats obsolètes ; la source Web Écho n'est pas présente dans ce checkout et aucun artefact généré n'a été modifié.
+
+Preuves après correction : `git diff --check` PASS ; périmètre code limité aux surfaces noms/Contacts ; aucun changement de stockage, chiffrement, notifications ou sessions. Le test Gradle ciblé reste en cours au moment de cette consignation. Recette authentifiée PC/Android, permissions d'annuaire, homonymes et unicité de création DM : NON VÉRIFIÉS sans interface et sans build APK intermédiaire.
+
