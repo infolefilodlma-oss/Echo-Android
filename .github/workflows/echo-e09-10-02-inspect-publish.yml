@@ -11,6 +11,10 @@ on:
         description: "Existing APK artifact ID"
         required: true
         default: "16081298457"
+      candidate_sha:
+        description: "Exact candidate commit that produced the artifact"
+        required: true
+        default: "1c88287558fbb4573f12a4b702ce67e3f1c0ab1d"
       previous_tag:
         description: "Previously distributed recipe tag used for compatibility"
         required: true
@@ -33,6 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.source_run_id }}
           ARTIFACT_ID: ${{ inputs.artifact_id }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
         run: |
           set -euo pipefail
           mkdir -p work/current work/previous
@@ -40,7 +45,7 @@ jobs:
             "/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > work/artifact.zip
           unzip -q work/artifact.zip -d work/current
           test "$(find work/current -type f -name '*.apk' | wc -l)" = 1
-          test "$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq .head_sha)" = "1c88287558fbb4573f12a4b702ce67e3f1c0ab1d"
+          test "$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq .head_sha)" = "$CANDIDATE_SHA"
 
       - name: Download previously distributed recipe APK
         env:
