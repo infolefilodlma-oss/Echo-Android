@@ -79,7 +79,9 @@ La branche dédiée `e09/contacts-native` conserve `ec7180617b`, qui retire la r
 
 La PR n°7 a déclenché les contrôles CI existants. Les contrôles shell, documentation, patterns interdits et zizmor sont PASS. `Runs unit tests` et `Validate` sont NON VÉRIFIÉS : le checkout Git LFS échoue avant les tests sur des objets absents du serveur (`404`, run `47793166284` et `47793166491`). Aucun test interrompu n'est déclaré réussi.
 
-### Incident Git LFS — run 47793166491
+### Révision du protocole et incident Git LFS — run 47793166491
+
+Le protocole maître v2.4 a été contrôlé depuis le commit `eaf70ff7709538b72e991d0f08218b3dcf757e24`, blob `af54b8abaa52b9b57900cebc70f7264a4d1731a1`, puis synchronisé sur le VPS. La copie `/etc/lefil/PROTOCOLE-MODIFICATIONS.md` est `root:root`, mode `0644`, SHA-256 `b2aed0f007f255032e7dd25ddbc4fc6fd37f654e1cc3d8873901e5edcb3a8022`. La copie précédente v2.2 est sauvegardée sous `/etc/lefil/PROTOCOLE-MODIFICATIONS.md.bak-20261207-v22`.
 
 Le journal complet du job `146540231587` a été extrait sans relancer le run. Il signale `4 194` objets SHA-256 uniques absents du stockage LFS GitHub, correspondant à `4 577` pointeurs/fichiers de la branche. La correspondance exhaustive hash/taille/chemin a été générée dans `/tmp/echo-e09-missing-lfs-map.tsv`; la liste exhaustive des hashes est dans `/tmp/echo-e09-missing-lfs-47793166491.txt`.
 
