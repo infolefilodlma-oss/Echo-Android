@@ -73,3 +73,55 @@ La publication et l'intégrité sont PASS. La réception effective des notificat
 
 Sauvegarde ciblée hors arborescence applicative : `/home/philippea/echo-e09-02ter-backup-ba7cedce1a`. Le rollback applicatif consiste à revenir au commit parent de ce lot, sans toucher aux comptes, sessions, données, clés, serveurs ou configurations externes.
 
+## E09 — reprise consolidée du 7 décembre
+
+La branche dédiée `e09/contacts-native` conserve `ec7180617b`, qui retire la route Contacts personnalisée. Le commit `155427e596` supprime ensuite les références résiduelles `contactsOnly`, `navigateToContacts`, `onContactsClick` et `onMyContactsClick`, ainsi que le test et les chaînes de cette action. La recherche native Matrix `UserListView` est conservée.
+
+La PR n°7 a déclenché les contrôles CI existants. Les contrôles shell, documentation, patterns interdits et zizmor sont PASS. `Runs unit tests` et `Validate` sont NON VÉRIFIÉS : le checkout Git LFS échoue avant les tests sur des objets absents du serveur (`404`, run `47793166284` et `47793166491`). Aucun test interrompu n'est déclaré réussi.
+
+### Révision du protocole et incident Git LFS — run 47793166491
+
+Le protocole maître v2.4 a été contrôlé depuis le commit `eaf70ff7709538b72e991d0f08218b3dcf757e24`, blob `af54b8abaa52b9b57900cebc70f7264a4d1731a1`, puis synchronisé sur le VPS. La copie `/etc/lefil/PROTOCOLE-MODIFICATIONS.md` est `root:root`, mode `0644`, SHA-256 `b2aed0f007f255032e7dd25ddbc4fc6fd37f654e1cc3d8873901e5edcb3a8022`. La copie précédente v2.2 est sauvegardée sous `/etc/lefil/PROTOCOLE-MODIFICATIONS.md.bak-20261207-v22`.
+
+Le journal complet du job `146540231587` a été extrait sans relancer le run. Il signale `4 194` objets SHA-256 uniques absents du stockage LFS GitHub, correspondant à `4 577` pointeurs/fichiers de la branche. La correspondance exhaustive hash/taille/chemin a été générée dans `/tmp/echo-e09-missing-lfs-map.tsv`; la liste exhaustive des hashes est dans `/tmp/echo-e09-missing-lfs-47793166491.txt`.
+
+Le dépôt local ne contient aucun cache LFS (`.git/lfs` vide) et l'outil `git-lfs` n'est pas installé dans l'environnement d'intervention. Un sondage authentifié de l'endpoint LFS GitHub retourne HTTP 200 mais une erreur 404 par objet pour les objets testés ; aucun objet n'a donc été restauré ni poussé. Les pointeurs Git, l'historique, la branche `e09/contacts-native`, la PR n°7 et les ressources n'ont pas été modifiés.
+
+Le clone amont Element X a été inspecté à la référence `8ef70888aeb5ca8eb94071ee3ce29490e4c494d7`. `4 505` chemins manquants existent dans son arbre, mais aucune restauration n'est autorisée sans obtenir puis vérifier le contenu binaire exact (taille et SHA-256) ; la seule présence du chemin ne démontre pas l'équivalence du contenu LFS. La restauration et la relance des contrôles CI restent donc `NON VÉRIFIÉES`/bloquées. Aucun remplacement inventé, désactivation LFS, contournement CI ou build n'a été effectué.
+
+E09.09 reste techniquement présent : les créations DM et salons passent `isEncryped = false`/`isEncrypted = false` par défaut, tandis que les salons chiffrés existants et les mécanismes de clés ne sont pas effacés. La recette PC/Android, la réception de notifications sur appareil réel et l'anomalie de salons doublés restent NON VÉRIFIÉES. Aucune suppression, purge, réinitialisation de session ou nouvelle fabrication n'a été effectuée.
+
+### E09.09 — consolidation serveur et API Matrix
+
+Le VPS charge Synapse depuis `/etc/matrix-synapse/homeserver.yaml` et `/etc/matrix-synapse/conf.d/*.yaml`. Le drop-in `/etc/matrix-synapse/conf.d/e2ee_default_off.yaml` contient désormais `encryption_enabled_by_default_for_room_type: "off"` et `extra_well_known_client_content` avec `io.element.e2ee.default: false`. La sauvegarde est `/etc/matrix-synapse/conf.d/e2ee_default_off.yaml.backup-20261207-e09-09`. Synapse a été redémarré et reste `active`.
+
+La réponse `.well-known` est effectivement servie par Nginx via `/etc/nginx/conf.d/talk.le-fil.net.d/synapse.conf.inc`, sauvegardé sous `/etc/nginx/conf.d/talk.le-fil.net.d/synapse.conf.inc.backup-20261207-e09-09`. Après `nginx -t` PASS et rechargement, la réponse conserve les propriétés existantes et expose `io.element.e2ee: {"default": false}` ; l'ancienne clé `im.vector.riot.e2ee` est absente.
+
+Tests API réalisés avec deux comptes de recette existants, sans consigner de secret :
+
+- groupe privé non chiffré créé : PASS ; `m.room.encryption` absent (HTTP 404) ;
+- échange A→B et B→A : PASS ; deux messages retrouvés via l'API `/messages` ;
+- salon dédié de chiffrement volontaire : PASS ; état absent avant activation (HTTP 404), puis événement `m.room.encryption` volontaire avec `m.megolm.v1.aes-sha2`, confirmé par lecture API.
+
+Ces preuves sont des tests API, pas une recette d'interface PC/Android. La recette réelle des applications, des redémarrages et de la conservation d'affichage reste à exécuter séparément. Aucun salon, message, compte ou clé existant n'a été supprimé et aucun APK n'a été fabriqué.
+
+### E09.11 — diagnostic des salons en double
+
+Le même compte de recette a été interrogé par `/_matrix/client/v3/sync?timeout=0` après les tests E09.09 : 7 salons joints, 0 invitation, 0 doublon de `room_id`. L'API Matrix ne démontre donc pas deux entrées distinctes pour un même salon ; aucune suppression, fusion ou purge n'est justifiée.
+
+La source Android est `features/home/impl/datasource/RoomListDataSource.kt`. Elle consomme `RoomListService.createRoomList(Source.All)`, associe les éléments par `roomId` via `MutableListDiffCache`, détecte les répétitions et émet `distinctBy { it.roomId }` en cas de doublon. Les tests ciblés existants couvrent la répétition d'un même `room_id` et l'interleaving changement de date/synchronisation : `RoomListDataSourceTest` lignes 115 et 150. La cause d'une éventuelle duplication visuelle PC/Android n'est pas démontrée par l'API ni par le code inspecté ; aucune modification fonctionnelle n'est appliquée dans ce lot.
+
+Résultat : cohérence API `PASS`; garde-fou et tests source `PASS` (preuve statique); reproduction interface Android et comparaison visuelle PC/Android `NON VÉRIFIÉES`. Une recette appareil est requise avant toute correction supplémentaire afin de distinguer un même `room_id` répété de deux salons légitimes portant le même nom.
+
+### E09.05 / E09.08 — accès Contacts natif et noms
+
+La décision du programme au commit `dade2e7d026aeb9f3d348af0f801768de0dbc7fe` confirme l'accès Contacts natif, sans réintroduire l'ancien module personnalisé. Android possède déjà le parcours `StartChatNode` → `StartChatPresenter` → `UserListView` → `UserRepository`/`/_matrix/client/v3/user_directory/search`; les lignes de résultat utilisent `MatrixUserRow`, qui conserve le nom Matrix et l'identifiant technique pour distinguer les homonymes. `DefaultStartDMAction` conserve la création DM sans chiffrement imposé.
+
+Le bouton d'accès permanent existant qui ouvrait ce parcours est désormais libellé `Contacts` dans `HomeView.kt`, sans changement de callback, de stockage ou de navigation. La recherche native Web Element reste inchangée et ses mécanismes d'annuaire/recherche natifs sont conservés. Aucun carnet parallèle ni module Contacts personnalisé n'a été ajouté.
+
+Le contrôle de présence du libellé et le diff source sont PASS. Le test Gradle ciblé `:features:home:impl:testDebugUnitTest` a été lancé, mais aucun rapport exploitable n'a été produit par l'environnement local : résultat `NON VÉRIFIÉ`. Aucun APK intermédiaire n'a été fabriqué. La recherche par nom, la sélection et la recette PC/Android réelle restent à valider sur interfaces.
+
+La PR Tchap #103 consultée remplace le test de build par `showMatrixId`; Écho reprend ce mécanisme avec `FeatureFlags.ShowMatrixId`, désactivé par défaut, propagé au room list et à sa recherche. Les suggestions affichent le nom enregistré ; `RoomDetailsView` conserve l'identifiant uniquement en recours lorsque le nom est absent. Les identifiants restent internes aux objets Matrix et callbacks. La source Tchap Web consultée confirme `searchUserDirectory` et la protection contre les résultats obsolètes ; la source Web Écho n'est pas présente dans ce checkout et aucun artefact généré n'a été modifié.
+
+Preuves après correction : `git diff --check` PASS ; périmètre code limité aux surfaces noms/Contacts ; aucun changement de stockage, chiffrement, notifications ou sessions. Le test Gradle ciblé reste en cours au moment de cette consignation. Recette authentifiée PC/Android, permissions d'annuaire, homonymes et unicité de création DM : NON VÉRIFIÉS sans interface et sans build APK intermédiaire.
+

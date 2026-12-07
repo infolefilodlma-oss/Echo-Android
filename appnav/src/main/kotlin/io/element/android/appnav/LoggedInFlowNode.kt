@@ -279,9 +279,6 @@ class LoggedInFlowNode(
         data object CreateRoom : NavTarget
 
         @Parcelize
-        data object Contacts : NavTarget
-
-        @Parcelize
         data object CreateSpace : NavTarget
 
         @Parcelize
@@ -336,10 +333,6 @@ class LoggedInFlowNode(
 
                     override fun navigateToCreateRoom() {
                         backstack.push(NavTarget.CreateRoom)
-                    }
-
-                    override fun navigateToContacts() {
-                        backstack.push(NavTarget.Contacts)
                     }
 
                     override fun navigateToCreateSpace() {
@@ -525,23 +518,6 @@ class LoggedInFlowNode(
                     parentNode = this,
                     buildContext = buildContext,
                     callback = callback,
-                )
-            }
-            NavTarget.Contacts -> {
-                val callback = object : StartChatEntryPoint.Callback {
-                    override fun onRoomCreated(roomIdOrAlias: RoomIdOrAlias, serverNames: List<String>) {
-                        backstack.replace(NavTarget.Room(roomIdOrAlias = roomIdOrAlias, serverNames = serverNames))
-                    }
-
-                    override fun navigateToRoomDirectory() {
-                        backstack.push(NavTarget.RoomDirectory)
-                    }
-                }
-                startChatEntryPoint.createNode(
-                    parentNode = this,
-                    buildContext = buildContext,
-                    callback = callback,
-                    contactsOnly = true,
                 )
             }
             is NavTarget.CreateSpace -> {

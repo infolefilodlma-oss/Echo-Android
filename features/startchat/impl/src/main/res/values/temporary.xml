@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="screen_start_chat_action_my_contacts">My contacts</string>
   <string name="screen_start_chat_action_invite_by_email">Invite by email</string>
   <string name="screen_start_chat_invitation_subject">Join Écho</string>
   <string name="screen_start_chat_invitation_body">Discover Écho and join me there: %1$s</string>

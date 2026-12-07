@@ -61,13 +61,11 @@ class StartChatFlowNode(
     }
 
     private val callback: StartChatEntryPoint.Callback = callback()
-    private val contactsOnly = callback.contactsOnly
     private val navigator = DefaultStartChatNavigator(
         backstack = backstack,
         overlay = overlay,
         openRoom = callback::onRoomCreated,
         openRoomDirectory = callback::navigateToRoomDirectory,
-        contactsOnly = contactsOnly,
     )
 
     override fun resolve(navTarget: NavTarget, buildContext: BuildContext): Node {

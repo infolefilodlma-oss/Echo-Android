@@ -6,11 +6,15 @@ on:
       source_run_id:
         description: "Successful APK workflow run"
         required: true
-        default: "47770119812"
+        default: "47866913990"
       artifact_id:
         description: "Existing APK artifact ID"
         required: true
-        default: "16039331207"
+        default: "16081298457"
+      candidate_sha:
+        description: "Exact candidate commit that produced the artifact"
+        required: true
+        default: "1c88287558fbb4573f12a4b702ce67e3f1c0ab1d"
       previous_tag:
         description: "Previously distributed recipe tag used for compatibility"
         required: true
@@ -33,6 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.source_run_id }}
           ARTIFACT_ID: ${{ inputs.artifact_id }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
         run: |
           set -euo pipefail
           mkdir -p work/current work/previous
@@ -40,7 +45,7 @@ jobs:
             "/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > work/artifact.zip
           unzip -q work/artifact.zip -d work/current
           test "$(find work/current -type f -name '*.apk' | wc -l)" = 1
-          test "$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq .head_sha)" = "8bce8c0282ac4ef010c98952d8c6a07317b09b0f"
+          test "$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq .head_sha)" = "$CANDIDATE_SHA"
 
       - name: Download previously distributed recipe APK
         env:
@@ -89,8 +94,15 @@ jobs:
           fi
           "$aapt" dump badging "$apk" | tee work/current-badging.txt
           "$aapt" dump badging "$previous" | tee work/previous-badging.txt
-          grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'" work/current-badging.txt || { echo 'FAIL: current package/versionCode'; exit 1; }
-          grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'" work/previous-badging.txt || { echo 'FAIL: previous package/versionCode'; exit 1; }
+          current_package="$(sed -n "s/^package: name='\([^']*\)' versionCode='\([^']*\)'.*/\1/p" work/current-badging.txt)"
+          current_version="$(sed -n "s/^package: name='\([^']*\)' versionCode='\([^']*\)'.*/\2/p" work/current-badging.txt)"
+          previous_package="$(sed -n "s/^package: name='\([^']*\)' versionCode='\([^']*\)'.*/\1/p" work/previous-badging.txt)"
+          previous_version="$(sed -n "s/^package: name='\([^']*\)' versionCode='\([^']*\)'.*/\2/p" work/previous-badging.txt)"
+          test "$current_package" = "net.lefil.echo.debug" || { echo 'FAIL: current package'; exit 1; }
+          test "$previous_package" = "$current_package" || { echo 'FAIL: package changed'; exit 1; }
+          test "$current_version" -gt "$previous_version" || { echo "FAIL: versionCode $current_version is not greater than $previous_version"; exit 1; }
+          grep -q "native-code: 'arm64-v8a'" work/current-badging.txt || { echo 'FAIL: current ABI'; exit 1; }
+          grep -q "native-code: 'arm64-v8a'" work/previous-badging.txt || { echo 'FAIL: previous ABI'; exit 1; }
           sha256sum "$apk" | tee work/current.sha256
           sha256sum "$previous" | tee work/previous.sha256
 

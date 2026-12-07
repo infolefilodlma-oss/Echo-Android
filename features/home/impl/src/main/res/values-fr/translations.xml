@@ -19,7 +19,6 @@
   <string name="screen_home_tab_chats">"Conversations"</string>
   <string name="screen_home_tab_search">"Recherche"</string>
   <string name="screen_home_tab_spaces">"Espaces"</string>
-  <string name="screen_home_tab_contacts">"Contacts"</string>
   <string name="screen_invites_decline_chat_message">"Êtes-vous sûr de vouloir décliner l’invitation à rejoindre %1$s ?"</string>
   <string name="screen_invites_decline_chat_title">"Refuser l’invitation"</string>
   <string name="screen_invites_decline_direct_chat_message">"Êtes-vous sûr de vouloir refuser cette discussion privée avec %1$s ?"</string>

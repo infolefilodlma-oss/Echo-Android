@@ -60,11 +60,9 @@ fun StartChatView(
     onNewRoomClick: () -> Unit,
     onOpenDM: (RoomId) -> Unit,
     onInviteFriendsClick: () -> Unit,
-    onMyContactsClick: () -> Unit,
     onInviteByEmailClick: () -> Unit,
     onJoinByAddressClick: () -> Unit,
     onRoomDirectorySearchClick: () -> Unit,
-    contactsOnly: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val coroutineScope = rememberCoroutineScope()
@@ -107,12 +105,10 @@ fun StartChatView(
                     state = state,
                     onNewRoomClick = onNewRoomClick,
                     onInviteFriendsClick = onInviteFriendsClick,
-                    onMyContactsClick = onMyContactsClick,
                     onInviteByEmailClick = onInviteByEmailClick,
                     onJoinByAddressClick = onJoinByAddressClick,
                     onRoomDirectorySearchClick = onRoomDirectorySearchClick,
                     onDmClick = onOpenDM,
-                    contactsOnly = contactsOnly,
                 )
             }
         }
@@ -171,31 +167,29 @@ private fun CreateRoomActionButtonsList(
     state: StartChatState,
     onNewRoomClick: () -> Unit,
     onInviteFriendsClick: () -> Unit,
-    onMyContactsClick: () -> Unit,
     onInviteByEmailClick: () -> Unit,
     onJoinByAddressClick: () -> Unit,
     onRoomDirectorySearchClick: () -> Unit,
     onDmClick: (RoomId) -> Unit,
-    contactsOnly: Boolean,
 ) {
     LazyColumn(
         contentPadding = lazyColumnContentPadding,
     ) {
-        if (!contactsOnly) item {
+        item {
             CreateRoomActionButton(
                 iconRes = CompoundDrawables.ic_compound_share_android,
                 text = stringResource(id = CommonStrings.action_invite_friends_to_app, state.applicationName),
                 onClick = onInviteFriendsClick,
             )
         }
-        if (!contactsOnly) item {
+        item {
             CreateRoomActionButton(
                 iconRes = CompoundDrawables.ic_compound_plus,
                 text = stringResource(id = R.string.screen_create_room_action_create_room),
                 onClick = onNewRoomClick,
             )
         }
-        if (!contactsOnly) item {
+        item {
             CreateRoomActionButton(
                 iconRes = CompoundDrawables.ic_compound_list_bulleted,
                 text = stringResource(id = R.string.screen_room_directory_search_title),
@@ -203,13 +197,6 @@ private fun CreateRoomActionButtonsList(
             )
         }
         item {
-            CreateRoomActionButton(
-                iconRes = CompoundDrawables.ic_compound_share_android,
-                text = stringResource(id = R.string.screen_start_chat_action_my_contacts),
-                onClick = onMyContactsClick,
-            )
-        }
-        if (!contactsOnly) item {
             CreateRoomActionButton(
                 iconRes = CompoundDrawables.ic_compound_share_android,
                 text = stringResource(id = R.string.screen_start_chat_action_invite_by_email),
@@ -285,7 +272,6 @@ internal fun StartChatViewPreview(@PreviewParameter(StartChatStatePreviewParam::
             onOpenDM = {},
             onInviteFriendsClick = {},
             onJoinByAddressClick = {},
-            onMyContactsClick = {},
             onInviteByEmailClick = {},
             onRoomDirectorySearchClick = {},
         )

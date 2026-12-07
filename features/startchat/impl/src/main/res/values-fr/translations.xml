@@ -2,7 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="screen_create_room_action_create_room">"Nouveau salon"</string>
   <string name="screen_room_directory_search_title">"Annuaire des salons"</string>
-  <string name="screen_start_chat_action_my_contacts">"Mes contacts"</string>
   <string name="screen_start_chat_action_invite_by_email">"Inviter par e-mail"</string>
   <string name="screen_start_chat_invitation_subject">"Rejoindre Écho"</string>
   <string name="screen_start_chat_invitation_body">"Découvrez Écho et rejoignez-moi : %1$s"</string>

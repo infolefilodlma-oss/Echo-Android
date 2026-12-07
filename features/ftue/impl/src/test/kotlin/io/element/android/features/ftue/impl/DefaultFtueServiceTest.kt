@@ -116,12 +116,7 @@ class DefaultFtueServiceTest {
 
         service.ftueStepStateFlow.test {
             assertThat(awaitItem()).isEqualTo(InternalFtueState.Unknown)
-            // Session verification
-            assertThat(awaitItem()).isEqualTo(InternalFtueState.Incomplete(FtueStep.SessionVerification))
-            sessionVerificationService.emitVerifiedStatus(SessionVerifiedStatus.Verified)
-            // User completes verification
-            service.onUserCompletedSessionVerification()
-            // Notifications opt in
+            // Ordinary login proceeds without mandatory cryptographic verification.
             assertThat(awaitItem()).isEqualTo(InternalFtueState.Incomplete(FtueStep.NotificationsOptIn))
             permissionStateProvider.setPermissionGranted()
             // Simulate event from NotificationsOptInNode.Callback.onNotificationsOptInFinished
@@ -188,6 +183,24 @@ class DefaultFtueServiceTest {
             assertThat(awaitItem()).isEqualTo(InternalFtueState.Unknown)
             // Skip verification, go directly to notifications
             assertThat(awaitItem()).isEqualTo(InternalFtueState.Incomplete(FtueStep.NotificationsOptIn))
+        }
+    }
+
+    @Test
+    fun `NotVerified without skip preference does not block ordinary login`() = runTest {
+        val sessionVerificationService = FakeSessionVerificationService()
+        val service = createDefaultFtueService(
+            sessionVerificationService = sessionVerificationService,
+            analyticsService = FakeAnalyticsService(),
+            permissionStateProvider = FakePermissionStateProvider(permissionGranted = true),
+            lockScreenService = FakeLockScreenService().apply { setIsPinSetup(true) },
+        )
+
+        sessionVerificationService.emitVerifiedStatus(SessionVerifiedStatus.NotVerified)
+
+        service.ftueStepStateFlow.test {
+            assertThat(awaitItem()).isEqualTo(InternalFtueState.Unknown)
+            assertThat(awaitItem()).isEqualTo(InternalFtueState.Complete)
         }
     }
 

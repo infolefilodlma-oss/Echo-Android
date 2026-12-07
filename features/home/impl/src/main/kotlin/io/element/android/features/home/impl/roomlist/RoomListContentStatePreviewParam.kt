@@ -47,6 +47,7 @@ internal fun aRoomsContentState(
     showAllActivity: Boolean = false,
     seenRoomInvites: Set<RoomId> = emptySet(),
 ) = RoomListContentState.Rooms(
+    showMatrixId = false,
     securityBannerState = securityBannerState,
     showNewNotificationSoundBanner = showNewNotificationSoundBanner,
     showSwipeAvatarBanner = showSwipeAvatarBanner,

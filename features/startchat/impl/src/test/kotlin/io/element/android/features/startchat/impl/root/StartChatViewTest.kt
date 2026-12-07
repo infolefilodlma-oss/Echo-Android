@@ -81,18 +81,6 @@ class StartChatViewTest : RobolectricTest() {
 
     @Config(qualifiers = "h1024dp")
     @Test
-    fun `clicking on My contacts invokes the expected callback`() = runAndroidComposeUiTest {
-        ensureCalledOnce {
-            setStartChatView(
-                aCreateRoomRootState(),
-                onMyContactsClick = it,
-            )
-            onNodeWithText(activity!!.getString(R.string.screen_start_chat_action_my_contacts)).performClick()
-        }
-    }
-
-    @Config(qualifiers = "h1024dp")
-    @Test
     fun `clicking on Invite people preserves the existing callback`() = runAndroidComposeUiTest {
         ensureCalledOnce {
             setStartChatView(
@@ -159,7 +147,6 @@ private fun AndroidComposeUiTest<ComponentActivity>.setStartChatView(
     onNewRoomClick: () -> Unit = EnsureNeverCalled(),
     onOpenDM: (RoomId) -> Unit = EnsureNeverCalledWithParam(),
     onInviteFriendsClick: () -> Unit = EnsureNeverCalled(),
-    onMyContactsClick: () -> Unit = EnsureNeverCalled(),
     onInviteByEmailClick: () -> Unit = EnsureNeverCalled(),
     onJoinRoomByAddressClick: () -> Unit = EnsureNeverCalled(),
     onRoomDirectorySearchClick: () -> Unit = EnsureNeverCalled(),
@@ -171,7 +158,6 @@ private fun AndroidComposeUiTest<ComponentActivity>.setStartChatView(
             onNewRoomClick = onNewRoomClick,
             onOpenDM = onOpenDM,
             onInviteFriendsClick = onInviteFriendsClick,
-            onMyContactsClick = onMyContactsClick,
             onInviteByEmailClick = onInviteByEmailClick,
             onJoinByAddressClick = onJoinRoomByAddressClick,
             onRoomDirectorySearchClick = onRoomDirectorySearchClick,

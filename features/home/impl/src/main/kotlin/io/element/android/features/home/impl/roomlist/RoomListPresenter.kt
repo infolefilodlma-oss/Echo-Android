@@ -134,7 +134,6 @@ class RoomListPresenter(
         val showAllActivity by produceState(initialValue = false) {
             featureFlagService.isFeatureEnabledFlow(ShowAllActivityInRoomListFeature).collect { value = it }
         }
-
         fun handleEvent(event: RoomListEvent) {
             when (event) {
                 is RoomListEvent.UpdateVisibleRange -> coroutineScope.launch {
@@ -271,6 +270,7 @@ class RoomListPresenter(
         }
         val seenRoomInvites by remember { seenInvitesStore.seenRoomIds() }.collectAsState(emptySet())
         val securityBannerState by rememberSecurityBannerState(securityBannerDismissed)
+        val showMatrixId by featureFlagService.isFeatureEnabledFlow(FeatureFlags.ShowMatrixId).collectAsState(false)
         return when {
             showEmpty -> RoomListContentState.Empty(
                 securityBannerState = securityBannerState,
@@ -280,6 +280,7 @@ class RoomListPresenter(
                 coldStartWatcher.onRoomListVisible()
 
                 RoomListContentState.Rooms(
+                    showMatrixId = showMatrixId,
                     securityBannerState = securityBannerState,
                     showNewNotificationSoundBanner = showNewNotificationSoundBanner,
                     showSwipeAvatarBanner = showSwipeAvatarBanner,

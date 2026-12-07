@@ -19,11 +19,9 @@ interface StartChatEntryPoint : FeatureEntryPoint {
         parentNode: Node,
         buildContext: BuildContext,
         callback: Callback,
-        contactsOnly: Boolean = false,
     ): Node
 
     interface Callback : Plugin {
-        val contactsOnly: Boolean get() = false
         fun onRoomCreated(roomIdOrAlias: RoomIdOrAlias, serverNames: List<String>)
         fun navigateToRoomDirectory()
     }
