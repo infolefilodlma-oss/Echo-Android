@@ -172,7 +172,9 @@ private fun SuggestionItemView(
                 }
             }
             Text(
-                text = subtitle,
+                // Keep the display name visible for members without a subtitle;
+                // the final empty fallback satisfies Compose's non-null text contract.
+                text = subtitle ?: title ?: "",
                 style = ElementTheme.typography.fontBodySmRegular,
                 color = ElementTheme.colors.textSecondary,
                 maxLines = 2,
