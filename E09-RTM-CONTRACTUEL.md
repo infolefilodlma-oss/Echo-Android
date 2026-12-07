@@ -53,6 +53,10 @@ Le type `OtherState` est conservé jusqu'à `TimelineItemContentStateFactory`, o
 
 ## Contrôles de ce lot
 
+### E09.10.01 — Firebase Android (préparation CI)
+
+Le workflow `echo-android-apk.yml` vérifie désormais, uniquement sur le runner GitHub, la présence du secret `FIREBASE_ECHO_GOOGLE_SERVICES_JSON_BASE64`, puis décode le document dans un fichier temporaire non suivi. `tools/echo/generate-firebase-resources.py` refuse un document absent, le projet `vector-alpha`, le Sender ID `912726360885` ou un package Android différent de `net.lefil.echo`, et génère les ressources Firebase pour `humhub-lefil` / `914666467884`. Le document secret n'est ni affiché ni enregistré dans Git. Les tests CLI associés sont exécutés localement ; la correspondance avec le secret réel et la compilation restent à prouver par un run CI unique. Les notifications ne sont pas déclarées fonctionnelles sans preuve de réception en arrière-plan, application fermée et écran verrouillé.
+
 À exécuter avant commit : `bash tools/echo/verify-compliance.sh`, validation XML par Python `ElementTree`, vérification YAML du workflow, contrôle des imports/symboles/appelants et `git diff --check`. Aucun Gradle, émulateur, test Compose/Robolectric, test réseau, capture, test TalkBack ou recette smartphone n'est déclaré exécuté.
 
 ## Rollback

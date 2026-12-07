@@ -31,6 +31,17 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Validate Firebase configuration
+        env:
+          FIREBASE_JSON_B64: ${{ secrets.FIREBASE_ECHO_GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          test -n "$FIREBASE_JSON_B64"
+          tmp_json="$(mktemp)"
+          trap 'rm -f "$tmp_json"' EXIT
+          printf '%s' "$FIREBASE_JSON_B64" | base64 --decode > "$tmp_json"
+          python3 tools/echo/generate-firebase-resources.py --input "$tmp_json" --output libraries/pushproviders/firebase/src/main/res/values/firebase.xml
+          cp libraries/pushproviders/firebase/src/main/res/values/firebase.xml libraries/pushproviders/firebase/src/debug/res/values/firebase.xml
+
       - name: Assemble test APK
         run: ./gradlew -Pecho.public-build=true :app:assembleGplayDebug --no-configuration-cache --stacktrace
 
