@@ -105,3 +105,11 @@ Tests API réalisés avec deux comptes de recette existants, sans consigner de s
 
 Ces preuves sont des tests API, pas une recette d'interface PC/Android. La recette réelle des applications, des redémarrages et de la conservation d'affichage reste à exécuter séparément. Aucun salon, message, compte ou clé existant n'a été supprimé et aucun APK n'a été fabriqué.
 
+### E09.11 — diagnostic des salons en double
+
+Le même compte de recette a été interrogé par `/_matrix/client/v3/sync?timeout=0` après les tests E09.09 : 7 salons joints, 0 invitation, 0 doublon de `room_id`. L'API Matrix ne démontre donc pas deux entrées distinctes pour un même salon ; aucune suppression, fusion ou purge n'est justifiée.
+
+La source Android est `features/home/impl/datasource/RoomListDataSource.kt`. Elle consomme `RoomListService.createRoomList(Source.All)`, associe les éléments par `roomId` via `MutableListDiffCache`, détecte les répétitions et émet `distinctBy { it.roomId }` en cas de doublon. Les tests ciblés existants couvrent la répétition d'un même `room_id` et l'interleaving changement de date/synchronisation : `RoomListDataSourceTest` lignes 115 et 150. La cause d'une éventuelle duplication visuelle PC/Android n'est pas démontrée par l'API ni par le code inspecté ; aucune modification fonctionnelle n'est appliquée dans ce lot.
+
+Résultat : cohérence API `PASS`; garde-fou et tests source `PASS` (preuve statique); reproduction interface Android et comparaison visuelle PC/Android `NON VÉRIFIÉES`. Une recette appareil est requise avant toute correction supplémentaire afin de distinguer un même `room_id` répété de deux salons légitimes portant le même nom.
+
