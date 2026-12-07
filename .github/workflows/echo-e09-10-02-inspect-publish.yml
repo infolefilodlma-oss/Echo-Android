@@ -1,0 +1,102 @@
+name: Écho E09.10.02 inspect and publish recipe
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful APK workflow run"
+        required: true
+        default: "47770119812"
+      artifact_id:
+        description: "Existing APK artifact ID"
+        required: true
+        default: "16039331207"
+      previous_tag:
+        description: "Previously distributed recipe tag used for compatibility"
+        required: true
+        default: "1.0.1-recette"
+      recipe_tag:
+        description: "New distinct recipe tag"
+        required: true
+        default: "e09.10.02-firebase-20261207"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  inspect-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download exact existing artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.source_run_id }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/current work/previous
+          gh api -H 'Accept: application/vnd.github+json' \
+            "/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > work/artifact.zip
+          unzip -q work/artifact.zip -d work/current
+          test "$(find work/current -type f -name '*.apk' | wc -l)" = 1
+          test "$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq .head_sha)" = "8bce8c0282ac4ef010c98952d8c6a07317b09b0f"
+
+      - name: Download previously distributed recipe APK
+        env:
+          PREVIOUS_TAG: ${{ inputs.previous_tag }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/${PREVIOUS_TAG}/Echo.apk" \
+            -o work/previous/Echo.apk
+
+      - name: Verify APK signature, identity and compatibility
+        run: |
+          set -euo pipefail
+          apk="$(find work/current -type f -name '*.apk' -print -quit)"
+          previous=work/previous/Echo.apk
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1 || true)"
+          if [ -z "$apksigner" ]; then
+            sdkmanager "build-tools;35.0.0"
+            apksigner="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          fi
+          test -x "$apksigner"
+          "$apksigner" verify --verbose --print-certs "$apk" > work/current-signature.txt
+          "$apksigner" verify --verbose --print-certs "$previous" > work/previous-signature.txt
+          grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' work/current-signature.txt
+          grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' work/previous-signature.txt
+          grep 'Signer #1 certificate SHA-256 digest:' work/current-signature.txt | sort > work/current-cert.txt
+          grep 'Signer #1 certificate SHA-256 digest:' work/previous-signature.txt | sort > work/previous-cert.txt
+          cmp work/current-cert.txt work/previous-cert.txt
+          aapt dump badging "$apk" | grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'"
+          aapt dump badging "$previous" | grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'"
+          sha256sum "$apk" | tee work/current.sha256
+          sha256sum "$previous" | tee work/previous.sha256
+
+      - name: Publish exact APK as a new prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECIPE_TAG: ${{ inputs.recipe_tag }}
+        run: |
+          set -euo pipefail
+          test "$(gh release view "$RECIPE_TAG" --json tagName --jq .tagName 2>/dev/null || true)" = ""
+          apk="$(find work/current -type f -name '*.apk' -print -quit)"
+          cp "$apk" work/Echo.apk
+          gh release create "$RECIPE_TAG" work/Echo.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Écho Android — E09.10.02 notifications recette" \
+            --notes "Candidat exact du run ${{ inputs.source_run_id }}. Préversion de recette uniquement." \
+            --prerelease
+
+      - name: Verify public download and digest
+        env:
+          RECIPE_TAG: ${{ inputs.recipe_tag }}
+        run: |
+          set -euo pipefail
+          apk="$(find work/current -type f -name '*.apk' -print -quit)"
+          curl --fail --location --silent --show-error \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/${RECIPE_TAG}/Echo.apk" \
+            -o work/downloaded.apk
+          cmp "$apk" work/downloaded.apk
+          sha256sum work/downloaded.apk | tee work/downloaded.sha256
