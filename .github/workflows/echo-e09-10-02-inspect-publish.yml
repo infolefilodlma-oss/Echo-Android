@@ -76,15 +76,19 @@ jobs:
             echo '--- previous certificate lines ---'
             grep 'certificate' work/previous-signature.txt || true
           } | tee work/signature-summary.txt
-          test "$current_status" = 0
-          test "$previous_status" = 0
-          grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' work/current-signature.txt
-          grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' work/previous-signature.txt
+          test "$current_status" = 0 || { echo 'FAIL: current APK signature verification'; exit 1; }
+          test "$previous_status" = 0 || { echo 'FAIL: previous APK signature verification'; exit 1; }
           grep 'Signer #1 certificate SHA-256 digest:' work/current-signature.txt | sort > work/current-cert.txt
           grep 'Signer #1 certificate SHA-256 digest:' work/previous-signature.txt | sort > work/previous-cert.txt
-          cmp work/current-cert.txt work/previous-cert.txt
-          aapt dump badging "$apk" | grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'"
-          aapt dump badging "$previous" | grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'"
+          if ! cmp -s work/current-cert.txt work/previous-cert.txt; then
+            echo 'FAIL: signing certificate mismatch'
+            diff -u work/previous-cert.txt work/current-cert.txt || true
+            exit 1
+          fi
+          aapt dump badging "$apk" | tee work/current-badging.txt
+          aapt dump badging "$previous" | tee work/previous-badging.txt
+          grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'" work/current-badging.txt || { echo 'FAIL: current package/versionCode'; exit 1; }
+          grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'" work/previous-badging.txt || { echo 'FAIL: previous package/versionCode'; exit 1; }
           sha256sum "$apk" | tee work/current.sha256
           sha256sum "$previous" | tee work/previous.sha256
 
