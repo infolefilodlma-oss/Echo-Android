@@ -1,0 +1,100 @@
+name: Echo E09 APK Recipe Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [e09-acceptance-blocking-tests]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+
+permissions:
+  contents: read
+
+jobs:
+  build-recipe-apk:
+    name: Build E09 Recipe APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout E09 branch
+        uses: actions/checkout@v4
+        with:
+          ref: e09-acceptance-blocking-tests
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Validate Écho compliance
+        run: |
+          if [ -f ./tools/echo/verify-compliance.sh ]; then
+            ./tools/echo/verify-compliance.sh
+          else
+            echo "INFO: Compliance script not found, skipping"
+          fi
+
+      - name: Assemble E09 debug APK
+        run: |
+          ./gradlew -Pecho.public-build=true :app:assembleGplayDebug \
+            --no-configuration-cache --stacktrace
+
+      - name: Extract APK filename and SHA256
+        id: apk-info
+        run: |
+          APK_PATH=$(find app/build/outputs/apk/gplay/debug -name "*-arm64-v8a-debug.apk" | head -1)
+          if [ -z "$APK_PATH" ]; then
+            echo "ERROR: APK not found"
+            exit 1
+          fi
+          APK_SIZE=$(stat -f%z "$APK_PATH" 2>/dev/null || stat -c%s "$APK_PATH")
+          APK_SHA256=$(sha256sum "$APK_PATH" | cut -d' ' -f1)
+          echo "apk_path=$APK_PATH" >> $GITHUB_OUTPUT
+          echo "apk_size=$APK_SIZE" >> $GITHUB_OUTPUT
+          echo "apk_sha256=$APK_SHA256" >> $GITHUB_OUTPUT
+          echo "✓ APK Built: $(basename $APK_PATH) | Size: $(numfmt --to=iec $APK_SIZE 2>/dev/null || echo $APK_SIZE bytes) | SHA256: $APK_SHA256"
+
+      - name: Upload E09 Recipe APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: echo-e09-recipe-apk-${{ github.sha }}
+          path: app/build/outputs/apk/gplay/debug/*-arm64-v8a-debug.apk
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Create release notes
+        run: |
+          cat > /tmp/release-notes.txt <<'EOF'
+          # Echo E09 Recipe APK
+
+          Built from: e09-acceptance-blocking-tests
+          Commit: ${{ github.sha }}
+
+          ## Corrections Applied
+          - E2E verification filter in IncomingVerificationRequestObserver
+          - Notifications enabled without device verification
+          - Content sharing enabled without verification
+          - Support for E2E disabled (recoveryState DISABLED)
+
+          ## What to Test
+          - Login without verification prompts
+          - Private messages (DM) send/receive
+          - Group creation without E2E
+          - Notifications on verified AND non-verified devices
+          - Audio/video calls
+          - File attachments
+          - Zero regression on existing features
+          EOF
+          cat /tmp/release-notes.txt
+
+      - name: Upload release notes
+        uses: actions/upload-artifact@v4
+        with:
+          name: echo-e09-release-notes-${{ github.sha }}
+          path: /tmp/release-notes.txt
+          retention-days: 7
