@@ -79,5 +79,13 @@ La branche dédiée `e09/contacts-native` conserve `ec7180617b`, qui retire la r
 
 La PR n°7 a déclenché les contrôles CI existants. Les contrôles shell, documentation, patterns interdits et zizmor sont PASS. `Runs unit tests` et `Validate` sont NON VÉRIFIÉS : le checkout Git LFS échoue avant les tests sur des objets absents du serveur (`404`, run `47793166284` et `47793166491`). Aucun test interrompu n'est déclaré réussi.
 
+### Incident Git LFS — run 47793166491
+
+Le journal complet du job `146540231587` a été extrait sans relancer le run. Il signale `4 194` objets SHA-256 uniques absents du stockage LFS GitHub, correspondant à `4 577` pointeurs/fichiers de la branche. La correspondance exhaustive hash/taille/chemin a été générée dans `/tmp/echo-e09-missing-lfs-map.tsv`; la liste exhaustive des hashes est dans `/tmp/echo-e09-missing-lfs-47793166491.txt`.
+
+Le dépôt local ne contient aucun cache LFS (`.git/lfs` vide) et l'outil `git-lfs` n'est pas installé dans l'environnement d'intervention. Un sondage authentifié de l'endpoint LFS GitHub retourne HTTP 200 mais une erreur 404 par objet pour les objets testés ; aucun objet n'a donc été restauré ni poussé. Les pointeurs Git, l'historique, la branche `e09/contacts-native`, la PR n°7 et les ressources n'ont pas été modifiés.
+
+Le clone amont Element X a été inspecté à la référence `8ef70888aeb5ca8eb94071ee3ce29490e4c494d7`. `4 505` chemins manquants existent dans son arbre, mais aucune restauration n'est autorisée sans obtenir puis vérifier le contenu binaire exact (taille et SHA-256) ; la seule présence du chemin ne démontre pas l'équivalence du contenu LFS. La restauration et la relance des contrôles CI restent donc `NON VÉRIFIÉES`/bloquées. Aucun remplacement inventé, désactivation LFS, contournement CI ou build n'a été effectué.
+
 E09.09 reste techniquement présent : les créations DM et salons passent `isEncryped = false`/`isEncrypted = false` par défaut, tandis que les salons chiffrés existants et les mécanismes de clés ne sont pas effacés. La recette PC/Android, la réception de notifications sur appareil réel et l'anomalie de salons doublés restent NON VÉRIFIÉES. Aucune suppression, purge, réinitialisation de session ou nouvelle fabrication n'a été effectuée.
 
