@@ -59,6 +59,16 @@ Le workflow `echo-android-apk.yml` vérifie désormais, uniquement sur le runner
 
 À exécuter avant commit : `bash tools/echo/verify-compliance.sh`, validation XML par Python `ElementTree`, vérification YAML du workflow, contrôle des imports/symboles/appelants et `git diff --check`. Aucun Gradle, émulateur, test Compose/Robolectric, test réseau, capture, test TalkBack ou recette smartphone n'est déclaré exécuté.
 
+## E09.10.02 — Livraison de recette Android
+
+Le protocole maître contrôlé est v2.3, blob `6efe6b2b52aa112a82d897ffae52c2739af9aea6a`. Le workflow d'inspection ne reconstruit pas l'application : il réutilise exclusivement le run `47770119812` et l'artefact `16039331207` du commit candidat `8bce8c0282ac4ef010c98952d8c6a07317b09b0f`.
+
+Le run final `47783902584` est PASS. `apksigner` retourne 0 pour les deux APK ; les certificats SHA-256 sont identiques (`b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`). Le package et le versionCode contrôlés sont `net.lefil.echo.debug` et `202611022`. L'APK exact a été publié en préversion `e09.10.02-firebase-20261207`, sans remplacer `Latest` ni modifier les anciennes releases.
+
+Empreinte SHA-256 de l'APK publié et téléchargé : `fa19b5002ba88d46008e403b90c679996902a8f60a307b5385b9ff88a6b24151`. L'URL publique vérifiée sans authentification, après redirections HTTP 200, est : `https://github.com/infolefilodlma-oss/Echo-Android/releases/download/e09.10.02-firebase-20261207/Echo.apk`.
+
+La publication et l'intégrité sont PASS. La réception effective des notifications en arrière-plan, application fermée normalement et écran verrouillé reste TEST À EXÉCUTER ; les notifications ne sont donc pas déclarées fonctionnelles.
+
 ## Rollback
 
 Sauvegarde ciblée hors arborescence applicative : `/home/philippea/echo-e09-02ter-backup-ba7cedce1a`. Le rollback applicatif consiste à revenir au commit parent de ce lot, sans toucher aux comptes, sessions, données, clés, serveurs ou configurations externes.
