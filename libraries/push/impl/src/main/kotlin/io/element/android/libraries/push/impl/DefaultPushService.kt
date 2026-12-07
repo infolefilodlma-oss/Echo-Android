@@ -89,11 +89,7 @@ class DefaultPushService(
     }
 
     override suspend fun ensurePusherIsRegistered(matrixClient: MatrixClient): Result<Unit> {
-        val verificationStatus = matrixClient.sessionVerificationService.sessionVerifiedStatus.first()
-        if (verificationStatus != SessionVerifiedStatus.Verified) {
-            return Result.failure<Unit>(PusherRegistrationFailure.AccountNotVerified())
-                .also { Timber.w("Account is not verified") }
-        }
+        // E2E disabled by default; notifications no longer require device verification
         Timber.d("Ensure pusher is registered")
         val currentPushProvider = getCurrentPushProvider(matrixClient.sessionId)
         val result = if (currentPushProvider == null) {

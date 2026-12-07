@@ -77,25 +77,18 @@ class LoggedInPresenter(
         LaunchedEffect(Unit) {
             sessionVerificationService.sessionVerifiedStatus
                 .onEach { sessionVerifiedStatus ->
-                    when (sessionVerifiedStatus) {
-                        SessionVerifiedStatus.Unknown -> Unit
-                        SessionVerifiedStatus.Verified -> {
-                            Timber.tag(pusherTag.value).d("Ensure pusher is registered")
-                            pushService.ensurePusherIsRegistered(matrixClient).fold(
-                                onSuccess = {
-                                    Timber.tag(pusherTag.value).d("Pusher registered")
-                                    pusherRegistrationState.value = AsyncData.Success(Unit)
-                                },
-                                onFailure = {
-                                    Timber.tag(pusherTag.value).e(it, "Failed to register pusher")
-                                    pusherRegistrationState.value = AsyncData.Failure(it)
-                                },
-                            )
-                        }
-                        SessionVerifiedStatus.NotVerified -> {
-                            pusherRegistrationState.value = AsyncData.Failure(PusherRegistrationFailure.AccountNotVerified())
-                        }
-                    }
+                    // E2E disabled by default; allow notifications regardless of verification status
+                    Timber.tag(pusherTag.value).d("Ensure pusher is registered (verification status: $sessionVerifiedStatus)")
+                    pushService.ensurePusherIsRegistered(matrixClient).fold(
+                        onSuccess = {
+                            Timber.tag(pusherTag.value).d("Pusher registered")
+                            pusherRegistrationState.value = AsyncData.Success(Unit)
+                        },
+                        onFailure = {
+                            Timber.tag(pusherTag.value).e(it, "Failed to register pusher")
+                            pusherRegistrationState.value = AsyncData.Failure(it)
+                        },
+                    )
                 }
                 .launchIn(this)
         }
