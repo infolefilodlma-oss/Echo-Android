@@ -62,8 +62,22 @@ jobs:
             apksigner="$ANDROID_HOME/build-tools/35.0.0/apksigner"
           fi
           test -x "$apksigner"
-          "$apksigner" verify --verbose --print-certs "$apk" > work/current-signature.txt
-          "$apksigner" verify --verbose --print-certs "$previous" > work/previous-signature.txt
+          set +e
+          "$apksigner" verify --verbose --print-certs "$apk" 2>&1 | tee work/current-signature.txt
+          current_status=${PIPESTATUS[0]}
+          "$apksigner" verify --verbose --print-certs "$previous" 2>&1 | tee work/previous-signature.txt
+          previous_status=${PIPESTATUS[0]}
+          set -e
+          {
+            echo "current_apksigner_exit=$current_status"
+            echo "previous_apksigner_exit=$previous_status"
+            echo '--- current certificate lines ---'
+            grep 'certificate' work/current-signature.txt || true
+            echo '--- previous certificate lines ---'
+            grep 'certificate' work/previous-signature.txt || true
+          } | tee work/signature-summary.txt
+          test "$current_status" = 0
+          test "$previous_status" = 0
           grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' work/current-signature.txt
           grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' work/previous-signature.txt
           grep 'Signer #1 certificate SHA-256 digest:' work/current-signature.txt | sort > work/current-cert.txt
@@ -73,6 +87,14 @@ jobs:
           aapt dump badging "$previous" | grep -q "package: name='net.lefil.echo.debug' versionCode='202611022'"
           sha256sum "$apk" | tee work/current.sha256
           sha256sum "$previous" | tee work/previous.sha256
+
+      - name: Preserve signature diagnostic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e09-10-02-signature-diagnostic-${{ github.run_id }}
+          path: work/*signature*.txt
+          if-no-files-found: warn
 
       - name: Publish exact APK as a new prerelease
         env:
