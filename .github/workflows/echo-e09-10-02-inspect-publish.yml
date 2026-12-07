@@ -6,11 +6,11 @@ on:
       source_run_id:
         description: "Successful APK workflow run"
         required: true
-        default: "47770119812"
+        default: "47866913990"
       artifact_id:
         description: "Existing APK artifact ID"
         required: true
-        default: "16039331207"
+        default: "16081298457"
       previous_tag:
         description: "Previously distributed recipe tag used for compatibility"
         required: true
@@ -40,7 +40,7 @@ jobs:
             "/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > work/artifact.zip
           unzip -q work/artifact.zip -d work/current
           test "$(find work/current -type f -name '*.apk' | wc -l)" = 1
-          test "$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq .head_sha)" = "8bce8c0282ac4ef010c98952d8c6a07317b09b0f"
+          test "$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq .head_sha)" = "1c88287558fbb4573f12a4b702ce67e3f1c0ab1d"
 
       - name: Download previously distributed recipe APK
         env:
