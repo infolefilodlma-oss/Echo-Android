@@ -61,7 +61,7 @@ Le workflow `echo-android-apk.yml` vérifie désormais, uniquement sur le runner
 
 ## E09.10.02 — Livraison de recette Android
 
-Le protocole maître contrôlé est v2.3, blob `6efe6b2b52aa112a82d897ffae52c2739af9aea6a`. Le workflow d'inspection ne reconstruit pas l'application : il réutilise exclusivement le run `47770119812` et l'artefact `16039331207` du commit candidat `8bce8c0282ac4ef010c98952d8c6a07317b09b0f`.
+Le protocole maître contrôlé est v2.3, blob `6efe6b2b52aa112a82d897ffae52c2739af9aea6`. Le workflow d'inspection ne reconstruit pas l'application : il réutilise exclusivement le run `47770119812` et l'artefact `16039331207` du commit candidat `8bce8c0282ac4ef010c98952d8c6a07317b09b0f`.
 
 Le run final `47783902584` est PASS. `apksigner` retourne 0 pour les deux APK ; les certificats SHA-256 sont identiques (`b0b051dc565c812fe17f6f3e945b4d79047123ab0da61286769eb2949197130e`). Le package et le versionCode contrôlés sont `net.lefil.echo.debug` et `202611022`. L'APK exact a été publié en préversion `e09.10.02-firebase-20261207`, sans remplacer `Latest` ni modifier les anciennes releases.
 
