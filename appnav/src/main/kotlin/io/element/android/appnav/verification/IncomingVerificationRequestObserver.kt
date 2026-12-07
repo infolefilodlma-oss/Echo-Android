@@ -11,6 +11,7 @@ import dev.zacsweers.metro.Inject
 import io.element.android.appnav.session.MatrixSessionCache
 import io.element.android.libraries.core.coroutine.withPreviousValue
 import io.element.android.libraries.matrix.api.core.SessionId
+import io.element.android.libraries.matrix.api.encryption.RecoveryState
 import io.element.android.libraries.matrix.api.verification.SessionVerificationServiceListener
 import io.element.android.libraries.matrix.api.verification.VerificationRequest
 import io.element.android.services.appnavstate.api.AppForegroundStateService
@@ -54,6 +55,13 @@ class IncomingVerificationRequestObserver(
                         object : SessionVerificationServiceListener {
                             override fun onIncomingSessionRequest(verificationRequest: VerificationRequest.Incoming) {
                                 launch {
+                                    // E2E disabled by default; filter device verification requests if E2E is not in use
+                                    val recoveryState = matrixClient.encryptionService.recoveryStateStateFlow.value
+                                    if (recoveryState == RecoveryState.UNKNOWN || recoveryState == RecoveryState.DISABLED) {
+                                        Timber.i("E2E disabled (recoveryState=$recoveryState); discarding incoming verification request ${verificationRequest.details.flowId}")
+                                        return@launch
+                                    }
+
                                     // Wait until the app is in foreground to display the incoming verification request
                                     // TODO there should also be a timeout for > 10 minutes elapsed since the request was created,
                                     //  but the SDK doesn't expose that info yet
