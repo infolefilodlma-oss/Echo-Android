@@ -1,0 +1,10 @@
+# Écho — Révisions obligatoires par ressource
+
+# Graphique Écho
+appicon/element/src/main/res/mipmap-*/ic_launcher*.webp @infolefilodlma-oss
+features/login/impl/src/main/res/drawable-nodpi/onboarding_logo.png @infolefilodlma-oss
+libraries/designsystem/src/main/kotlin/io/element/android/libraries/designsystem/background/OnboardingBackground.kt @infolefilodlma-oss
+
+# Protocole
+ECHO-REFERENTIEL-MAITRE.md @infolefilodlma-oss
+PROTOCOLE-MODIFICATIONS.md @infolefilodlma-oss
