@@ -89,12 +89,14 @@ jobs:
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         continue-on-error: true
         env:
-          MAESTRO_USERNAME: maestroelement
-          MAESTRO_PASSWORD: ${{ secrets.MATRIX_MAESTRO_ACCOUNT_PASSWORD }}
-          MAESTRO_RECOVERY_KEY: ${{ secrets.MATRIX_MAESTRO_ACCOUNT_RECOVERY_KEY }}
-          MAESTRO_ROOM_NAME: MyRoom
-          MAESTRO_INVITEE1_MXID: "@maestroelement2:matrix.org"
-          MAESTRO_INVITEE2_MXID: "@maestroelement3:matrix.org"
+          MAESTRO_USERNAME: echo-recette
+          MAESTRO_PASSWORD: ${{ secrets.ECHO_RECETTE_PASSWORD }}
+          MAESTRO_RECOVERY_KEY: ${{ secrets.ECHO_RECETTE_RECOVERY_KEY }}
+          MAESTRO_HOMESERVER_URL: https://talk.le-fil.net
+          MAESTRO_HOMESERVER_NAME: talk.le-fil.net
+          MAESTRO_ROOM_NAME: EchoTestRoom
+          MAESTRO_INVITEE1_MXID: "@echo-recette2:talk.le-fil.net"
+          MAESTRO_INVITEE2_MXID: "@echo-recette3:talk.le-fil.net"
           MAESTRO_APP_ID: io.element.android.x.debug
         with:
           api-level: ${{ env.API_LEVEL }}
