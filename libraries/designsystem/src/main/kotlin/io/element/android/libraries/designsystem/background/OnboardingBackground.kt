@@ -82,3 +82,4 @@ internal fun OnboardingBackgroundPreview() {
         OnboardingBackground()
     }
 }
+}{][)(
