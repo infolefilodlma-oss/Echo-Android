@@ -286,7 +286,7 @@ class DefaultInvitePeoplePresenter(
                 CreateRoomParameters(
                     name = null,
                     topic = null,
-                    isEncrypted = true,
+                    isEncrypted = false,
                     isDirect = false,
                     visibility = RoomVisibility.Private,
                     preset = RoomPreset.PRIVATE_CHAT,

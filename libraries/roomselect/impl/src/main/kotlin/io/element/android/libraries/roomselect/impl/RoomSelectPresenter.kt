@@ -132,22 +132,11 @@ class RoomSelectPresenter(
                         )
                     }
                 }
-                // Content cannot be shared with a session which is not verified. The initial session is verified, since the FTUE is complete.
-                val sessionVerifiedStatus by remember(client) {
-                    if (mode == RoomSelectMode.Share && sessionId != initialSessionId && client != null) {
-                        client.sessionVerificationService.sessionVerifiedStatus
-                    } else {
-                        MutableStateFlow(SessionVerifiedStatus.Unknown)
-                    }
-                }.collectAsState()
-                Triple(dataSource, clientResult?.isFailure == true, sessionVerifiedStatus == SessionVerifiedStatus.NotVerified)
+                // E2E disabled by default; content can be shared regardless of verification status
+                Triple(dataSource, clientResult?.isFailure == true, false)
             }
         }
         val hasRoomListError = hasClientError || isSelectedSessionInvalid
-        val sessionToVerify = selectedSessionId.takeIf { isSessionNotVerified }
-        LaunchedEffect(sessionToVerify) {
-            sessionToVerify?.let(navigator::navigateToSessionVerification)
-        }
 
         val searchQuery = queryState.text.toString()
         LaunchedEffect(dataSource, searchQuery) {

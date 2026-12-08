@@ -7,6 +7,17 @@ Pour toute intervention Écho, lire en priorité le programme directeur
 Il commande l’ordre des travaux, leur périmètre et leurs conditions de clôture. Toute modification doit être rattachée à une exigence identifiée de ce programme.
 La maintenance évolutive est obligatoirement incrémentale ; aucune extension de périmètre n’est autorisée sans autorisation explicite.
 
+## Protocole permanent — objectifs, différentiel et qualification (SDD/ATDD)
+
+- Avant toute modification, lire le programme directeur intégral et identifier les exigences autorisées. Si inaccessible, ne pas inventer son contenu.
+- Établir et maintenir dans le suivi existant une matrice par exigence : objectif, référence fonctionnelle et commit, état constaté, différentiel, correction prévue, test d'acceptation, test de non-régression, preuve et statut PASS/FAIL/BLOCKED. Préserver tous les acquis, y compris ceux hors du changement demandé.
+- Définir le protocole et les tests avant de modifier le produit. Adapter les tests hérités d'Element aux exigences Écho, jamais l'inverse. Vérifier identifiant Android réel, serveur, comptes dédiés, politique de chiffrement, secrets et nettoyage limité aux comptes de recette avant lancement. Ne jamais transmettre de secrets à un serveur tiers.
+- Réutiliser les workflows et artefacts compatibles existants. Épingler le même commit pour fabrication et qualification. Les tests doivent vérifier des comportements réels, pas la seule présence de fichiers ni des assertions factices.
+- Couvrir les exigences fonctionnelles et visuelles du programme, notamment inscription, connexion sans vérification obligatoire, messages individuels et groupes non chiffrés par défaut, notifications et appels, pièces jointes, contacts, identité visuelle et conservation des sessions lors d'une mise à jour. Préserver les données et clés existantes. Ne pas déclarer vérifié ce qui ne l'est pas.
+- Rendre les contrôles du protocole et les tests obligatoires dans la chaîne de livraison existante. Une compilation ou un artefact intermédiaire n'est pas une qualification. Interdire la livraison qualifiée si un contrôle obligatoire échoue ou manque ; démontrer le verrou par un test négatif puis restaurer le contrôle normal.
+- Corriger uniquement les écarts démontrés, poursuivre jusqu'au résultat et conserver les preuves. Ne pas recommencer une étape réussie sans nécessité démontrée. Aucune extension de périmètre, aucune publication stable sans accord.
+- Ce protocole s'applique à toutes les mises à jour et à tous les agents. Il complète le programme directeur sans le remplacer. Les contrôles automatisés doivent être mis en place et vérifiés ; la présence de cette instruction ne constitue pas une preuve de leur fonctionnement.
+
 ## Contrat permanent — fabrication et livraison Android Écho
 
 - Écho est maintenu par mises à jour incrémentales de la version publique fonctionnelle. Référence au 5 décembre 2026 : 1.0.1, commit `5b4527dcd39e83b9128c49c2d39d897ce133578a`. Actualiser cette référence uniquement après validation d'une nouvelle version publique.
