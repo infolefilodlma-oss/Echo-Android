@@ -1,0 +1,18 @@
+# GitHub CODEOWNERS for Echo-Android branch protection
+# Branch: e09-acceptance-blocking-tests
+# Owner: @infolefilodlma-oss
+
+# Graphical resources - protected
+appicon/ @infolefilodlma-oss
+features/login/impl/src/main/res/drawable-nodpi/onboarding_logo.png @infolefilodlma-oss
+
+# Design system colors - protected
+libraries/designsystem/src/main/kotlin/io/element/android/libraries/designsystem/background/OnboardingBackground.kt @infolefilodlma-oss
+
+# Protocol documentation - protected
+ECHO-SANCTUAIRE-ACQUISITIONS-*.md @infolefilodlma-oss
+ECHO-VERROUILLAGE-*.md @infolefilodlma-oss
+ECHO-TESTS-NEGATIFS-*.md @infolefilodlma-oss
+
+# Default owner
+* @infolefilodlma-oss
