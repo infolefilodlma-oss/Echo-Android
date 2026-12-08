@@ -98,3 +98,26 @@ jobs:
           name: echo-e09-release-notes-${{ github.sha }}
           path: /tmp/release-notes.txt
           retention-days: 7
+
+  verify-maestro-acceptance-tests:
+    name: Verify Maestro Tests Configured
+    needs: [ build-recipe-apk ]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: success()
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e09-acceptance-blocking-tests
+      - name: Verify Maestro configuration
+        run: |
+          if [ ! -f ./.maestro/allTests.yaml ]; then
+            echo "ERROR: Maestro tests configuration not found"
+            exit 1
+          fi
+          if [ ! -f ./.github/workflows/scripts/maestro/maestro-echo.sh ]; then
+            echo "ERROR: Maestro Echo script not found"
+            exit 1
+          fi
+          echo "✓ Maestro configuration verified"
+          echo "Ready for acceptance tests (maestro-echo.yml)"
